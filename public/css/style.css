@@ -60,7 +60,7 @@ main {
     flex: 1;
 }
 
-#entrada-cliente {
+.card-entrada {
     display: flex;
     flex-direction: column;
     gap: 1.2rem;
@@ -99,7 +99,7 @@ main {
     font-weight: bold;
 }
 
-#cliente-entrar-btn {
+.botao-principal {
     font-size: 1rem;
     background-color: var(--cor-botoes);
 }
