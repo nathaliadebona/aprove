@@ -1,0 +1,65 @@
+:root {
+    --cor-fundo: #f1e9ff;
+    --cor-card: #d9c6ff;
+    --cor-botoes: #c6f24e;
+    --cor-destaques: #ff8fc7;
+    --cor-texto: #141414;
+
+    --fonte-corpo: 'Space Grotesk', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: var(--fonte-corpo);
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+}
+
+input, button {
+    font-family: inherit;
+    color: inherit;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    border: 0.125rem solid var(--cor-texto);
+    font-weight: bold;
+    background-color: #ffffff;
+    box-shadow: 0.25rem 0.25rem 0rem rgba(20, 20, 20, 1);
+    cursor: pointer;
+}
+
+input {
+    padding: 0.6rem;
+    border: 0.125rem solid var(--cor-texto);
+}
+
+.botao-principal {
+    font-size: 1rem;
+    background-color: var(--cor-botoes);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.logo {
+    font-size: 1.8rem;
+}
+
+.largura {
+    width: 100%;
+    max-width: 75rem;
+    margin: 0 auto;
+}

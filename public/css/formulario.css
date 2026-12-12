@@ -1,0 +1,55 @@
+.card-entrada {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+    max-width: 28rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+    border: 0.188rem solid var(--cor-texto);
+    background-color: var(--cor-card);
+    box-shadow: 0.438rem 0.438rem 0rem rgba(20, 20, 20, 1);
+}
+
+.projeto-topo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nome-projeto {
+    font-size: 1.6rem;
+}
+
+
+.projeto-info {
+    font-size: 0.875rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.campo label {
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+/* LOGIN / CRIAR CONTA */
+.campo[hidden] {
+    display: none;
+}
+
+.criar-btn {
+    border: none;
+    text-decoration: underline;
+    background-color: transparent;
+    box-shadow: none;
+    transition: 0.2s ease;
+}
+
+.criar-btn:hover {
+    text-decoration: none;
+}

@@ -1,0 +1,15 @@
+.header-acoes {
+    display: flex;
+    gap: 1rem;
+}
+
+.dashboard {
+    display: block;
+    
+    padding: 1.5rem;
+}
+
+.dashboard-topo {
+    display: flex;
+    justify-content: space-between;
+}
