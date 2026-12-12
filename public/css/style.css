@@ -105,6 +105,10 @@ main {
 }
 
 /* LOGIN / CRIAR CONTA */
+.campo[hidden] {
+    display: none;
+}
+
 .criar-btn {
     border: none;
     text-decoration: underline;
