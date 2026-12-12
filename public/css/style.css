@@ -103,3 +103,16 @@ main {
     font-size: 1rem;
     background-color: var(--cor-botoes);
 }
+
+/* LOGIN / CRIAR CONTA */
+.criar-btn {
+    border: none;
+    text-decoration: underline;
+    background-color: transparent;
+    box-shadow: none;
+    transition: 0.2s ease;
+}
+
+.criar-btn:hover {
+    text-decoration: none;
+}
