@@ -120,3 +120,22 @@ main {
 .criar-btn:hover {
     text-decoration: none;
 }
+
+/* DASHBOARD */
+.header-acoes {
+    display: flex;
+    gap: 1rem;
+}
+
+.dashboard {
+    display: block;
+    width: 100%;
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.dashboard-topo {
+    display: flex;
+    justify-content: space-between;
+}
