@@ -52,8 +52,10 @@
     </main>
 
     <dialog id="projeto-modal">
-        <h2>Novo projeto</h2>
-        <button type="button" id="fechar-btn" aria-label="Fechar">×</button>
+        <div class="modal-topo">
+            <h2>Novo projeto</h2>
+            <button type="button" id="fechar-btn" aria-label="Fechar">×</button>
+        </div>
 
         <form id="projeto-form">
             <div class="campo">
@@ -71,9 +73,9 @@
                 <input type="password" id="senha" placeholder="Crie uma senha">
             </div>
 
-            <div class="campo">
+            <div class="campo campo-arquivo">
                 <label for="arquivo">Arraste imagens ou PDFs aqui</label>
-                <p>Ou clique para escolher</p>
+                <p id="arquivos-escolhidos">Ou clique para escolher</p>
                 <input type="file" id="arquivo" multiple accept="image/*, application/pdf">
             </div>
 

@@ -51,3 +51,50 @@
 .status-aprovado {
     background-color: var(--cor-botoes);
 }
+
+/* MODAL NOVO PROJETO */
+#projeto-modal {
+    width: 90%;
+    max-width: 35rem;
+    margin: auto;
+    padding: 1.5rem;
+    border: 0.188rem solid var(--cor-texto);
+    background-color: var(--cor-fundo);
+    box-shadow: 0.375rem 0.375rem 0rem var(--cor-texto);
+}
+
+#projeto-modal::backdrop {
+    background-color: rgba(20, 20, 20, 0.55);
+}
+
+.modal-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+#projeto-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.campo-arquivo {
+    position: relative;
+    align-items: center;
+    padding: 1rem;
+    border: 0.125rem dashed var(--cor-texto);
+    background-color: #ffffff;
+}
+
+.campo-arquivo input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.campo-arquivo p {
+    font-size: 0.875rem;
+}
