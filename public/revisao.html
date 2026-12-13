@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aprovê | Revisão</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/projeto.css">
+</head>
+<body>
+    <header class="largura">
+        <div class="projeto-topo">
+            <h1 id="projeto-titulo">Campanha de Verão</h1>
+            <span class="projeto-status status-ajuste">Precisa de ajuste</span>
+        </div>
+
+        <button type="button" id="aprovar-tudo-btn" class="botao-principal">Aprovar tudo</button>
+    </header>
+
+    <main class="projeto largura">
+        <aside class="lista-arquivos" aria-label="Arquivos">
+            <button type="button" class="arquivo-card">
+                <strong class="arquivo-nome">Capa</strong>
+                <span class="arquivo-tipo">Imagem</span>
+                <span class="projeto-status status-aprovado">Aprovado</span>
+            </button>
+
+            <button type="button" class="arquivo-card selecionado">
+                <strong class="arquivo-nome">Post 1</strong>
+                <span class="arquivo-tipo">Imagem</span>
+                <span class="projeto-status status-ajuste">Ajustar</span>
+            </button>
+
+            <button type="button" class="arquivo-card">
+                <strong class="arquivo-nome">Proposta - pág. 1</strong>
+                <span class="arquivo-tipo">PDF</span>
+                <span class="projeto-status">Pendente</span>
+            </button>
+        </aside>
+
+        <section class="arquivo-selecionado">
+            <div class="arquivo-quadro">
+                <p>Arquivo selecionado [Post 1]</p>
+                <button type="button" class="ponto-comentario" aria-label="Comentário 1">1</button>
+            </div>
+
+            <div class="aprovacao-acoes">
+                <button type="button" id="aprovar-btn" class="botao-principal">Aprovar</button>
+                <button type="button" id="ajuste-btn" class="ajuste-btn">Pedir ajuste</button>
+            </div>
+        </section>
+
+        <aside class="comentarios">
+            <h2>Comentários</h2>
+
+            <article class="comentario-card">
+                <h3 class="comentario-autor">1 · Marina</h3>
+                <p class="comentario-texto">Pode aumentar o logo?</p>
+            </article>
+        </aside>
+    </main>
+</body>
+</html>

@@ -107,3 +107,15 @@
 .comentario-texto {
     font-size: 0.875rem;
 }
+
+/* REVISÃO */
+.aprovacao-acoes {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ajuste-btn {
+    font-size: 1rem;
+    background-color: var(--cor-destaques);
+}
