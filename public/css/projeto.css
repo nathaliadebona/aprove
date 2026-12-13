@@ -79,3 +79,31 @@
 .trocar-btn {
     align-self: flex-start;
 }
+
+.comentarios {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.comentarios h2 {
+    font-size: 1.3rem;
+}
+
+.comentario-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 0.125rem solid var(--cor-texto);
+    background-color: var(--cor-card);
+    box-shadow: 0.25rem 0.25rem 0rem var(--cor-texto);
+}
+
+.comentario-autor {
+    font-size: 1rem;
+}
+
+.comentario-texto {
+    font-size: 0.875rem;
+}
