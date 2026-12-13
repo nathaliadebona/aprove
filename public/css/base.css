@@ -28,7 +28,7 @@ input, button {
     color: inherit;
 }
 
-button {
+button, .botao {
     padding: 0.5rem 1rem;
     border: 0.125rem solid var(--cor-texto);
     font-weight: bold;
@@ -77,4 +77,20 @@ header {
     width: 100%;
     max-width: 75rem;
     margin: 0 auto;
+}
+
+.projeto-status {
+    align-self: flex-start;
+    padding: 0.3rem 0.5rem;
+    border: 0.125rem solid var(--cor-texto);
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+.status-ajuste {
+    background-color: var(--cor-destaques);
+}
+
+.status-aprovado {
+    background-color: var(--cor-botoes);
 }
