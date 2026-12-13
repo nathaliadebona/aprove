@@ -1,4 +1,5 @@
 const express = require('express');
+const db = require('./banco');
 const app = express();
 const PORTA = 3000;
 
