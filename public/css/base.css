@@ -42,6 +42,21 @@ input {
     border: 0.125rem solid var(--cor-texto);
 }
 
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.campo label {
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+.campo[hidden] {
+    display: none;
+}
+
 .botao-principal {
     font-size: 1rem;
     background-color: var(--cor-botoes);

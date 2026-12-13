@@ -50,5 +50,37 @@
             </article>
         </section>
     </main>
+
+    <dialog id="projeto-modal">
+        <h2>Novo projeto</h2>
+        <button type="button" id="fechar-btn" aria-label="Fechar">×</button>
+
+        <form id="projeto-form">
+            <div class="campo">
+                <label for="projeto">Nome do projeto</label>
+                <input type="text" id="projeto" placeholder="Campanha de Verão">
+            </div>
+
+            <div class="campo">
+                <label for="cliente">Cliente</label>
+                <input type="text" id="cliente" placeholder="Marina">
+            </div>
+
+            <div class="campo">
+                <label for="senha">Senha para o cliente</label>
+                <input type="password" id="senha" placeholder="Crie uma senha">
+            </div>
+
+            <div class="campo">
+                <label for="arquivo">Arraste imagens ou PDFs aqui</label>
+                <p>Ou clique para escolher</p>
+                <input type="file" id="arquivo" multiple accept="image/*, application/pdf">
+            </div>
+
+            <button type="submit" id="criar-projeto-btn" class="botao-principal">Criar projeto</button>
+        </form>
+    </dialog>
+
+    <script src="js/dashboard.js"></script>
 </body>
 </html>

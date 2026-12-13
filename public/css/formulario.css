@@ -21,26 +21,11 @@
     font-size: 1.6rem;
 }
 
-
 .projeto-info {
     font-size: 0.875rem;
 }
 
-.campo {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.campo label {
-    font-size: 0.875rem;
-    font-weight: bold;
-}
-
 /* LOGIN / CRIAR CONTA */
-.campo[hidden] {
-    display: none;
-}
 
 .criar-btn {
     border: none;
