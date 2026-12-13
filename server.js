@@ -14,6 +14,11 @@ app.use(express.json());
 
 app.post('/api/usuarios', (req, res) => {
     const { nome, email, senha } = req.body;
+
+    if (!nome || !email || !senha) {
+        return res.status(400).json({ mensagem: 'Preencha nome, e-mail e senha.' });
+    }
+
     const senhaHash = bcrypt.hashSync(senha, 10);
 
     try {
