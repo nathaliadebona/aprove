@@ -24,7 +24,31 @@
     padding: 1.5rem;
 }
 
-/* borda provisória, só pra enxergar */
+.lista-arquivos {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.arquivo-card {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.arquivo-nome {
+    font-size: 1rem;
+}
+
+.arquivo-tipo {
+    font-weight: normal;
+}
+
+.selecionado {
+    background-color: var(--cor-card-alt);
+}
+
 .projeto > * {
     border: 0.125rem dashed var(--cor-texto);
 }

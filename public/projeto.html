@@ -24,7 +24,27 @@
     </header>
 
     <main class="projeto largura">
-        <aside class="lista-arquivos" aria-label="Arquivos">Arquivos</aside>
+        <aside class="lista-arquivos" aria-label="Arquivos">
+            <button type="button" class="arquivo-card">
+                <strong class="arquivo-nome">Capa</strong>
+                <span class="arquivo-tipo">Imagem</span>
+                <span class="projeto-status status-aprovado">Aprovado</span>
+            </button>
+
+            <button type="button" class="arquivo-card selecionado">
+                <strong class="arquivo-nome">Post 1</strong>
+                <span class="arquivo-tipo">Imagem</span>
+                <span class="projeto-status status-ajuste">Ajustar</span>
+            </button>
+
+            <button type="button" class="arquivo-card">
+                <strong class="arquivo-nome">Proposta - pág. 1</strong>
+                <span class="arquivo-tipo">PDF</span>
+                <span class="projeto-status">Pendente</span>
+            </button>
+
+            <button type="button" id="adicionar-btn">+ Adicionar</button>
+        </aside>
 
         <section class="arquivo-selecionado">Arquivo selecionado</section>
 
