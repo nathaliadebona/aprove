@@ -1,5 +1,6 @@
 const express = require('express');
 const db = require('./banco');
+const bcrypt = require('bcryptjs');
 const app = express();
 const PORTA = 3000;
 
@@ -7,6 +8,22 @@ app.use(express.static('public'));
 
 app.get('/', (req, res) => {
     res.redirect('/login.html');
+});
+
+app.use(express.json());
+
+app.post('/api/usuarios', (req, res) => {
+    const { nome, email, senha } = req.body;
+    const senhaHash = bcrypt.hashSync(senha, 10);
+
+    try {
+        db.prepare('INSERT INTO usuarios (nome, email, senha_hash) VALUES (?, ?, ?)')
+        .run(nome, email, senhaHash);
+
+        res.status(201).json({ mensagem: 'Conta criada!' });
+    } catch (erro) {
+        res.status(409).json({ mensagem: 'Este e-mail já existe' });
+    }
 });
 
 app.listen(PORTA, () => {

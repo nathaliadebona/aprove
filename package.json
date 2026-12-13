@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/nathaliadebona/aprove#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "express": "^5.3.0"
   }
 }
