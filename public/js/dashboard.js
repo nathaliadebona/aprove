@@ -17,8 +17,9 @@ async function carregarProjetos() {
     listaProjetos.textContent = '';
 
     for (const projeto of projetos) {
-        const card = document.createElement('article');
+        const card = document.createElement('a');
         card.className = 'projeto-card';
+        card.href = `projeto.html?id=${projeto.id}`;
 
         const miniatura = document.createElement('div');
         miniatura.className = 'miniatura';

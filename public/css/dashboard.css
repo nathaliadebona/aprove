@@ -26,6 +26,8 @@
     gap: 1rem;
     padding: 1rem;
     border: 0.125rem solid var(--cor-texto);
+    text-decoration: none;
+    color: inherit;
     background-color: #ffffff;
     box-shadow: 0.25rem 0.25rem 0rem var(--cor-texto);
 }
