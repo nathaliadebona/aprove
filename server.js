@@ -97,6 +97,17 @@ app.get('/api/projetos', exigirLogin, (req, res) => {
     res.json(projetos);
 });
 
+app.get('/api/projetos/:id', exigirLogin, (req, res) => {
+    const projeto = db.prepare('SELECT id, nome, cliente, link FROM projetos WHERE id = ? AND usuario_id = ?')
+        .get(req.params.id, req.session.usuarioId);
+
+    if (!projeto) {
+        return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
+    }
+
+    res.json(projeto);
+});
+
 app.listen(PORTA, () => {
     console.log(`Servidor rodando em http://localhost:${PORTA}`);
 });
