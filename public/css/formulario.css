@@ -38,3 +38,9 @@
 .criar-btn:hover {
     text-decoration: none;
 }
+
+.mensagem {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+}

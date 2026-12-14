@@ -6,6 +6,7 @@ const loginForm = document.getElementById('login-form');
 const campoNome = document.getElementById('nome-criar');
 const campoEmail = document.getElementById('email-login');
 const campoSenha = document.getElementById('senha-login');
+const mensagem = document.getElementById('mensagem');
 
 trocarBtn.addEventListener('click', () => {
     criarNome.hidden = !criarNome.hidden;
@@ -19,6 +20,8 @@ trocarBtn.addEventListener('click', () => {
         trocarBtn.textContent = 'Já tenho conta';
         enviarBtn.textContent = 'Criar conta'
     }
+
+    mensagem.textContent = '';
 });
 
 loginForm.addEventListener('submit', async (evento) => {
@@ -37,5 +40,5 @@ loginForm.addEventListener('submit', async (evento) => {
     });
 
     const dados = await resposta.json();
-    console.log(dados.mensagem);
+    mensagem.textContent = dados.mensagem;
 });
