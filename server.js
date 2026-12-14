@@ -90,6 +90,13 @@ app.post('/api/projetos', exigirLogin, (req, res) => {
     res.status(201).json({ mensagem: 'Projeto criado!' });
 });
 
+app.get('/api/projetos', exigirLogin, (req, res) => {
+    const projetos = db.prepare('SELECT id, nome, cliente, link FROM projetos WHERE usuario_id = ?')
+        .all(req.session.usuarioId);
+
+    res.json(projetos);
+});
+
 app.listen(PORTA, () => {
     console.log(`Servidor rodando em http://localhost:${PORTA}`);
 });
