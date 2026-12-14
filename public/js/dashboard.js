@@ -8,6 +8,35 @@ const projetoForm = document.getElementById('projeto-form');
 const campoProjeto = document.getElementById('projeto');
 const campoCliente = document.getElementById('cliente');
 const campoSenha = document.getElementById('senha');
+const listaProjetos = document.querySelector('.projetos-cards');
+
+async function carregarProjetos() {
+    const resposta = await fetch('/api/projetos');
+    const projetos = await resposta.json();
+
+    for (const projeto of projetos) {
+        const card = document.createElement('article');
+        card.className = 'projeto-card';
+
+        const miniatura = document.createElement('div');
+        miniatura.className = 'miniatura';
+
+        const nome = document.createElement('h3');
+        nome.className = 'projeto-nome';
+        nome.textContent = projeto.nome;
+
+        const cliente = document.createElement('p');
+        cliente.className = 'cliente-nome';
+        cliente.textContent = `Cliente: ${projeto.cliente}`;
+
+        const status = document.createElement('span');
+        status.className = 'projeto-status';
+        status.textContent = 'Aguardando cliente';
+
+        card.append(miniatura, nome, cliente, status);
+        listaProjetos.append(card);
+    }
+}
 
 novoProjetoBtn.addEventListener('click', () => {
     projetoModal.showModal();
@@ -46,3 +75,5 @@ projetoForm.addEventListener('submit', async (evento) => {
         projetoForm.reset();
     }
 });
+
+carregarProjetos();
