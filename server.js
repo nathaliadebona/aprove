@@ -68,6 +68,12 @@ app.post('/api/login', (req, res) => {
     res.json({ mensagem: 'Bem-vindo(a)!'});
 });
 
+app.post('/api/logout', (req, res) => {
+    req.session.destroy(() => {
+        res.json({ mensagem: 'Até logo!' });
+    });
+});
+
 app.listen(PORTA, () => {
     console.log(`Servidor rodando em http://localhost:${PORTA}`);
 });

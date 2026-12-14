@@ -3,6 +3,7 @@ const projetoModal = document.getElementById('projeto-modal');
 const fecharModalBtn = document.getElementById('fechar-btn');
 const arquivosTexto = document.getElementById('arquivos-escolhidos');
 const campoArquivo = document.getElementById('arquivo');
+const sairBtn = document.getElementById('sair-btn');
 
 novoProjetoBtn.addEventListener('click', () => {
     projetoModal.showModal();
@@ -18,4 +19,9 @@ campoArquivo.addEventListener('change', () => {
     console.log(arquivos);
     console.log(nomes);
     arquivosTexto.textContent = nomes.join(', ');
+});
+
+sairBtn.addEventListener('click', async () => {
+    await fetch('/api/logout', { method: 'POST' });
+    window.location.href = '/login.html';
 });
