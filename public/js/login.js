@@ -2,6 +2,10 @@ const criarNome = document.getElementById('novo-nome');
 const trocarBtn = document.getElementById('trocar-btn');
 const formTitulo = document.getElementById('form-titulo');
 const enviarBtn = document.getElementById('enviar-btn');
+const loginForm = document.getElementById('login-form');
+const campoNome = document.getElementById('nome-criar');
+const campoEmail = document.getElementById('email-login');
+const campoSenha = document.getElementById('senha-login');
 
 trocarBtn.addEventListener('click', () => {
     criarNome.hidden = !criarNome.hidden;
@@ -15,4 +19,23 @@ trocarBtn.addEventListener('click', () => {
         trocarBtn.textContent = 'Já tenho conta';
         enviarBtn.textContent = 'Criar conta'
     }
+});
+
+loginForm.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+
+    if (criarNome.hidden) return;
+
+    const resposta = await fetch('/api/usuarios', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            nome: campoNome.value,
+            email: campoEmail.value,
+            senha: campoSenha.value
+        })
+    });
+
+    const dados = await resposta.json();
+    console.log(dados.mensagem);
 });
