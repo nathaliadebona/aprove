@@ -14,6 +14,8 @@ async function carregarProjetos() {
     const resposta = await fetch('/api/projetos');
     const projetos = await resposta.json();
 
+    listaProjetos.textContent = '';
+
     for (const projeto of projetos) {
         const card = document.createElement('article');
         card.className = 'projeto-card';
@@ -73,7 +75,8 @@ projetoForm.addEventListener('submit', async (evento) => {
     if (resposta.ok) {
         projetoModal.close();
         projetoForm.reset();
-    }
+        carregarProjetos();
+    }   
 });
 
 carregarProjetos();
