@@ -18,7 +18,7 @@ trocarBtn.addEventListener('click', () => {
     } else {
         formTitulo.textContent = 'Criar conta';
         trocarBtn.textContent = 'Já tenho conta';
-        enviarBtn.textContent = 'Criar conta'
+        enviarBtn.textContent = 'Criar conta';
     }
 
     mensagem.textContent = '';
@@ -27,8 +27,29 @@ trocarBtn.addEventListener('click', () => {
 loginForm.addEventListener('submit', async (evento) => {
     evento.preventDefault();
 
-    if (criarNome.hidden) return;
+    // ENTRAR
+    if (criarNome.hidden) {
+        const resposta = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email: campoEmail.value,
+                senha: campoSenha.value
+            })
+        });
 
+        const dados = await resposta.json();
+
+        if (resposta.ok) {
+            window.location.href = '/dashboard.html';
+        } else {
+            mensagem.textContent = dados.mensagem;
+        }
+
+        return;
+    }
+
+    // CRIAR CONTA
     const resposta = await fetch('/api/usuarios', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

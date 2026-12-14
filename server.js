@@ -31,6 +31,18 @@ app.post('/api/usuarios', (req, res) => {
     }
 });
 
+app.post('/api/login', (req, res) => {
+    const { email, senha } = req.body;
+
+    const usuario = db.prepare('SELECT * FROM usuarios WHERE email = ?').get(email);
+
+    if (!usuario || !bcrypt.compareSync(senha, usuario.senha_hash)) {
+        return res.status(401).json({ mensagem: 'E-mail ou senha incorretos.' })
+    }
+
+    res.json({ mensagem: 'Bem-vindo(a)!'});
+});
+
 app.listen(PORTA, () => {
     console.log(`Servidor rodando em http://localhost:${PORTA}`);
 });
