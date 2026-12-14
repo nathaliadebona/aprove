@@ -1,8 +1,16 @@
 const express = require('express');
 const db = require('./banco');
 const bcrypt = require('bcryptjs');
+const session = require('express-session');
+process.loadEnvFile();
 const app = express();
 const PORTA = 3000;
+
+app.use(session({
+    secret: process.env.SEGREDO_SESSAO,
+    resave: false,
+    saveUninitialized: false
+}));
 
 app.use(express.static('public'));
 
