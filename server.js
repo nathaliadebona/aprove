@@ -12,6 +12,21 @@ app.use(session({
     saveUninitialized: false
 }));
 
+function exigirLogin(req, res, next) {
+    if (!req.session.usuarioId) {
+        return res.redirect('/login.html');
+    }
+    next();
+}
+
+app.get('/dashboard.html', exigirLogin, (req, res) => {
+    res.sendFile('privado/dashboard.html', { root: __dirname });
+});
+
+app.get('/projeto.html', exigirLogin, (req, res) => {
+    res.sendFile('privado/projeto.html', { root: __dirname });
+});
+
 app.use(express.static('public'));
 
 app.get('/', (req, res) => {
@@ -47,6 +62,8 @@ app.post('/api/login', (req, res) => {
     if (!usuario || !bcrypt.compareSync(senha, usuario.senha_hash)) {
         return res.status(401).json({ mensagem: 'E-mail ou senha incorretos.' })
     }
+
+    req.session.usuarioId = usuario.id;
 
     res.json({ mensagem: 'Bem-vindo(a)!'});
 });
