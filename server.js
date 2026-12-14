@@ -108,6 +108,17 @@ app.get('/api/projetos/:id', exigirLogin, (req, res) => {
     res.json(projeto);
 });
 
+app.get('/api/entrada/:link', (req, res) => {
+    const projeto = db.prepare('SELECT nome FROM projetos WHERE link = ?')
+        .get(req.params.link);
+
+    if (!projeto) {
+        return res.status(404).json({ mensagem: 'Link inválido.' });
+    }
+
+    res.json(projeto);
+});
+
 app.listen(PORTA, () => {
     console.log(`Servidor rodando em http://localhost:${PORTA}`);
 });
