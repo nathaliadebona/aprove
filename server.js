@@ -74,6 +74,22 @@ app.post('/api/logout', (req, res) => {
     });
 });
 
+app.post('/api/projetos', exigirLogin, (req, res) => {
+    const { nome, cliente, senha } = req.body;
+
+    if (!nome || !cliente || !senha) {
+        return res.status(400).json({ mensagem: 'Preencha nome, cliente e senha.' });
+    }
+
+    const senhaHash = bcrypt.hashSync(senha, 10);
+    const link = crypto.randomUUID();
+
+    db.prepare('INSERT INTO projetos (usuario_id, nome, cliente, senha_hash, link) VALUES (?, ?, ?, ?, ?)')
+        .run(req.session.usuarioId, nome, cliente, senhaHash, link);
+
+    res.status(201).json({ mensagem: 'Projeto criado!' });
+});
+
 app.listen(PORTA, () => {
     console.log(`Servidor rodando em http://localhost:${PORTA}`);
 });
