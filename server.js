@@ -119,6 +119,26 @@ app.get('/api/entrada/:link', (req, res) => {
     res.json(projeto);
 });
 
+app.post('/api/entrada/:link', (req, res) => {
+    const { nome, senha } = req.body;
+
+    if (!nome || !senha) {
+        return res.status(400).json({ mensagem: 'Preencha nome e senha.' });
+    }
+
+    const projeto = db.prepare('SELECT * FROM projetos WHERE link = ?')
+        .get(req.params.link);
+
+    if (!projeto || !bcrypt.compareSync(senha, projeto.senha_hash)) {
+        return res.status(401).json({ mensagem: 'Senha incorreta.' });
+    }
+
+    req.session.projetoId = projeto.id;
+    req.session.clienteNome = nome;
+
+    res.json({ mensagem: 'Acesso liberado!' });
+});
+
 app.listen(PORTA, () => {
     console.log(`Servidor rodando em http://localhost:${PORTA}`);
 });
