@@ -110,6 +110,11 @@ app.get('/api/projetos/:id', exigirLogin, (req, res) => {
     res.json(projeto);
 });
 
+app.post('/api/projetos/:id/arquivos', exigirLogin, upload.array('arquivos'), (req, res) => {
+    console.log(req.files);
+    res.json({ mensagem: 'Recebi!' });
+});
+
 function exigirCliente(req, res, next) {
     if (!req.session.projetoId) {
         return res.redirect(`/entrada.html?link=${req.query.link}`);
