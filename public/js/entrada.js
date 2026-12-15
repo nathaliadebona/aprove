@@ -3,6 +3,7 @@ const formulario = document.getElementById('entrada-cliente');
 const campoNome = document.getElementById('nome-cliente');
 const campoSenha = document.getElementById('senha-cliente');
 const mensagem = document.getElementById('mensagem');
+const verSenhaBtn = document.getElementById('ver-senha-cliente');
 
 const parametros = new URLSearchParams(window.location.search);
 const link = parametros.get('link');
@@ -29,6 +30,18 @@ formulario.addEventListener('submit', async (evento) => {
         window.location.href = `/revisao.html?link=${link}`;
     } else {
         mensagem.textContent = dados.mensagem;
+    }
+});
+
+verSenhaBtn.addEventListener('click', () => {
+    if (campoSenha.type === 'password') {
+        campoSenha.type = 'text';
+        verSenhaBtn.textContent = 'Ocultar';
+        verSenhaBtn.setAttribute('aria-label', 'Ocultar senha');
+    } else {
+        campoSenha.type = 'password';
+        verSenhaBtn.textContent = 'Mostrar';
+        verSenhaBtn.setAttribute('aria-label', 'Mostrar senha');
     }
 });
 

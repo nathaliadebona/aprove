@@ -7,6 +7,7 @@ const campoNome = document.getElementById('nome-criar');
 const campoEmail = document.getElementById('email-login');
 const campoSenha = document.getElementById('senha-login');
 const mensagem = document.getElementById('mensagem');
+const verSenhaBtn = document.getElementById('ver-senha');
 
 trocarBtn.addEventListener('click', () => {
     criarNome.hidden = !criarNome.hidden;
@@ -62,4 +63,16 @@ loginForm.addEventListener('submit', async (evento) => {
 
     const dados = await resposta.json();
     mensagem.textContent = dados.mensagem;
+});
+
+verSenhaBtn.addEventListener('click', () => {
+    if (campoSenha.type === 'password') {
+        campoSenha.type = 'text';
+        verSenhaBtn.textContent = 'Ocultar';
+        verSenhaBtn.setAttribute('aria-label', 'Ocultar senha');
+    } else {
+        campoSenha.type = 'password';
+        verSenhaBtn.textContent = 'Mostrar';
+        verSenhaBtn.setAttribute('aria-label', 'Mostrar senha');
+    }
 });
