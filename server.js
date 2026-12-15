@@ -108,6 +108,17 @@ app.get('/api/projetos/:id', exigirLogin, (req, res) => {
     res.json(projeto);
 });
 
+function exigirCliente(req, res, next) {
+    if (!req.session.projetoId) {
+        return res.redirect(`/entrada.html?link=${req.query.link}`);
+    }
+    next();
+}
+
+app.get('/revisao.html', exigirCliente, (req, res) => {
+    res.sendFile('privado/revisao.html', { root: __dirname });
+});
+
 app.get('/api/entrada/:link', (req, res) => {
     const projeto = db.prepare('SELECT nome FROM projetos WHERE link = ?')
         .get(req.params.link);
