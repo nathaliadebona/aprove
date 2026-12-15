@@ -3,6 +3,7 @@ const db = require('./banco');
 const bcrypt = require('bcryptjs');
 const session = require('express-session');
 const multer = require('multer');
+const fs = require('fs');
 const upload = multer({ dest: 'uploads/' });
 process.loadEnvFile();
 const app = express();
@@ -111,7 +112,16 @@ app.get('/api/projetos/:id', exigirLogin, (req, res) => {
 });
 
 app.post('/api/projetos/:id/arquivos', exigirLogin, upload.array('arquivos'), (req, res) => {
-    console.log(req.files);
+    const projeto = db.prepare('SELECT id FROM projetos WHERE id = ? AND usuario_id = ?')
+        .get(req.params.id, req.session.usuarioId);
+
+    if (!projeto) {
+        for (const arquivo of req.files) {
+            fs.unlinkSync(arquivo.path);
+        }
+        return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
+    }
+
     res.json({ mensagem: 'Recebi!' });
 });
 
