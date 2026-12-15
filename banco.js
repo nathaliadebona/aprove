@@ -21,4 +21,15 @@ db.exec(`
     )
 `);
 
+db.exec(`
+    CREATE TABLE IF NOT EXISTS arquivos (
+        id INTEGER PRIMARY KEY,
+        projeto_id INTEGER NOT NULL REFERENCES projetos(id),
+        nome TEXT NOT NULL,
+        arquivo TEXT NOT NULL UNIQUE,
+        tipo TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'pendente'
+    )
+`);
+
 module.exports = db;
