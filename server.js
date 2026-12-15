@@ -2,6 +2,8 @@ const express = require('express');
 const db = require('./banco');
 const bcrypt = require('bcryptjs');
 const session = require('express-session');
+const multer = require('multer');
+const upload = multer({ dest: 'uploads/' });
 process.loadEnvFile();
 const app = express();
 const PORTA = 3000;
