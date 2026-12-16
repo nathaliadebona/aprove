@@ -28,6 +28,7 @@ db.exec(`
         nome TEXT NOT NULL,
         arquivo TEXT NOT NULL UNIQUE,
         tipo TEXT NOT NULL,
+        mimetype TEXT NOT NULL,
         status TEXT NOT NULL DEFAULT 'pendente'
     )
 `);

@@ -134,8 +134,8 @@ app.post('/api/projetos/:id/arquivos', exigirLogin, upload.array('arquivos'), (r
             return res.status(400).json({ mensagem: 'Só aceito imagens e PDFs.' });
         }
 
-        db.prepare('INSERT INTO arquivos (projeto_id, nome, arquivo, tipo) VALUES (?, ?, ?, ?)')
-            .run(projeto.id, arquivo.originalname, arquivo.filename, tipo);
+        db.prepare('INSERT INTO arquivos (projeto_id, nome, arquivo, tipo, mimetype) VALUES (?, ?, ?, ?, ?)')
+            .run(projeto.id, arquivo.originalname, arquivo.filename, tipo, arquivo.mimetype);
     }
 
     res.json({ mensagem: 'Recebi!' });
@@ -153,6 +153,23 @@ app.get('/api/projetos/:id/arquivos', exigirLogin, (req, res) => {
         .all(projeto.id);
 
     res.json(arquivos);
+});
+
+app.get('/api/arquivos/:id/conteudo', exigirLogin, (req, res) => {
+    const arquivo = db.prepare(`
+        SELECT arquivos.arquivo, arquivos.mimetype
+        FROM arquivos
+        JOIN projetos ON projetos.id = arquivos.projeto_id
+        WHERE arquivos.id = ? AND projetos.usuario_id = ?
+    `).get(req.params.id, req.session.usuarioId);
+
+    if (!arquivo) {
+        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+    }
+
+    res.type(arquivo.mimetype);
+
+    res.sendFile(`uploads/${arquivo.arquivo}`, { root: __dirname });
 });
 
 function exigirCliente(req, res, next) {
