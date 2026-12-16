@@ -6,6 +6,15 @@ const adicionarBtn = document.getElementById('adicionar-btn');
 const parametros = new URLSearchParams(window.location.search);
 const id = parametros.get('id');
 
+const nomesTipo = {
+    imagem: 'Imagem',
+    pdf: 'PDF'
+};
+
+const nomesStatus = {
+    pendente: 'Pendente'
+};
+
 async function carregarProjeto() {
     const resposta = await fetch(`/api/projetos/${id}`);
     const projeto = await resposta.json();
@@ -34,11 +43,11 @@ async function carregarArquivos() {
 
         const tipo = document.createElement('span');
         tipo.className = 'arquivo-tipo';
-        tipo.textContent = arquivo.tipo;
+        tipo.textContent = nomesTipo[arquivo.tipo];
 
         const status = document.createElement('span');
         status.className = 'projeto-status';
-        status.textContent = arquivo.status;
+        status.textContent = nomesStatus[arquivo.status];
 
         card.append(nome, tipo, status);
         adicionarBtn.before(card);
