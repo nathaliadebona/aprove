@@ -172,6 +172,24 @@ app.get('/api/arquivos/:id/conteudo', exigirLogin, (req, res) => {
     res.sendFile(`uploads/${arquivo.arquivo}`, { root: __dirname });
 });
 
+app.delete('/api/arquivos/:id', exigirLogin, (req, res) => {
+    const arquivo = db.prepare(`
+        SELECT arquivos.id, arquivos.arquivo
+        FROM arquivos
+        JOIN projetos ON projetos.id = arquivos.projeto_id
+        WHERE arquivos.id = ? AND projetos.usuario_id = ?
+    `).get(req.params.id, req.session.usuarioId);
+
+    if (!arquivo) {
+        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+    }
+
+    fs.unlinkSync(`uploads/${arquivo.arquivo}`);
+    db.prepare('DELETE FROM arquivos WHERE id = ?').run(arquivo.id);
+
+    res.json({ mensagem: 'Arquivo removido.' });
+});
+
 function exigirCliente(req, res, next) {
     if (!req.session.projetoId) {
         return res.redirect(`/entrada.html?link=${req.query.link}`);
