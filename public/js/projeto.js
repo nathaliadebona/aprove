@@ -2,6 +2,7 @@ const titulo = document.getElementById('projeto-titulo');
 const copiarBtn = document.getElementById('copiar-btn');
 const adicionarBtn = document.getElementById('adicionar-btn');
 const quadro = document.getElementById('quadro');
+const campoNovoArquivo = document.getElementById('arquivo-novo');
 
 const parametros = new URLSearchParams(window.location.search);
 const id = parametros.get('id');
@@ -91,6 +92,24 @@ async function carregarArquivos() {
         primeiroCard.click();
     }
 }
+
+adicionarBtn.addEventListener('click', () => {
+    campoNovoArquivo.click();
+});
+
+campoNovoArquivo.addEventListener('change', async () => {
+    const dados = new FormData();
+    for (const arquivo of campoNovoArquivo.files) {
+        dados.append('arquivos', arquivo);
+    }
+
+    await fetch(`/api/projetos/${id}/arquivos`, {
+        method: 'POST',
+        body: dados
+    });
+
+    window.location.reload();
+});
 
 carregarProjeto();
 carregarArquivos();
