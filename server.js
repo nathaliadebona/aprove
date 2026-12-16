@@ -134,7 +134,8 @@ app.post('/api/projetos/:id/arquivos', exigirLogin, upload.array('arquivos'), (r
             return res.status(400).json({ mensagem: 'Só aceito imagens e PDFs.' });
         }
 
-        console.log(arquivo.originalname, tipo);
+        db.prepare('INSERT INTO arquivos (projeto_id, nome, arquivo, tipo) VALUES (?, ?, ?, ?)')
+            .run(projeto.id, arquivo.originalname, arquivo.filename, tipo);
     }
 
     res.json({ mensagem: 'Recebi!' });
