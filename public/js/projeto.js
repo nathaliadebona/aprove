@@ -3,6 +3,7 @@ const copiarBtn = document.getElementById('copiar-btn');
 const adicionarBtn = document.getElementById('adicionar-btn');
 const quadro = document.getElementById('quadro');
 const campoNovoArquivo = document.getElementById('arquivo-novo');
+const removerBtn = document.getElementById('remover-btn');
 
 const parametros = new URLSearchParams(window.location.search);
 const id = parametros.get('id');
@@ -17,6 +18,7 @@ const nomesStatus = {
 };
 
 let cardSelecionado = null;
+let arquivoSelecionado = null;
 
 async function carregarProjeto() {
     const resposta = await fetch(`/api/projetos/${id}`);
@@ -33,6 +35,7 @@ async function carregarProjeto() {
 }
 
 function mostrarArquivo(arquivo, card) {
+    arquivoSelecionado = arquivo;
     quadro.textContent = '';
 
     if (arquivo.tipo === 'imagem') {
@@ -106,6 +109,23 @@ campoNovoArquivo.addEventListener('change', async () => {
     await fetch(`/api/projetos/${id}/arquivos`, {
         method: 'POST',
         body: dados
+    });
+
+    window.location.reload();
+});
+
+removerBtn.addEventListener('click', async () => {
+    if (!arquivoSelecionado) {
+        return;
+    }
+
+    const confirmou = confirm(`Remover "${arquivoSelecionado.nome}"?`);
+    if (!confirmou) {
+        return;
+    }
+
+    await fetch(`/api/arquivos/${arquivoSelecionado.id}`, {
+        method: 'DELETE'
     });
 
     window.location.reload();
