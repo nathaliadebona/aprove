@@ -87,10 +87,10 @@ app.post('/api/projetos', exigirLogin, (req, res) => {
     const senhaHash = bcrypt.hashSync(senha, 10);
     const link = crypto.randomUUID();
 
-    db.prepare('INSERT INTO projetos (usuario_id, nome, cliente, senha_hash, link) VALUES (?, ?, ?, ?, ?)')
+    const resultado = db.prepare('INSERT INTO projetos (usuario_id, nome, cliente, senha_hash, link) VALUES (?, ?, ?, ?, ?)')
         .run(req.session.usuarioId, nome, cliente, senhaHash, link);
 
-    res.status(201).json({ mensagem: 'Projeto criado!' });
+    res.status(201).json({ mensagem: 'Projeto criado!', id: resultado.lastInsertRowid });
 });
 
 app.get('/api/projetos', exigirLogin, (req, res) => {
