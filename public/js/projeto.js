@@ -56,6 +56,8 @@ async function carregarArquivos() {
     const resposta = await fetch(`/api/projetos/${id}/arquivos`);
     const arquivos = await resposta.json();
 
+    let primeiroCard = null;
+
     for (const arquivo of arquivos) {
         const card = document.createElement('button');
         card.className = 'arquivo-card';
@@ -78,7 +80,15 @@ async function carregarArquivos() {
             mostrarArquivo(arquivo, card);
         });
 
+        if (!primeiroCard) {
+            primeiroCard = card;
+        }
+
         adicionarBtn.before(card);
+    }
+
+    if (primeiroCard) {
+        primeiroCard.click();
     }
 }
 
