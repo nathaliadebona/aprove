@@ -141,6 +141,20 @@ app.post('/api/projetos/:id/arquivos', exigirLogin, upload.array('arquivos'), (r
     res.json({ mensagem: 'Recebi!' });
 });
 
+app.get('/api/projetos/:id/arquivos', exigirLogin, (req, res) => {
+    const projeto = db.prepare('SELECT id FROM projetos WHERE id = ? AND usuario_id = ?')
+        .get(req.params.id, req.session.usuarioId);
+
+    if (!projeto) {
+        return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
+    }
+
+    const arquivos = db.prepare('SELECT id, nome, tipo, status FROM arquivos WHERE projeto_id = ?')
+        .all(projeto.id);
+
+    res.json(arquivos);
+});
+
 function exigirCliente(req, res, next) {
     if (!req.session.projetoId) {
         return res.redirect(`/entrada.html?link=${req.query.link}`);
