@@ -1,7 +1,7 @@
 const titulo = document.getElementById('projeto-titulo');
 const copiarBtn = document.getElementById('copiar-btn');
-const listaArquivos = document.querySelector('.lista-arquivos');
 const adicionarBtn = document.getElementById('adicionar-btn');
+const quadro = document.getElementById('quadro');
 
 const parametros = new URLSearchParams(window.location.search);
 const id = parametros.get('id');
@@ -15,6 +15,8 @@ const nomesStatus = {
     pendente: 'Pendente'
 };
 
+let cardSelecionado = null;
+
 async function carregarProjeto() {
     const resposta = await fetch(`/api/projetos/${id}`);
     const projeto = await resposta.json();
@@ -27,6 +29,27 @@ async function carregarProjeto() {
 
         copiarBtn.textContent = 'Link copiado!'
     });
+}
+
+function mostrarArquivo(arquivo, card) {
+    quadro.textContent = '';
+
+    if (arquivo.tipo === 'imagem') {
+        const imagem = document.createElement('img');
+        imagem.src = `/api/arquivos/${arquivo.id}/conteudo`;
+        imagem.alt = arquivo.nome;
+        quadro.append(imagem);
+    } else {
+        const pdf = document.createElement('iframe');
+        pdf.src = `/api/arquivos/${arquivo.id}/conteudo`;
+        quadro.append(pdf);
+    }
+
+    if (cardSelecionado) {
+        cardSelecionado.classList.remove('selecionado');
+    }
+    card.classList.add('selecionado');
+    cardSelecionado = card;
 }
 
 async function carregarArquivos() {
@@ -50,6 +73,11 @@ async function carregarArquivos() {
         status.textContent = nomesStatus[arquivo.status];
 
         card.append(nome, tipo, status);
+
+        card.addEventListener('click', () => {
+            mostrarArquivo(arquivo, card);
+        });
+
         adicionarBtn.before(card);
     }
 }
