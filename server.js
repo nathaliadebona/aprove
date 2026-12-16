@@ -122,6 +122,21 @@ app.post('/api/projetos/:id/arquivos', exigirLogin, upload.array('arquivos'), (r
         return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
     }
 
+    for (const arquivo of req.files) {
+        let tipo;
+
+        if (arquivo.mimetype.startsWith('image/')) {
+            tipo = 'imagem';
+        } else if (arquivo.mimetype === 'application/pdf') {
+            tipo = 'pdf';
+        } else {
+            fs.unlinkSync(arquivo.path);
+            return res.status(400).json({ mensagem: 'Só aceito imagens e PDFs.' });
+        }
+
+        console.log(arquivo.originalname, tipo);
+    }
+
     res.json({ mensagem: 'Recebi!' });
 });
 
