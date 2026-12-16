@@ -74,6 +74,18 @@ projetoForm.addEventListener('submit', async (evento) => {
     });
 
     if (resposta.ok) {
+        const projetoCriado = await resposta.json();
+
+        const dados = new FormData();
+        for (const arquivo of campoArquivo.files) {
+            dados.append('arquivos', arquivo);
+        }
+
+        await fetch(`/api/projetos/${projetoCriado.id}/arquivos`, {
+            method: 'POST',
+            body: dados
+        });
+
         projetoModal.close();
         carregarProjetos();
     }   
