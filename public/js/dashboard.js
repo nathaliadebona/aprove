@@ -75,9 +75,13 @@ projetoForm.addEventListener('submit', async (evento) => {
 
     if (resposta.ok) {
         projetoModal.close();
-        projetoForm.reset();
         carregarProjetos();
     }   
+});
+
+projetoModal.addEventListener('close', () => {
+    projetoForm.reset();
+    arquivosTexto.textContent = 'Ou clique para escolher';
 });
 
 carregarProjetos();
