@@ -24,6 +24,20 @@ async function carregarProjetos() {
 function mostrarProjetos(lista) {
     listaProjetos.textContent = '';
 
+    if (lista.length === 0) {
+        const listaVazia = document.createElement('p');
+        listaVazia.className = 'lista-vazia';
+
+        if (todosProjetos.length === 0) {
+            listaVazia.textContent = 'Você ainda não tem projetos. Clique em "+ Novo projeto" pra criar o primeiro!';
+        } else {
+            listaVazia.textContent = 'Nenhum projeto encontrado.';
+        }
+
+        listaProjetos.append(listaVazia);
+        return;
+    }
+
     for (const projeto of lista) {
         const card = document.createElement('a');
         card.className = 'projeto-card';

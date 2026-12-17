@@ -51,6 +51,13 @@
     object-fit: cover;
 }
 
+.lista-vazia {
+    grid-column: 1 / -1;
+    padding: 2rem;
+    text-align: center;
+    color: var(--cor-texto);
+}
+
 /* MODAL NOVO PROJETO */
 #projeto-modal {
     width: 90%;
