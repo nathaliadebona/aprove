@@ -9,14 +9,21 @@ const campoProjeto = document.getElementById('projeto');
 const campoCliente = document.getElementById('cliente');
 const campoSenha = document.getElementById('senha');
 const listaProjetos = document.querySelector('.projetos-cards');
+const campoBusca = document.getElementById('busca');
+
+let todosProjetos = [];
 
 async function carregarProjetos() {
     const resposta = await fetch('/api/projetos');
-    const projetos = await resposta.json();
+    todosProjetos = await resposta.json();
 
+    mostrarProjetos(todosProjetos);
+}
+
+function mostrarProjetos(lista) {
     listaProjetos.textContent = '';
 
-    for (const projeto of projetos) {
+    for (const projeto of lista) {
         const card = document.createElement('a');
         card.className = 'projeto-card';
         card.href = `projeto.html?id=${projeto.id}`;
@@ -101,6 +108,16 @@ projetoForm.addEventListener('submit', async (evento) => {
 projetoModal.addEventListener('close', () => {
     projetoForm.reset();
     arquivosTexto.textContent = 'Ou clique para escolher';
+});
+
+campoBusca.addEventListener('input', () => {
+    const texto = campoBusca.value.toLowerCase();
+
+    const filtrados = todosProjetos.filter((projeto) => {
+        return projeto.nome.toLowerCase().includes(texto) || projeto.cliente.toLowerCase().includes(texto);
+    });
+
+    mostrarProjetos(filtrados);
 });
 
 carregarProjetos();
