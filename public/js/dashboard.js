@@ -24,6 +24,13 @@ async function carregarProjetos() {
         const miniatura = document.createElement('div');
         miniatura.className = 'miniatura';
 
+        if (projeto.capa_id) {
+            const capaImg = document.createElement('img');
+            capaImg.src = `/api/arquivos/${projeto.capa_id}/conteudo`;
+            capaImg.alt = projeto.nome;
+            miniatura.append(capaImg);
+        }
+
         const nome = document.createElement('h3');
         nome.className = 'projeto-nome';
         nome.textContent = projeto.nome;
