@@ -123,7 +123,7 @@ app.delete('/api/projetos/:id', exigirLogin, (req, res) => {
         .all(projeto.id);
 
     for (const arquivo of arquivos) {
-        fs.unlinkSync(`uploads/${arquivo.arquivo}`);
+        fs.rmSync(`uploads/${arquivo.arquivo}`, { force: true });
     }
 
     db.prepare('DELETE FROM arquivos WHERE projeto_id = ?').run(projeto.id);
@@ -206,7 +206,7 @@ app.delete('/api/arquivos/:id', exigirLogin, (req, res) => {
         return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
     }
 
-    fs.unlinkSync(`uploads/${arquivo.arquivo}`);
+    fs.rmSync(`uploads/${arquivo.arquivo}`, { force: true });
     db.prepare('DELETE FROM arquivos WHERE id = ?').run(arquivo.id);
 
     res.json({ mensagem: 'Arquivo removido.' });
