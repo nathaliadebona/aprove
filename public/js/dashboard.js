@@ -10,6 +10,7 @@ const campoCliente = document.getElementById('cliente');
 const campoSenha = document.getElementById('senha');
 const listaProjetos = document.querySelector('.projetos-cards');
 const campoBusca = document.getElementById('busca');
+const campoOrdem = document.getElementById('ordem');
 
 let todosProjetos = [];
 
@@ -17,7 +18,7 @@ async function carregarProjetos() {
     const resposta = await fetch('/api/projetos');
     todosProjetos = await resposta.json();
 
-    mostrarProjetos(todosProjetos);
+    atualizarLista();
 }
 
 function mostrarProjetos(lista) {
@@ -53,6 +54,28 @@ function mostrarProjetos(lista) {
         card.append(miniatura, nome, cliente, status);
         listaProjetos.append(card);
     }
+}
+
+function atualizarLista() {
+    const texto = campoBusca.value.toLowerCase();
+
+    const filtrados = todosProjetos.filter((projeto) => {
+        return projeto.nome.toLowerCase().includes(texto) || projeto.cliente.toLowerCase().includes(texto);
+    });
+
+    if (campoOrdem.value === 'recentes') {
+        filtrados.sort((a, b) => b.id - a.id);
+    }
+
+    if (campoOrdem.value === 'antigos') {
+        filtrados.sort((a, b) => a.id - b.id);
+    }
+
+    if (campoOrdem.value === 'nome') {
+        filtrados.sort((a, b) => a.nome.localeCompare(b.nome));
+    }
+
+    mostrarProjetos(filtrados);
 }
 
 novoProjetoBtn.addEventListener('click', () => {
@@ -111,13 +134,11 @@ projetoModal.addEventListener('close', () => {
 });
 
 campoBusca.addEventListener('input', () => {
-    const texto = campoBusca.value.toLowerCase();
+    atualizarLista();
+});
 
-    const filtrados = todosProjetos.filter((projeto) => {
-        return projeto.nome.toLowerCase().includes(texto) || projeto.cliente.toLowerCase().includes(texto);
-    });
-
-    mostrarProjetos(filtrados);
+campoOrdem.addEventListener('change', () => {
+    atualizarLista();
 });
 
 carregarProjetos();
