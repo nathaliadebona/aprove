@@ -111,6 +111,28 @@ app.get('/api/projetos/:id', exigirLogin, (req, res) => {
     res.json(projeto);
 });
 
+app.delete('/api/projetos/:id', exigirLogin, (req, res) => {
+    const projeto = db.prepare('SELECT id, nome, cliente, link FROM projetos WHERE id = ? AND usuario_id = ?')
+        .get(req.params.id, req.session.usuarioId);
+
+    if (!projeto) {
+        return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
+    }
+
+    const arquivos = db.prepare('SELECT arquivo FROM arquivos WHERE projeto_id = ?')
+        .all(projeto.id);
+
+    for (const arquivo of arquivos) {
+        fs.unlinkSync(`uploads/${arquivo.arquivo}`);
+    }
+
+    db.prepare('DELETE FROM arquivos WHERE projeto_id = ?').run(projeto.id);
+
+    db.prepare('DELETE FROM projetos WHERE id = ?').run(projeto.id);
+
+    res.json({ mensagem: 'Projeto removido.' });
+});
+
 app.post('/api/projetos/:id/arquivos', exigirLogin, upload.array('arquivos'), (req, res) => {
     const projeto = db.prepare('SELECT id FROM projetos WHERE id = ? AND usuario_id = ?')
         .get(req.params.id, req.session.usuarioId);
