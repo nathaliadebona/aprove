@@ -17,6 +17,12 @@
     align-self: center;
 }
 
+.projeto-acoes {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
 .projeto {
     display: grid;
     grid-template-columns: 12.5rem 1fr 17.5rem;
@@ -145,6 +151,10 @@
     .projeto-topo {
         flex-wrap: wrap;
         gap: 1rem;
+    }
+
+    .projeto-acoes {
+        flex-wrap: wrap;
     }
 
     .projeto {

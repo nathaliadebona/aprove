@@ -6,6 +6,7 @@
     --cor-destaques: #ff8fc7;
     --cor-comentario: #a98bff;
     --cor-texto: #141414;
+    --cor-perigo: #ff5c5c;
 
     --fonte-corpo: 'Space Grotesk', sans-serif;
 }
@@ -81,6 +82,11 @@ input {
 .botao-principal {
     font-size: 1rem;
     background-color: var(--cor-botoes);
+}
+
+.botao-perigo {
+    font-size: 1rem;
+    background-color: var(--cor-perigo);
 }
 
 header {
