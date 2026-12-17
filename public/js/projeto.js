@@ -4,6 +4,7 @@ const adicionarBtn = document.getElementById('adicionar-btn');
 const quadro = document.getElementById('quadro');
 const campoNovoArquivo = document.getElementById('arquivo-novo');
 const removerBtn = document.getElementById('remover-btn');
+const removerProjetoBtn = document.getElementById('remover-projeto-btn');
 
 const parametros = new URLSearchParams(window.location.search);
 const id = parametros.get('id');
@@ -19,10 +20,13 @@ const nomesStatus = {
 
 let cardSelecionado = null;
 let arquivoSelecionado = null;
+let projetoSelecionado = null;
 
 async function carregarProjeto() {
     const resposta = await fetch(`/api/projetos/${id}`);
     const projeto = await resposta.json();
+
+    projetoSelecionado = projeto;
 
     titulo.textContent = projeto.nome;
 
@@ -129,6 +133,25 @@ removerBtn.addEventListener('click', async () => {
     });
 
     window.location.reload();
+});
+
+removerProjetoBtn.addEventListener('click', async () => {
+    if (!projetoSelecionado) {
+        return;
+    }
+
+    const confirmou = confirm(`Remover projeto "${projetoSelecionado.nome}"? Todos os arquivos também serão removidos.`);
+    if (!confirmou) {
+        return;
+    }
+
+    const resposta = await fetch(`/api/projetos/${projetoSelecionado.id}`, {
+        method: 'DELETE'
+    });
+
+    if (resposta.ok) {
+        window.location.href = '/dashboard.html';
+    }
 });
 
 carregarProjeto();
