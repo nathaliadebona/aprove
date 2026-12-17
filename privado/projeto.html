@@ -13,17 +13,20 @@
     <link rel="stylesheet" href="css/projeto.css">
 </head>
 <body>
-    <header class="largura">
-        <div class="projeto-topo">
+    <header class="largura projeto-header">
+        <div class="projeto-barra">
             <a href="dashboard.html" id="voltar-btn" class="botao">← Voltar</a>
-            <h1 id="projeto-titulo">Campanha de Verão</h1>
-            <span class="projeto-status status-ajuste">Precisa de ajuste</span>
+            
+            <div class="projeto-acoes">
+                <button type="button" id="copiar-btn" class="botao-principal">Copiar link</button>
+                <button type="button" id="remover-projeto-btn" class="botao botao-perigo">Remover projeto</button>
+            </div>
         </div>
 
-        <div class="projeto-acoes">
-            <button type="button" id="copiar-btn" class="botao-principal">Copiar link</button>
-            <button type="button" id="remover-projeto-btn" class="botao botao-perigo">Remover projeto</button>
-        </div>
+        <div class="projeto-info">
+            <h1 id="projeto-titulo">Campanha de Verão</h1>
+            <span class="projeto-status status-ajuste">Precisa de ajuste</span>
+        </div>   
     </header>
 
     <main class="projeto largura">
