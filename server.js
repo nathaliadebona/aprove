@@ -94,8 +94,12 @@ app.post('/api/projetos', exigirLogin, (req, res) => {
 });
 
 app.get('/api/projetos', exigirLogin, (req, res) => {
-    const projetos = db.prepare('SELECT id, nome, cliente, link FROM projetos WHERE usuario_id = ?')
-        .all(req.session.usuarioId);
+    const projetos = db.prepare(`
+        SELECT id, nome, cliente, link,
+            (SELECT id FROM arquivos WHERE projeto_id = projetos.id AND tipo = 'imagem' ORDER BY id LIMIT 1) AS capa_id
+        FROM projetos
+        WHERE usuario_id = ?
+    `).all(req.session.usuarioId);
 
     res.json(projetos);
 });
