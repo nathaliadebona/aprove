@@ -13,6 +13,8 @@ const campoCliente = document.getElementById('editar-cliente');
 const campoSenha = document.getElementById('editar-senha');
 const editarForm = document.getElementById('editar-form');
 
+const menu = document.querySelector('.menu');
+
 const parametros = new URLSearchParams(window.location.search);
 const id = parametros.get('id');
 
@@ -169,6 +171,8 @@ editarBtn.addEventListener('click', () => {
     campoNome.value = projetoSelecionado.nome;
     campoCliente.value = projetoSelecionado.cliente;
     editarModal.showModal();
+
+    menu.open = false;
 });
 
 fecharModalBtn.addEventListener('click', () => {
@@ -199,6 +203,12 @@ editarForm.addEventListener('submit', async (evento) => {
 
     if (resposta.ok) {
         window.location.reload();
+    }
+});
+
+document.addEventListener('click', (evento) => {
+    if (!menu.contains(evento.target)) {
+        menu.open = false;
     }
 });
 
