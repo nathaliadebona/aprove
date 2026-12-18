@@ -159,3 +159,19 @@ header {
 .mensagem-erro:empty {
     display: none;
 }
+
+/* AVISO */
+.aviso {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    z-index: 1000;
+    width: 90%;
+    max-width: 25rem;
+    padding: 1rem;
+    border: 0.125rem solid var(--cor-texto);
+    font-weight: bold;
+    background-color: var(--cor-destaques);
+    box-shadow: 0.375rem 0.375rem 0rem var(--cor-texto);
+    transform: translateX(-50%);
+}
