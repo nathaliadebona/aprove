@@ -137,6 +137,31 @@ app.delete('/api/projetos/:id', exigirLogin, (req, res) => {
     res.json({ mensagem: 'Projeto removido.' });
 });
 
+app.put('/api/projetos/:id', exigirLogin, (req, res) => {
+    const projeto = db.prepare('SELECT id, nome, cliente, link FROM projetos WHERE id = ? AND usuario_id = ?')
+        .get(req.params.id, req.session.usuarioId);
+
+    if (!projeto) {
+        return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
+    }
+
+    const { nome, cliente, senha } = req.body;
+
+    if (!nome || !cliente) {
+        return res.status(400).json({ mensagem: 'Preencha nome e cliente.' });
+    }
+
+    db.prepare('UPDATE projetos SET nome = ?, cliente = ? WHERE id = ?').run(nome, cliente, projeto.id);
+
+    if (senha) {
+        const senhaHash = bcrypt.hashSync(senha, 10);
+
+        db.prepare('UPDATE projetos SET senha_hash = ? WHERE id = ?').run(senhaHash, projeto.id);
+    }
+
+    res.json({ mensagem: 'Projeto atualizado.'});
+});
+
 app.post('/api/projetos/:id/arquivos', exigirLogin, upload.array('arquivos'), (req, res) => {
     const projeto = db.prepare('SELECT id FROM projetos WHERE id = ? AND usuario_id = ?')
         .get(req.params.id, req.session.usuarioId);
