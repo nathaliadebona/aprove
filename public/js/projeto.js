@@ -12,6 +12,7 @@ const campoNome = document.getElementById('editar-nome');
 const campoCliente = document.getElementById('editar-cliente');
 const campoSenha = document.getElementById('editar-senha');
 const editarForm = document.getElementById('editar-form');
+const mensagemErro = document.getElementById('editar-erro');
 
 const menu = document.querySelector('.menu');
 
@@ -181,10 +182,12 @@ fecharModalBtn.addEventListener('click', () => {
 
 editarModal.addEventListener('close', () => {
     editarForm.reset();
+    mensagemErro.textContent = '';
 });
 
 editarForm.addEventListener('submit', async (evento) => {
     evento.preventDefault();
+    mensagemErro.textContent = '';
 
     const dados = {
         nome: campoNome.value,
@@ -203,6 +206,9 @@ editarForm.addEventListener('submit', async (evento) => {
 
     if (resposta.ok) {
         window.location.reload();
+    } else {
+        const dadosErro = await resposta.json();
+        mensagemErro.textContent = dadosErro.mensagem;
     }
 });
 

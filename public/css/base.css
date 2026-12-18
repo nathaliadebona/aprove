@@ -149,3 +149,13 @@ header {
     flex-direction: column;
     gap: 1rem;
 }
+
+.mensagem-erro {
+    font-size: 0.875rem;
+    font-weight: bold;
+    color: var(--cor-perigo);
+}
+
+.mensagem-erro:empty {
+    display: none;
+}
