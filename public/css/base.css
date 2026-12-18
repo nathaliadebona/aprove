@@ -121,3 +121,31 @@ header {
 .status-aprovado {
     background-color: var(--cor-botoes);
 }
+
+/* MODAL */
+.modal {
+    width: 90%;
+    max-width: 35rem;
+    margin: auto;
+    padding: 1.5rem;
+    border: 0.188rem solid var(--cor-texto);
+    background-color: var(--cor-fundo);
+    box-shadow: 0.375rem 0.375rem 0rem var(--cor-texto);
+}
+
+.modal::backdrop {
+    background-color: rgba(20, 20, 20, 0.55);
+}
+
+.modal-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
