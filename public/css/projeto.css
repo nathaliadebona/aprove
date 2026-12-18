@@ -23,6 +23,45 @@
     gap: 1rem;
 }
 
+.menu-botao {
+    padding: 0.5rem 1rem;
+    border: 0.125rem solid var(--cor-texto);
+    font-weight: bold;
+    font-size: 1rem;
+    list-style: none;
+    background-color: #ffffff;
+    box-shadow: 0.25rem 0.25rem 0rem rgba(20, 20, 20, 1);
+    cursor: pointer;
+}
+
+.menu-botao::-webkit-details-marker {
+    display: none;
+}
+
+.menu {
+    position: relative;
+}
+
+.menu-lista {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding: 1rem;
+    white-space: nowrap;
+    border: 0.188rem solid var(--cor-texto);
+    background-color: var(--cor-fundo);
+    box-shadow: 0.25rem 0.25rem 0rem var(--cor-texto);
+}
+
+.menu-lista button {
+    font-size: 1rem;
+}
+
 .projeto-info {
     display: flex;
     flex-direction: column;
