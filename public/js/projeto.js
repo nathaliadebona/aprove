@@ -5,6 +5,13 @@ const quadro = document.getElementById('quadro');
 const campoNovoArquivo = document.getElementById('arquivo-novo');
 const removerBtn = document.getElementById('remover-btn');
 const removerProjetoBtn = document.getElementById('remover-projeto-btn');
+const editarBtn = document.getElementById('editar-btn');
+const fecharModalBtn = document.getElementById('fechar-editar-btn');
+const editarModal = document.getElementById('editar-modal');
+const campoNome = document.getElementById('editar-nome');
+const campoCliente = document.getElementById('editar-cliente');
+const campoSenha = document.getElementById('editar-senha');
+const editarForm = document.getElementById('editar-form');
 
 const parametros = new URLSearchParams(window.location.search);
 const id = parametros.get('id');
@@ -151,6 +158,47 @@ removerProjetoBtn.addEventListener('click', async () => {
 
     if (resposta.ok) {
         window.location.href = '/dashboard.html';
+    }
+});
+
+editarBtn.addEventListener('click', () => {
+    if (!projetoSelecionado) {
+        return;
+    }
+
+    campoNome.value = projetoSelecionado.nome;
+    campoCliente.value = projetoSelecionado.cliente;
+    editarModal.showModal();
+});
+
+fecharModalBtn.addEventListener('click', () => {
+    editarModal.close();
+});
+
+editarModal.addEventListener('close', () => {
+    editarForm.reset();
+});
+
+editarForm.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+
+    const dados = {
+        nome: campoNome.value,
+        cliente: campoCliente.value
+    };
+
+    if (campoSenha.value) {
+        dados.senha = campoSenha.value;
+    }
+
+    const resposta = await fetch(`/api/projetos/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dados)
+    });
+
+    if (resposta.ok) {
+        window.location.reload();
     }
 });
 

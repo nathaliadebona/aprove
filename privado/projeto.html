@@ -19,6 +19,7 @@
             
             <div class="projeto-acoes">
                 <button type="button" id="copiar-btn" class="botao-principal">Copiar link</button>
+                <button type="button" id="editar-btn" class="botao">Editar projeto</button>
                 <button type="button" id="remover-projeto-btn" class="botao botao-perigo">Remover projeto</button>
             </div>
         </div>
@@ -52,6 +53,32 @@
             </article>
         </aside>
     </main>
+
+    <dialog class="modal" id="editar-modal">
+        <div class="modal-topo">
+            <h2>Editar projeto</h2>
+            <button type="button" id="fechar-editar-btn" aria-label="Fechar">×</button>
+        </div>
+
+        <form id="editar-form" class="modal-form">
+            <div class="campo">
+                <label for="editar-nome">Nome do projeto</label>
+                <input type="text" id="editar-nome" placeholder="Campanha de Verão">
+            </div>
+
+            <div class="campo">
+                <label for="editar-cliente">Cliente</label>
+                <input type="text" id="editar-cliente" placeholder="Marina">
+            </div>
+
+            <div class="campo">
+                <label for="editar-senha">Senha para o cliente</label>
+                <input type="password" id="editar-senha" placeholder="Deixe em branco para manter a atual">
+            </div>
+
+            <button type="submit" id="editar-projeto-btn" class="botao-principal">Salvar alterações</button>
+        </form>
+    </dialog>
 
     <script src="js/projeto.js"></script>
 </body>
