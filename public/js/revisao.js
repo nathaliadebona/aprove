@@ -2,6 +2,7 @@ const projetoTitulo = document.getElementById('projeto-titulo');
 const aprovarBtn = document.getElementById('aprovar-btn');
 const ajusteBtn = document.getElementById('ajuste-btn');
 const projetoStatus = document.getElementById('projeto-status');
+const aprovarTudoBtn = document.getElementById('aprovar-tudo-btn');
 
 const listaArquivos = document.querySelector('.lista-arquivos');
 const quadro = document.querySelector('.arquivo-quadro');
@@ -142,6 +143,19 @@ aprovarBtn.addEventListener('click', () => {
 
 ajusteBtn.addEventListener('click', () => {
     mudarStatus('ajustar');
+});
+
+aprovarTudoBtn.addEventListener('click', async () => {
+    const resposta = await fetch('/api/revisao/status', {
+        method: 'PUT'
+    });
+    
+    if (resposta.ok) {
+        window.location.reload();
+    } else {
+        const erro = await resposta.json();
+        mostrarAviso(erro.mensagem);
+    }
 });
 
 carregarRevisao();
