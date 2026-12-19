@@ -3,6 +3,7 @@ const aprovarBtn = document.getElementById('aprovar-btn');
 const ajusteBtn = document.getElementById('ajuste-btn');
 const projetoStatus = document.getElementById('projeto-status');
 const aprovarTudoBtn = document.getElementById('aprovar-tudo-btn');
+const comentariosLista = document.getElementById('comentarios-lista');
 
 const listaArquivos = document.querySelector('.lista-arquivos');
 const quadro = document.querySelector('.arquivo-quadro');
@@ -98,6 +99,8 @@ function mostrarArquivo(arquivo, card) {
 
     card.classList.add('selecionado');
     cardSelecionado = card;
+
+    carregarComentarios(arquivo);
 }
 
 async function mudarStatus(novoStatus) {
@@ -135,6 +138,33 @@ async function atualizarStatusProjeto() {
     const dados = await resposta.json();
 
     mostrarStatusProjeto(dados.status);
+}
+
+async function carregarComentarios(arquivo) {
+    const resposta = await fetch(`/api/revisao/arquivos/${arquivo.id}/comentarios`);
+    const comentarios = await resposta.json();
+
+    const antigos = comentariosLista.querySelectorAll('.comentario-card');
+
+    for (const antigo of antigos) {
+        antigo.remove();
+    }
+
+    comentarios.forEach((comentario, indice) => {
+        const card = document.createElement('article');
+        card.className = 'comentario-card';
+
+        const autor = document.createElement('h3');
+        autor.className = 'comentario-autor';
+        autor.textContent = `${indice + 1} · ${comentario.autor}`;
+
+        const texto = document.createElement('p');
+        texto.className = 'comentario-texto';
+        texto.textContent = comentario.texto;
+
+        card.append(autor, texto);
+        comentariosLista.append(card);
+    });
 }
 
 aprovarBtn.addEventListener('click', () => {
