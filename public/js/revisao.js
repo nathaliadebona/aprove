@@ -37,11 +37,7 @@ async function carregarRevisao() {
     const dados = await resposta.json();
 
     projetoTitulo.textContent = dados.nome;
-    projetoStatus.textContent = selosStatus[dados.status];
-
-    if (corStatus[dados.status]) {
-        projetoStatus.classList.add(corStatus[dados.status]);
-    }
+    mostrarStatusProjeto(dados.status);
 
     let primeiroCard = null;
 
@@ -76,6 +72,8 @@ async function carregarRevisao() {
     if (primeiroCard) {
         primeiroCard.click();
     }
+    
+    mostrarStatusProjeto(dados.status);
 }
 
 function mostrarArquivo(arquivo, card) {
@@ -115,10 +113,27 @@ async function mudarStatus(novoStatus) {
     if (resposta.ok) {
         arquivoSelecionado.status = novoStatus;
         cardSelecionado.querySelector('.projeto-status').textContent = nomesStatus[novoStatus];
+        atualizarStatusProjeto();
     } else {
         const erro = await resposta.json();
         mostrarAviso(erro.mensagem);
     }
+}
+
+function mostrarStatusProjeto(status) {
+    projetoStatus.classList.remove('status-ajuste', 'status-aprovado');
+    projetoStatus.textContent = selosStatus[status];
+
+    if (corStatus[status]) {
+        projetoStatus.classList.add(corStatus[status]);
+    }
+}
+
+async function atualizarStatusProjeto() {
+    const resposta = await fetch('/api/revisao');
+    const dados = await resposta.json();
+
+    mostrarStatusProjeto(dados.status);
 }
 
 aprovarBtn.addEventListener('click', () => {
