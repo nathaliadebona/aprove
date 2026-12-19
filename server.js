@@ -266,6 +266,23 @@ app.get('/api/revisao', (req, res) => {
     res.json({ nome: projeto.nome, arquivos: arquivos });
 })
 
+app.get('/api/revisao/arquivos/:id/conteudo', exigirCliente, (req, res) => {
+    if (!req.session.projetoId) {
+        return res.status(401).json({ mensagem: 'Faça o acesso antes' });
+    }
+
+    const arquivo = db.prepare('SELECT arquivo, mimetype FROM arquivos WHERE id = ? and projeto_id = ?')
+        .get(req.params.id, req.session.projetoId);
+
+    if (!arquivo) {
+        return res.status(404).json({ mensagem: 'Arquivo não encontrado' });
+    } 
+
+    res.type(arquivo.mimetype);
+
+    res.sendFile(`uploads/${arquivo.arquivo}`, { root: __dirname });
+});
+
 app.get('/api/entrada/:link', (req, res) => {
     const projeto = db.prepare('SELECT nome FROM projetos WHERE link = ?')
         .get(req.params.link);

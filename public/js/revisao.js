@@ -1,5 +1,6 @@
 const projetoTitulo = document.getElementById('projeto-titulo');
 const listaArquivos = document.querySelector('.lista-arquivos');
+const quadro = document.querySelector('.arquivo-quadro');
 
 const nomesTipo = {
     imagem: 'Imagem',
@@ -11,6 +12,9 @@ const nomesStatus = {
     aprovado: 'Aprovado',
     ajustar: 'Ajustar'
 };
+
+let cardSelecionado = null;
+let arquivoSelecionado = null;
 
 async function carregarRevisao() {
     const resposta = await fetch(`/api/revisao`);
@@ -39,6 +43,10 @@ async function carregarRevisao() {
         card.append(nome, tipo, status);
         listaArquivos.append(card);
 
+        card.addEventListener('click', () => {
+            mostrarArquivo(arquivo, card);
+        });
+
         if (!primeiroCard) {
             primeiroCard = card;
         }
@@ -47,6 +55,29 @@ async function carregarRevisao() {
     if (primeiroCard) {
         primeiroCard.click();
     }
+}
+
+function mostrarArquivo(arquivo, card) {
+    arquivoSelecionado = arquivo;
+    quadro.textContent = '';
+
+    if (arquivo.tipo === 'imagem') {
+        const imagem = document.createElement('img');
+        imagem.src = `/api/revisao/arquivos/${arquivo.id}/conteudo`;
+        imagem.alt = arquivo.nome;
+        quadro.append(imagem);
+    } else {
+        const pdf = document.createElement('iframe');
+        pdf.src = `/api/revisao/arquivos/${arquivo.id}/conteudo`;
+        quadro.append(pdf);
+    }
+
+    if (cardSelecionado) {
+        cardSelecionado.classList.remove('selecionado');
+    }
+
+    card.classList.add('selecionado');
+    cardSelecionado = card;
 }
 
 carregarRevisao();
