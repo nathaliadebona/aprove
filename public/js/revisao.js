@@ -83,10 +83,15 @@ function mostrarArquivo(arquivo, card) {
     quadro.textContent = '';
 
     if (arquivo.tipo === 'imagem') {
+        const imagemArea = document.createElement('div');
+        imagemArea.className = 'imagem-area';
+
         const imagem = document.createElement('img');
         imagem.src = `/api/revisao/arquivos/${arquivo.id}/conteudo`;
         imagem.alt = arquivo.nome;
-        quadro.append(imagem);
+
+        quadro.append(imagemArea);
+        imagemArea.append(imagem);
     } else {
         const pdf = document.createElement('iframe');
         pdf.src = `/api/revisao/arquivos/${arquivo.id}/conteudo`;
@@ -150,6 +155,12 @@ async function carregarComentarios(arquivo) {
         antigo.remove();
     }
 
+    const pontosAntigos = quadro.querySelectorAll('.ponto-comentario');
+
+    for (const pontoAntigo of pontosAntigos) {
+        pontoAntigo.remove();
+    }
+
     comentarios.forEach((comentario, indice) => {
         const card = document.createElement('article');
         card.className = 'comentario-card';
@@ -164,6 +175,23 @@ async function carregarComentarios(arquivo) {
 
         card.append(autor, texto);
         comentariosLista.append(card);
+    });
+
+    const area = quadro.querySelector('.imagem-area');
+
+    if (!area) {
+        return;
+    }
+
+    comentarios.forEach((comentario, indice) => {
+        const ponto = document.createElement('button');
+        ponto.className = 'ponto-comentario';
+        ponto.type = 'button';
+        ponto.textContent = indice + 1;
+        ponto.style.left = `${comentario.x}%`;
+        ponto.style.top = `${comentario.y}%`;
+
+        area.append(ponto);
     });
 }
 
