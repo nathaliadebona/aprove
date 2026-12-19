@@ -283,6 +283,28 @@ app.get('/api/revisao/arquivos/:id/conteudo', exigirCliente, (req, res) => {
     res.sendFile(`uploads/${arquivo.arquivo}`, { root: __dirname });
 });
 
+app.put('/api/revisao/arquivos/:id/status', (req, res) => {
+    if (!req.session.projetoId) {
+        return res.status(401).json({ mensagem: 'Faça o acesso antes' });
+    }
+
+    const { status } = req.body;
+
+    if (!['aprovado', 'ajustar'].includes(status)) {
+        return res.status(400).json({ mensagem: 'Status inválido' });
+    }
+
+    const resultado = db.prepare('UPDATE arquivos SET status = ? WHERE id = ? AND projeto_id = ?')
+        .run(status, req.params.id, req.session.projetoId);
+
+    if (resultado.changes === 0) {
+        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+    }
+
+    res.json({ mensagem: 'Status atualizado' });
+});
+ 
+
 app.get('/api/entrada/:link', (req, res) => {
     const projeto = db.prepare('SELECT nome FROM projetos WHERE link = ?')
         .get(req.params.link);
