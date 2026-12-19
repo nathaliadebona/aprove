@@ -263,6 +263,18 @@ app.get('/api/revisao', (req, res) => {
     const arquivos = db.prepare('SELECT id, nome, tipo, status FROM arquivos WHERE projeto_id = ?')
         .all(req.session.projetoId);
 
+    let statusProjeto;
+
+    if (arquivos.length === 0) {
+        statusProjeto = 'aguardando';
+    } else if (arquivos.some((arquivo) => arquivo.status === 'ajustar')) {
+        statusProjeto = 'ajuste';
+    } else if (arquivos.some((arquivo) => arquivo.status === 'pendente')) {
+        statusProjeto = 'aguardando';
+    } else {
+        statusProjeto = 'aprovado';
+    }
+
     res.json({ nome: projeto.nome, arquivos: arquivos });
 })
 
