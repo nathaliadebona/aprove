@@ -92,6 +92,18 @@ function mostrarArquivo(arquivo, card) {
 
         quadro.append(imagemArea);
         imagemArea.append(imagem);
+
+        imagemArea.addEventListener('click', (evento) => {
+            if (evento.target.closest('.ponto-comentario')) {
+                return;
+            }
+
+            const retangulo = imagemArea.getBoundingClientRect();
+            const x = (evento.clientX - retangulo.left) / retangulo.width * 100;
+            const y = (evento.clientY - retangulo.top) / retangulo.height * 100;
+        
+            console.log(x, y);
+        });
     } else {
         const pdf = document.createElement('iframe');
         pdf.src = `/api/revisao/arquivos/${arquivo.id}/conteudo`;
