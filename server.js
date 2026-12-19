@@ -252,6 +252,20 @@ app.get('/revisao.html', exigirCliente, (req, res) => {
     res.sendFile('privado/revisao.html', { root: __dirname });
 });
 
+app.get('/api/revisao', (req, res) => {
+    if (!req.session.projetoId) {
+        return res.status(401).json({ mensagem: 'Faça o acesso antes.' })
+    }
+
+    const projeto = db.prepare('SELECT id, nome FROM projetos WHERE id = ?')
+        .get(req.session.projetoId);
+
+    const arquivos = db.prepare('SELECT id, nome, tipo, status FROM arquivos WHERE projeto_id = ?')
+        .all(req.session.projetoId);
+
+    res.json({ nome: projeto.nome, arquivos: arquivos });
+})
+
 app.get('/api/entrada/:link', (req, res) => {
     const projeto = db.prepare('SELECT nome FROM projetos WHERE link = ?')
         .get(req.params.link);
