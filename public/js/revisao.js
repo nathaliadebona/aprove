@@ -245,4 +245,27 @@ cancelarBtn.addEventListener('click', () => {
     fecharFormulario();
 });
 
+comentarioForm.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+
+    if (!posicaoNova) {
+        return;
+    }
+
+    const resposta = await fetch(`/api/revisao/arquivos/${arquivoSelecionado.id}/comentarios`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ texto: comentarioTexto.value, x: posicaoNova.x, y: posicaoNova.y })
+    });
+        
+    if (resposta.ok) {
+        fecharFormulario();
+        carregarComentarios(arquivoSelecionado);
+    } else {
+        const erro = await resposta.json();
+        mostrarAviso(erro.mensagem);
+    }
+
+});
+
 carregarRevisao();
