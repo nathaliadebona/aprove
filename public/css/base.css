@@ -26,7 +26,7 @@ body {
     background-color: var(--cor-fundo);
 }
 
-input, button, select {
+input, button, select, textarea {
     font-family: inherit;
     color: inherit;
 }

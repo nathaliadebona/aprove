@@ -4,6 +4,9 @@ const ajusteBtn = document.getElementById('ajuste-btn');
 const projetoStatus = document.getElementById('projeto-status');
 const aprovarTudoBtn = document.getElementById('aprovar-tudo-btn');
 const comentariosLista = document.getElementById('comentarios-lista');
+const comentarioForm = document.getElementById('comentario-form');
+const comentarioTexto = document.getElementById('comentario-texto');
+const cancelarBtn = document.getElementById('comentario-cancelar');
 
 const listaArquivos = document.querySelector('.lista-arquivos');
 const quadro = document.querySelector('.arquivo-quadro');
@@ -33,6 +36,7 @@ const corStatus = {
 
 let cardSelecionado = null;
 let arquivoSelecionado = null;
+let posicaoNova = null;
 
 async function carregarRevisao() {
     const resposta = await fetch(`/api/revisao`);
@@ -81,6 +85,7 @@ async function carregarRevisao() {
 function mostrarArquivo(arquivo, card) {
     arquivoSelecionado = arquivo;
     quadro.textContent = '';
+    fecharFormulario();
 
     if (arquivo.tipo === 'imagem') {
         const imagemArea = document.createElement('div');
@@ -102,7 +107,9 @@ function mostrarArquivo(arquivo, card) {
             const x = (evento.clientX - retangulo.left) / retangulo.width * 100;
             const y = (evento.clientY - retangulo.top) / retangulo.height * 100;
         
-            console.log(x, y);
+            posicaoNova = { x: x, y: y };
+            comentarioForm.hidden = false;
+            comentarioTexto.focus();
         });
     } else {
         const pdf = document.createElement('iframe');
@@ -207,6 +214,12 @@ async function carregarComentarios(arquivo) {
     });
 }
 
+function fecharFormulario() {
+    posicaoNova = null;
+    comentarioTexto.value = '';
+    comentarioForm.hidden = true;
+}
+
 aprovarBtn.addEventListener('click', () => {
     mudarStatus('aprovado');
 });
@@ -226,6 +239,10 @@ aprovarTudoBtn.addEventListener('click', async () => {
         const erro = await resposta.json();
         mostrarAviso(erro.mensagem);
     }
+});
+
+cancelarBtn.addEventListener('click', () => {
+    fecharFormulario();
 });
 
 carregarRevisao();
