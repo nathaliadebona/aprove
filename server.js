@@ -326,6 +326,34 @@ app.put('/api/revisao/arquivos/:id/status', (req, res) => {
 
     res.json({ mensagem: 'Status atualizado' });
 });
+
+app.post('/api/revisao/arquivos/:id/comentarios', (req, res) => {
+    if (!req.session.projetoId) {
+        return res.status(401).json({ mensagem: 'Faça o acesso antes' });
+    }
+
+    const { texto, x, y } = req.body;
+
+    if (!texto || texto.trim() === '') {
+         return res.status(400).json({ mensagem: 'Escreva o comentário.' });
+    }
+
+    if (typeof x !== 'number' || x < 0 || x > 100 || typeof y !== 'number' || y < 0 || y > 100) {
+        return res.status(400).json({ mensagem: 'Posição inválida.' });
+    }
+
+    const arquivo = db.prepare('SELECT id FROM arquivos WHERE id = ? AND projeto_id = ?')
+        .get(req.params.id, req.session.projetoId);
+
+    if (!arquivo) {
+        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+    }   
+    
+    db.prepare('INSERT INTO comentarios (arquivo_id, autor, texto, x, y) VALUES (?, ?, ?, ?, ?)')
+        .run(arquivo.id, req.session.clienteNome, texto.trim(), x, y);
+
+    res.status(201).json({ mensagem: 'Comentário salvo.' });
+});
  
 
 app.get('/api/entrada/:link', (req, res) => {
