@@ -275,7 +275,7 @@ app.get('/api/revisao', (req, res) => {
         statusProjeto = 'aprovado';
     }
 
-    res.json({ nome: projeto.nome, arquivos: arquivos });
+    res.json({ nome: projeto.nome, status: statusProjeto, arquivos: arquivos });
 })
 
 app.get('/api/revisao/arquivos/:id/conteudo', exigirCliente, (req, res) => {

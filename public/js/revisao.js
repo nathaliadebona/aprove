@@ -1,6 +1,7 @@
 const projetoTitulo = document.getElementById('projeto-titulo');
 const aprovarBtn = document.getElementById('aprovar-btn');
 const ajusteBtn = document.getElementById('ajuste-btn');
+const projetoStatus = document.getElementById('projeto-status');
 
 const listaArquivos = document.querySelector('.lista-arquivos');
 const quadro = document.querySelector('.arquivo-quadro');
@@ -16,6 +17,18 @@ const nomesStatus = {
     ajustar: 'Ajustar'
 };
 
+const selosStatus = {
+    ajuste: 'Precisa de ajuste',
+    aguardando: 'Aguardando cliente',
+    aprovado: 'Aprovado'
+};
+
+const corStatus = {
+    ajuste: 'status-ajuste',
+    aguardando: '',
+    aprovado: 'status-aprovado'
+};
+
 let cardSelecionado = null;
 let arquivoSelecionado = null;
 
@@ -24,6 +37,11 @@ async function carregarRevisao() {
     const dados = await resposta.json();
 
     projetoTitulo.textContent = dados.nome;
+    projetoStatus.textContent = selosStatus[dados.status];
+
+    if (corStatus[dados.status]) {
+        projetoStatus.classList.add(corStatus[dados.status]);
+    }
 
     let primeiroCard = null;
 
