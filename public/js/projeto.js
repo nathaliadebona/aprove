@@ -120,12 +120,18 @@ campoNovoArquivo.addEventListener('change', async () => {
         dados.append('arquivos', arquivo);
     }
 
-    await fetch(`/api/projetos/${id}/arquivos`, {
+    const resposta = await fetch(`/api/projetos/${id}/arquivos`, {
         method: 'POST',
         body: dados
     });
 
-    window.location.reload();
+    if (resposta.ok) {
+        window.location.reload();
+    } else {
+        const dadosErro = await resposta.json();
+        mostrarAviso(dadosErro.mensagem);
+        campoNovoArquivo.value = '';
+    }
 });
 
 removerBtn.addEventListener('click', async () => {
