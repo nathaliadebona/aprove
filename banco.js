@@ -33,4 +33,15 @@ db.exec(`
     )
 `);
 
+db.exec(`
+    CREATE TABLE IF NOT EXISTS comentarios (
+        id INTEGER PRIMARY KEY,
+        arquivo_id INTEGER NOT NULL REFERENCES arquivos(id),
+        autor TEXT NOT NULL,
+        texto TEXT NOT NULL,
+        x REAL NOT NULL,
+        y REAL NOT NULL
+    )
+`);
+
 module.exports = db;
