@@ -354,6 +354,24 @@ app.post('/api/revisao/arquivos/:id/comentarios', (req, res) => {
 
     res.status(201).json({ mensagem: 'Comentário salvo.' });
 });
+
+app.get('/api/revisao/arquivos/:id/comentarios', (req, res) => {
+    if (!req.session.projetoId) {
+        return res.status(401).json({ mensagem: 'Faça o acesso antes' });
+    }
+
+    const arquivo = db.prepare('SELECT id FROM arquivos WHERE id = ? AND projeto_id = ?')
+        .get(req.params.id, req.session.projetoId);
+
+    if (!arquivo) {
+        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+    }  
+
+    const comentarios = db.prepare('SELECT id, autor, texto, x, y FROM comentarios WHERE arquivo_id = ? ORDER BY id')
+        .all(arquivo.id);
+
+    res.json(comentarios);
+});
  
 
 app.get('/api/entrada/:link', (req, res) => {
