@@ -1,4 +1,7 @@
 const projetoTitulo = document.getElementById('projeto-titulo');
+const aprovarBtn = document.getElementById('aprovar-btn');
+const ajusteBtn = document.getElementById('ajuste-btn');
+
 const listaArquivos = document.querySelector('.lista-arquivos');
 const quadro = document.querySelector('.arquivo-quadro');
 
@@ -79,5 +82,33 @@ function mostrarArquivo(arquivo, card) {
     card.classList.add('selecionado');
     cardSelecionado = card;
 }
+
+async function mudarStatus(novoStatus) {
+    if (!arquivoSelecionado) {
+        return;
+    }
+
+    const resposta = await fetch(`/api/revisao/arquivos/${arquivoSelecionado.id}/status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: novoStatus })
+    });
+
+    if (resposta.ok) {
+        arquivoSelecionado.status = novoStatus;
+        cardSelecionado.querySelector('.projeto-status').textContent = nomesStatus[novoStatus];
+    } else {
+        const erro = await resposta.json();
+        mostrarAviso(erro.mensagem);
+    }
+}
+
+aprovarBtn.addEventListener('click', () => {
+    mudarStatus('aprovado');
+});
+
+ajusteBtn.addEventListener('click', () => {
+    mudarStatus('ajustar');
+});
 
 carregarRevisao();
