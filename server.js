@@ -295,6 +295,17 @@ app.get('/api/revisao/arquivos/:id/conteudo', exigirCliente, (req, res) => {
     res.sendFile(`uploads/${arquivo.arquivo}`, { root: __dirname });
 });
 
+app.put('/api/revisao/status', (req, res) => {
+    if (!req.session.projetoId) {
+        return res.status(401).json({ mensagem: 'Faça o acesso antes' });
+    }
+
+    db.prepare("UPDATE arquivos SET status = 'aprovado' WHERE projeto_id = ?")
+        .run(req.session.projetoId);
+        
+    res.json({ mensagem: 'Tudo aprovado.' });
+});
+
 app.put('/api/revisao/arquivos/:id/status', (req, res) => {
     if (!req.session.projetoId) {
         return res.status(401).json({ mensagem: 'Faça o acesso antes' });
