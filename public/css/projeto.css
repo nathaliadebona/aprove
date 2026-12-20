@@ -153,7 +153,13 @@
     position: absolute;
     width: 2.75rem;
     height: 2.75rem;
-    background-color: var(--cor-comentario);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.125rem solid var(--cor-texto);
+    font-weight: 800;
+    background-color: #a98bff;
+    box-shadow: 0.25rem 0.25rem 0rem var(--cor-texto);
     transform: translate(-50%, -50%);
 }
 

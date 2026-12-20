@@ -136,11 +136,10 @@ async function carregarComentarios(arquivoId) {
     for (const [indice, comentario] of comentarios.entries()) {
         const comentarioCard = document.createElement('article');
         comentarioCard.className = 'comentario-card';
-        comentarioCard.textContent = `${indice + 1} · ${comentario.autor}`;
 
         const comentarioAutor = document.createElement('h3');
         comentarioAutor.className = 'comentario-autor';
-        comentarioAutor.textContent = comentario.autor;
+        comentarioAutor.textContent = `${indice + 1} · ${comentario.autor}`;
 
         const comentarioTexto = document.createElement('p');
         comentarioTexto.className = 'comentario-texto';
