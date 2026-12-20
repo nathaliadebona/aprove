@@ -236,6 +236,12 @@
     gap: 1rem;
 }
 
+#lista-comentarios {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
 @media (max-width: 48rem) {
     .projeto-acoes {
         flex-wrap: wrap;
