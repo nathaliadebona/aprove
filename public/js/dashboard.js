@@ -11,6 +11,7 @@ const campoSenha = document.getElementById('senha');
 const listaProjetos = document.querySelector('.projetos-cards');
 const campoBusca = document.getElementById('busca');
 const campoOrdem = document.getElementById('ordem');
+const verSenhaBtn = document.getElementById('ver-senha-criar');
 
 const selosStatus = {
     ajuste: 'Precisa de ajuste',
@@ -160,6 +161,11 @@ projetoForm.addEventListener('submit', async (evento) => {
 
 projetoModal.addEventListener('close', () => {
     projetoForm.reset();
+
+    campoSenha.type = 'password';
+    verSenhaBtn.textContent = 'Mostrar';
+    verSenhaBtn.setAttribute('aria-label', 'Mostrar senha');
+
     arquivosTexto.textContent = 'Ou clique para escolher';
 });
 
@@ -169,6 +175,18 @@ campoBusca.addEventListener('input', () => {
 
 campoOrdem.addEventListener('change', () => {
     atualizarLista();
+});
+
+verSenhaBtn.addEventListener('click', () => {
+    if (campoSenha.type === 'password') {
+        campoSenha.type = 'text';
+        verSenhaBtn.textContent = 'Ocultar';
+        verSenhaBtn.setAttribute('aria-label', 'Ocultar senha');
+    } else {
+        campoSenha.type = 'password';
+        verSenhaBtn.textContent = 'Mostrar';
+        verSenhaBtn.setAttribute('aria-label', 'Mostrar senha');
+    }
 });
 
 carregarProjetos();
