@@ -125,6 +125,7 @@ function mostrarArquivo(arquivo, card) {
     cardSelecionado = card;
 
     carregarComentarios(arquivo);
+    mostrarNota(arquivo);
 }
 
 async function mudarStatus(novoStatus) {
@@ -218,6 +219,32 @@ function fecharFormulario() {
     posicaoNova = null;
     comentarioTexto.value = '';
     comentarioForm.hidden = true;
+}
+
+function mostrarNota(arquivo) {
+    const antigos = comentariosLista.querySelectorAll('.nota-card');
+
+    for (const antigo of antigos) {
+        antigo.remove();
+    }
+
+    if (!arquivo.nota) {
+        return;
+    }
+
+    const notaCard = document.createElement('article');
+    notaCard.className = 'nota-card';
+
+    const tituloNota = document.createElement('h3');
+    tituloNota.className = 'titulo-nota';
+    tituloNota.textContent = 'O que mudou';
+
+    const notaTexto = document.createElement('p');
+    notaTexto.className = 'nota-texto';
+    notaTexto.textContent = arquivo.nota;
+
+    notaCard.append(tituloNota, notaTexto);
+    comentariosLista.querySelector('h2').after(notaCard);
 }
 
 aprovarBtn.addEventListener('click', () => {

@@ -269,12 +269,14 @@ app.put('/api/arquivos/:id/conteudo', exigirLogin, upload.single('arquivo'), (re
         return res.status(400).json({ mensagem: 'Envie um arquivo' });
     }
 
+    const { nota } = req.body;
+
     fs.rmSync(`uploads/${arquivo.arquivo}`, { force: true });
 
     const tipo = req.file.mimetype === 'application/pdf' ? 'pdf' : 'imagem';
 
-    db.prepare(`UPDATE arquivos SET nome = ?, arquivo = ?, tipo = ?, mimetype = ?, status = 'pendente' WHERE id = ?`)
-        .run(req.file.originalname, req.file.filename, tipo, req.file.mimetype, arquivo.id);
+    db.prepare(`UPDATE arquivos SET nome = ?, arquivo = ?, tipo = ?, mimetype = ?, status = 'pendente', nota = ? WHERE id = ?`)
+        .run(req.file.originalname, req.file.filename, tipo, req.file.mimetype, nota, arquivo.id);
 
     db.prepare('DELETE FROM comentarios WHERE arquivo_id = ?')
         .run(arquivo.id);
@@ -339,14 +341,14 @@ app.get('/api/revisao', (req, res) => {
     const projeto = db.prepare('SELECT id, nome FROM projetos WHERE id = ?')
         .get(req.session.projetoId);
 
-    const arquivos = db.prepare('SELECT id, nome, tipo, status FROM arquivos WHERE projeto_id = ?')
+    const arquivos = db.prepare('SELECT id, nome, tipo, status, nota FROM arquivos WHERE projeto_id = ?')
         .all(req.session.projetoId);
 
 
     const statusProjeto = calcularStatusProjeto(arquivos);
 
     res.json({ nome: projeto.nome, status: statusProjeto, arquivos: arquivos });
-})
+});
 
 app.get('/api/revisao/arquivos/:id/conteudo', exigirCliente, (req, res) => {
     if (!req.session.projetoId) {

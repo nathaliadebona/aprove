@@ -29,9 +29,16 @@ db.exec(`
         arquivo TEXT NOT NULL UNIQUE,
         tipo TEXT NOT NULL,
         mimetype TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT 'pendente'
+        status TEXT NOT NULL DEFAULT 'pendente',
+        nota TEXT
     )
 `);
+
+try {
+    db.exec('ALTER TABLE arquivos ADD COLUMN nota TEXT');
+} catch (erro) {
+    
+}
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS comentarios (

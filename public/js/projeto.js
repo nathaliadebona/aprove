@@ -15,6 +15,12 @@ const campoCliente = document.getElementById('editar-cliente');
 const campoSenha = document.getElementById('editar-senha');
 const editarForm = document.getElementById('editar-form');
 const mensagemErro = document.getElementById('editar-erro');
+const notaModal = document.getElementById('nota-modal');
+const notaTitulo = document.getElementById('nota-titulo');
+const notaAlerta = document.getElementById('nota-alerta');
+const notaMudancas = document.getElementById('nota-mudancas');
+const notaCancelarBtn = document.getElementById('nota-cancelar');
+const notaEscolherBtn = document.getElementById('nota-escolher');
 
 const menu = document.querySelector('.menu');
 
@@ -294,6 +300,18 @@ document.addEventListener('click', (evento) => {
 });
 
 trocarBtn.addEventListener('click', () => {
+    notaModal.showModal();
+});
+
+notaCancelarBtn.addEventListener('click', () => {
+    notaModal.close();
+});
+
+notaModal.addEventListener('close', () => {
+    notaMudancas.value = '';
+});
+
+notaEscolherBtn.addEventListener('click', () => {
     campoTrocaArquivo.click();
 });
 
@@ -303,6 +321,8 @@ campoTrocaArquivo.addEventListener('change', async () => {
 
     const dados = new FormData();
     dados.append('arquivo', arquivoNovo);
+
+    dados.append('nota', notaMudancas.value);
 
     const resposta = await fetch(`/api/arquivos/${arquivoSelecionado.id}/conteudo`, {
         method: 'PUT',

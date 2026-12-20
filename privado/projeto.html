@@ -87,6 +87,19 @@
         </form>
     </dialog>
 
+    <dialog class="modal" id="nota-modal">
+        <h2 id="nota-titulo">Trocar arquivo?</h2>
+        <p id="nota-alerta">Isso apaga os comentários deste arquivo.</p>
+
+        <div class="campo">
+            <label for="nota-mudancas">O que mudou?</label>
+            <textarea id="nota-mudancas" placeholder="Aumentei o logo"></textarea>
+        </div>
+
+        <button type="button" id="nota-cancelar" class="botao">Cancelar</button>
+        <button type="button" id="nota-escolher" class="botao-principal">Escolher arquivo</button>
+    </dialog>
+
     <script src="js/aviso.js"></script>
     <script src="js/projeto.js"></script>
 </body>
