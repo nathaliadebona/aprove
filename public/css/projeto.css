@@ -191,12 +191,24 @@
     box-shadow: 0.25rem 0.25rem 0rem var(--cor-texto);
 }
 
-.comentario-autor {
+.comentario-autor, 
+.titulo-nota {
     font-size: 1rem;
 }
 
-.comentario-texto {
+.comentario-texto,
+.nota-texto {
     font-size: 0.875rem;
+}
+
+.nota-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 0.125rem solid var(--cor-texto);
+    background-color: var(--cor-nota);
+    box-shadow: 0.25rem 0.25rem 0rem var(--cor-texto);
 }
 
 /* REVISÃO */
