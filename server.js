@@ -246,6 +246,35 @@ app.delete('/api/arquivos/:id', exigirLogin, (req, res) => {
     res.json({ mensagem: 'Arquivo removido.' });
 });
 
+app.put('/api/arquivos/:id/conteudo', exigirLogin, upload.single('arquivo'), (req, res) => { 
+    const arquivo = db.prepare(`
+        SELECT arquivos.id, arquivos.arquivo
+        FROM arquivos
+        JOIN projetos ON projetos.id = arquivos.projeto_id
+        WHERE arquivos.id = ? AND projetos.usuario_id = ?
+    `).get(req.params.id, req.session.usuarioId);
+
+    if (!arquivo) {
+        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+    }
+
+    if (!req.file) {
+        return res.status(400).json({ mensagem: 'Envie um arquivo' });
+    }
+
+    fs.rmSync(`uploads/${arquivo.arquivo}`, { force: true });
+
+    const tipo = req.file.mimetype === 'application/pdf' ? 'pdf' : 'imagem';
+
+    db.prepare(`UPDATE arquivos SET nome = ?, arquivo = ?, tipo = ?, mimetype = ?, status = 'pendente' WHERE id = ?`)
+        .run(req.file.originalname, req.file.filename, tipo, req.file.mimetype, arquivo.id);
+
+    db.prepare('DELETE FROM comentarios WHERE arquivo_id = ?')
+        .run(arquivo.id);
+
+    res.json({ mensagem: 'ok' });
+});
+
 app.get('/api/arquivos/:id/comentarios', exigirLogin, (req, res) => {
     const arquivo = db.prepare(`
         SELECT arquivos.id, arquivos.arquivo
@@ -259,8 +288,11 @@ app.get('/api/arquivos/:id/comentarios', exigirLogin, (req, res) => {
     }
 
     const comentarios = db.prepare(`
-        SELECT * FROM comentarios WHERE arquivo_id = ?
-    `).all(req.params.id);
+        SELECT id, autor, texto, x, y
+        FROM comentarios
+        WHERE arquivo_id = ?
+        ORDER BY id
+    `).all(arquivo.id);
 
     res.json(comentarios);
 });

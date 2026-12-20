@@ -4,6 +4,8 @@ const adicionarBtn = document.getElementById('adicionar-btn');
 const quadro = document.getElementById('quadro');
 const campoNovoArquivo = document.getElementById('arquivo-novo');
 const removerBtn = document.getElementById('remover-btn');
+const trocarBtn = document.getElementById('trocar-btn');
+const campoTrocaArquivo = document.getElementById('arquivo-troca');
 const removerProjetoBtn = document.getElementById('remover-projeto-btn');
 const editarBtn = document.getElementById('editar-btn');
 const fecharModalBtn = document.getElementById('fechar-editar-btn');
@@ -288,6 +290,27 @@ editarForm.addEventListener('submit', async (evento) => {
 document.addEventListener('click', (evento) => {
     if (!menu.contains(evento.target)) {
         menu.open = false;
+    }
+});
+
+trocarBtn.addEventListener('click', () => {
+    campoTrocaArquivo.click();
+});
+
+campoTrocaArquivo.addEventListener('change', async () => {
+    const arquivoNovo = campoTrocaArquivo.files[0];
+    if (!arquivoNovo) return;
+
+    const dados = new FormData();
+    dados.append('arquivo', arquivoNovo);
+
+    const resposta = await fetch(`/api/arquivos/${arquivoSelecionado.id}/conteudo`, {
+        method: 'PUT',
+        body: dados
+    });
+
+    if (resposta.ok) {
+        window.location.reload();
     }
 });
 
