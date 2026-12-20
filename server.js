@@ -212,7 +212,7 @@ app.get('/api/projetos/:id/arquivos', exigirLogin, (req, res) => {
         return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
     }
 
-    const arquivos = db.prepare('SELECT id, nome, tipo, status FROM arquivos WHERE projeto_id = ?')
+    const arquivos = db.prepare('SELECT id, nome, tipo, status, nota FROM arquivos WHERE projeto_id = ?')
         .all(projeto.id);
 
     res.json(arquivos);
