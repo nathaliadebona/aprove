@@ -12,6 +12,18 @@ const listaProjetos = document.querySelector('.projetos-cards');
 const campoBusca = document.getElementById('busca');
 const campoOrdem = document.getElementById('ordem');
 
+const selosStatus = {
+    ajuste: 'Precisa de ajuste',
+    aguardando: 'Aguardando cliente',
+    aprovado: 'Aprovado'
+};
+
+const corStatus = {
+    ajuste: 'status-ajuste',
+    aguardando: '',
+    aprovado: 'status-aprovado'
+};
+
 let todosProjetos = [];
 
 async function carregarProjetos() {
@@ -63,7 +75,11 @@ function mostrarProjetos(lista) {
 
         const status = document.createElement('span');
         status.className = 'projeto-status';
-        status.textContent = 'Aguardando cliente';
+        status.textContent = selosStatus[projeto.status];
+
+        if (corStatus[projeto.status]) {
+            status.classList.add(corStatus[projeto.status]);
+        }
 
         card.append(miniatura, nome, cliente, status);
         listaProjetos.append(card);

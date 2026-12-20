@@ -101,6 +101,13 @@ app.get('/api/projetos', exigirLogin, (req, res) => {
         WHERE usuario_id = ?
     `).all(req.session.usuarioId);
 
+    for (const projeto of projetos) {
+        const arquivos = db.prepare('SELECT status FROM arquivos WHERE projeto_id = ?')
+            .all(projeto.id);
+
+        projeto.status = calcularStatusProjeto(arquivos);
+    }
+
     res.json(projetos);
 });
 
