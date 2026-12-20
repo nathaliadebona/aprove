@@ -1,0 +1,35 @@
+const dicionario = {
+    pt: {
+        'login.title': 'Aprovê | Login',
+        'login.entrar': 'Entrar',
+        'login.email': 'E-mail',
+        'login.email.placeholder': 'Seu e-mail',
+        'login.senha': 'Senha',
+        'login.senha.placeholder': 'Sua senha',
+        'criar.nome': 'Nome',
+        'criar.nome.placeholder': 'Seu nome',
+        'login.ver-senha.aria': 'Mostrar senha',
+        'login.ocultar-senha.aria': 'Ocultar senha',
+        'criar-conta.btn': 'Criar conta',
+        'conta-existente.btn': 'Já tenho conta',
+        'mostrar-senha.btn': 'Mostrar',
+        'ocultar-senha.btn': 'Ocultar',
+    },
+
+    en: {
+        'login.title': 'Aprovê | Log in',
+        'login.entrar': 'Log in',
+        'login.email': 'Email',
+        'login.email.placeholder': 'Your email',
+        'login.senha': 'Password',
+        'login.senha.placeholder': 'Your password',
+        'criar.nome': 'Name',
+        'criar.nome.placeholder': 'Your name',
+        'login.ver-senha.aria': 'Show password',
+        'login.ocultar-senha.aria': 'Hide password',
+        'criar-conta.btn': 'Create account',
+        'conta-existente.btn': 'I already have an account',
+        'mostrar-senha.btn': 'Show',
+        'ocultar-senha.btn': 'Hide',
+    }
+}
