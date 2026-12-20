@@ -142,9 +142,14 @@ app.delete('/api/projetos/:id', exigirLogin, (req, res) => {
         fs.rmSync(`uploads/${arquivo.arquivo}`, { force: true });
     }
 
-    db.prepare('DELETE FROM arquivos WHERE projeto_id = ?').run(projeto.id);
+    db.prepare('DELETE FROM comentarios WHERE arquivo_id IN (SELECT id FROM arquivos WHERE projeto_id = ?)')
+        .run(projeto.id);
 
-    db.prepare('DELETE FROM projetos WHERE id = ?').run(projeto.id);
+    db.prepare('DELETE FROM arquivos WHERE projeto_id = ?')
+        .run(projeto.id);
+
+    db.prepare('DELETE FROM projetos WHERE id = ?')
+        .run(projeto.id);
 
     res.json({ mensagem: 'Projeto removido.' });
 });
@@ -248,6 +253,10 @@ app.delete('/api/arquivos/:id', exigirLogin, (req, res) => {
     }
 
     fs.rmSync(`uploads/${arquivo.arquivo}`, { force: true });
+
+    db.prepare('DELETE FROM comentarios WHERE arquivo_id = ?')
+        .run(arquivo.id);
+
     db.prepare('DELETE FROM arquivos WHERE id = ?').run(arquivo.id);
 
     res.json({ mensagem: 'Arquivo removido.' });
