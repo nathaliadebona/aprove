@@ -241,6 +241,25 @@ app.delete('/api/arquivos/:id', exigirLogin, (req, res) => {
     res.json({ mensagem: 'Arquivo removido.' });
 });
 
+app.get('/api/arquivos/:id/comentarios', exigirLogin, (req, res) => {
+    const arquivo = db.prepare(`
+        SELECT arquivos.id, arquivos.arquivo
+        FROM arquivos
+        JOIN projetos ON projetos.id = arquivos.projeto_id
+        WHERE arquivos.id = ? AND projetos.usuario_id = ?
+    `).get(req.params.id, req.session.usuarioId);
+
+    if (!arquivo) {
+        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+    }
+
+    const comentarios = db.prepare(`
+        SELECT * FROM comentarios WHERE arquivo_id = ?
+    `).all(req.params.id);
+
+    res.json(comentarios);
+});
+
 function exigirCliente(req, res, next) {
     if (!req.session.projetoId) {
         return res.redirect(`/entrada.html?link=${req.query.link}`);
