@@ -21,6 +21,7 @@ const notaAlerta = document.getElementById('nota-alerta');
 const notaMudancas = document.getElementById('nota-mudancas');
 const notaCancelarBtn = document.getElementById('nota-cancelar');
 const notaEscolherBtn = document.getElementById('nota-escolher');
+const verSenhaBtn = document.getElementById('ver-senha-editar');
 
 const menu = document.querySelector('.menu');
 
@@ -293,6 +294,11 @@ fecharModalBtn.addEventListener('click', () => {
 
 editarModal.addEventListener('close', () => {
     editarForm.reset();
+
+    campoSenha.type = 'password';
+    verSenhaBtn.textContent = 'Mostrar';
+    verSenhaBtn.setAttribute('aria-label', 'Mostrar senha');
+    
     mensagemErro.textContent = '';
 });
 
@@ -361,6 +367,18 @@ campoTrocaArquivo.addEventListener('change', async () => {
 
     if (resposta.ok) {
         window.location.reload();
+    }
+});
+
+verSenhaBtn.addEventListener('click', () => {
+    if (campoSenha.type === 'password') {
+        campoSenha.type = 'text';
+        verSenhaBtn.textContent = 'Ocultar';
+        verSenhaBtn.setAttribute('aria-label', 'Ocultar senha');
+    } else {
+        campoSenha.type = 'password';
+        verSenhaBtn.textContent = 'Mostrar';
+        verSenhaBtn.setAttribute('aria-label', 'Mostrar senha');
     }
 });
 
