@@ -211,6 +211,21 @@
     box-shadow: 0.25rem 0.25rem 0rem var(--cor-texto);
 }
 
+.nota-alerta {
+    padding: 0.5rem;
+    border: 0.125rem solid var(--cor-texto);
+    font-weight: bold;
+    background-color: var(--cor-destaques);
+}
+
+#nota-modal .campo label {
+    font-size: 1rem;
+}
+
+#nota-cancelar {
+    font-size: 1rem;
+}
+
 /* REVISÃO */
 .revisao-topo {
     flex-direction: column;

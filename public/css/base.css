@@ -157,6 +157,12 @@ header {
     gap: 1rem;
 }
 
+.nota-acoes {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
 .mensagem-erro {
     font-size: 0.875rem;
     font-weight: bold;
