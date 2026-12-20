@@ -25,7 +25,15 @@ const nomesTipo = {
 };
 
 const nomesStatus = {
-    pendente: 'Pendente'
+    pendente: 'Pendente',
+    aprovado: 'Aprovado',
+    ajustar: 'Ajustar'
+};
+
+const selosStatus = {
+    ajuste: 'Precisa de ajuste',
+    aguardando: 'Aguardando cliente',
+    aprovado: 'Aprovado'
 };
 
 let cardSelecionado = null;
@@ -50,6 +58,9 @@ async function carregarProjeto() {
 
 function mostrarArquivo(arquivo, card) {
     arquivoSelecionado = arquivo;
+
+    carregarComentarios(arquivo.id);
+
     quadro.textContent = '';
 
     if (arquivo.tipo === 'imagem') {
@@ -107,6 +118,31 @@ async function carregarArquivos() {
 
     if (primeiroCard) {
         primeiroCard.click();
+    }
+}
+
+async function carregarComentarios(arquivoId) {
+    const resposta = await fetch(`/api/arquivos/${arquivoId}/comentarios`);
+    const comentarios = await resposta.json();
+
+    const comentariosLista = document.getElementById('lista-comentarios');
+    comentariosLista.innerHTML = '';
+
+    for (const comentario of comentarios) {
+        const comentarioCard = document.createElement('article');
+        comentarioCard.className = 'comentario-card';
+
+        const comentarioAutor = document.createElement('h3');
+        comentarioAutor.className = 'comentario-autor';
+        comentarioAutor.textContent = comentario.autor;
+
+        const comentarioTexto = document.createElement('p');
+        comentarioTexto.className = 'comentario-texto';
+        comentarioTexto.textContent = comentario.texto;
+        
+        comentariosLista.appendChild(comentarioCard);
+        comentarioCard.appendChild(comentarioAutor);
+        comentarioCard.appendChild(comentarioTexto);
     }
 }
 
