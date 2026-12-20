@@ -59,20 +59,25 @@ async function carregarProjeto() {
 function mostrarArquivo(arquivo, card) {
     arquivoSelecionado = arquivo;
 
-    carregarComentarios(arquivo.id);
-
     quadro.textContent = '';
 
     if (arquivo.tipo === 'imagem') {
+        const imagemArea = document.createElement('div');
+        imagemArea.className = 'imagem-area';
+
         const imagem = document.createElement('img');
         imagem.src = `/api/arquivos/${arquivo.id}/conteudo`;
         imagem.alt = arquivo.nome;
-        quadro.append(imagem);
+
+        quadro.append(imagemArea);
+        imagemArea.append(imagem);
     } else {
         const pdf = document.createElement('iframe');
         pdf.src = `/api/arquivos/${arquivo.id}/conteudo`;
         quadro.append(pdf);
     }
+
+    carregarComentarios(arquivo.id);
 
     if (cardSelecionado) {
         cardSelecionado.classList.remove('selecionado');
@@ -128,9 +133,10 @@ async function carregarComentarios(arquivoId) {
     const comentariosLista = document.getElementById('lista-comentarios');
     comentariosLista.innerHTML = '';
 
-    for (const comentario of comentarios) {
+    for (const [indice, comentario] of comentarios.entries()) {
         const comentarioCard = document.createElement('article');
         comentarioCard.className = 'comentario-card';
+        comentarioCard.textContent = `${indice + 1} · ${comentario.autor}`;
 
         const comentarioAutor = document.createElement('h3');
         comentarioAutor.className = 'comentario-autor';
@@ -139,10 +145,22 @@ async function carregarComentarios(arquivoId) {
         const comentarioTexto = document.createElement('p');
         comentarioTexto.className = 'comentario-texto';
         comentarioTexto.textContent = comentario.texto;
+
+        const ponto = document.createElement('span');
+        ponto.className = 'ponto-comentario';
+        ponto.style.left = `${comentario.x}%`;
+        ponto.style.top = `${comentario.y}%`;
+        ponto.textContent = indice + 1;
+
+        const imagemArea = document.querySelector('.imagem-area');
         
         comentariosLista.appendChild(comentarioCard);
         comentarioCard.appendChild(comentarioAutor);
         comentarioCard.appendChild(comentarioTexto);
+        
+        if (imagemArea) {
+            imagemArea.append(ponto);
+        }
     }
 }
 
