@@ -145,7 +145,7 @@ async function carregarComentarios(arquivoId) {
         comentarioTexto.className = 'comentario-texto';
         comentarioTexto.textContent = comentario.texto;
 
-        const ponto = document.createElement('span');
+        const ponto = document.createElement('button');
         ponto.className = 'ponto-comentario';
         ponto.style.left = `${comentario.x}%`;
         ponto.style.top = `${comentario.y}%`;
