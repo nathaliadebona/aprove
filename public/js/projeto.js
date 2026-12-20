@@ -36,6 +36,12 @@ const selosStatus = {
     aprovado: 'Aprovado'
 };
 
+const corStatus = {
+    ajuste: 'status-ajuste',
+    aguardando: '',
+    aprovado: 'status-aprovado'
+};
+
 let cardSelecionado = null;
 let arquivoSelecionado = null;
 let projetoSelecionado = null;
@@ -47,6 +53,14 @@ async function carregarProjeto() {
     projetoSelecionado = projeto;
 
     titulo.textContent = projeto.nome;
+
+    const projetoStatus = document.getElementById('selo-projeto');
+    projetoStatus.classList.remove('status-ajuste', 'status-aprovado');
+    projetoStatus.textContent = selosStatus[projeto.status];
+
+    if (corStatus[projeto.status]) {
+        projetoStatus.classList.add(corStatus[projeto.status]);
+    }
 
     copiarBtn.addEventListener('click', () => {
         const enderecoCliente = `${window.location.origin}/entrada.html?link=${projeto.link}`;

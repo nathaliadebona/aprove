@@ -112,6 +112,11 @@ app.get('/api/projetos/:id', exigirLogin, (req, res) => {
         return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
     }
 
+    const arquivos = db.prepare('SELECT id, nome, tipo, status FROM arquivos WHERE projeto_id = ?')
+        .all(projeto.id);
+
+    projeto.status = calcularStatusProjeto(arquivos);
+
     res.json(projeto);
 });
 
@@ -159,7 +164,7 @@ app.put('/api/projetos/:id', exigirLogin, (req, res) => {
         db.prepare('UPDATE projetos SET senha_hash = ? WHERE id = ?').run(senhaHash, projeto.id);
     }
 
-    res.json({ mensagem: 'Projeto atualizado.'});
+    res.json({ mensagem: 'Projeto atualizado.' });
 });
 
 app.post('/api/projetos/:id/arquivos', exigirLogin, upload.array('arquivos'), (req, res) => {
@@ -271,17 +276,7 @@ app.get('/revisao.html', exigirCliente, (req, res) => {
     res.sendFile('privado/revisao.html', { root: __dirname });
 });
 
-app.get('/api/revisao', (req, res) => {
-    if (!req.session.projetoId) {
-        return res.status(401).json({ mensagem: 'Faça o acesso antes.' })
-    }
-
-    const projeto = db.prepare('SELECT id, nome FROM projetos WHERE id = ?')
-        .get(req.session.projetoId);
-
-    const arquivos = db.prepare('SELECT id, nome, tipo, status FROM arquivos WHERE projeto_id = ?')
-        .all(req.session.projetoId);
-
+function calcularStatusProjeto(arquivos) {
     let statusProjeto;
 
     if (arquivos.length === 0) {
@@ -293,6 +288,23 @@ app.get('/api/revisao', (req, res) => {
     } else {
         statusProjeto = 'aprovado';
     }
+
+    return statusProjeto;
+}
+
+app.get('/api/revisao', (req, res) => {
+    if (!req.session.projetoId) {
+        return res.status(401).json({ mensagem: 'Faça o acesso antes.' })
+    }
+
+    const projeto = db.prepare('SELECT id, nome FROM projetos WHERE id = ?')
+        .get(req.session.projetoId);
+
+    const arquivos = db.prepare('SELECT id, nome, tipo, status FROM arquivos WHERE projeto_id = ?')
+        .all(req.session.projetoId);
+
+
+    const statusProjeto = calcularStatusProjeto(arquivos);
 
     res.json({ nome: projeto.nome, status: statusProjeto, arquivos: arquivos });
 })
