@@ -33,3 +33,9 @@ const dicionario = {
         'ocultar-senha.btn': 'Hide',
     }
 }
+
+let idiomaAtual = 'pt';
+
+function t(chave) {
+    return dicionario[idiomaAtual][chave];
+}
