@@ -55,6 +55,12 @@ function traduzirPagina() {
         placeholder.setAttribute('placeholder', t(placeholder.dataset.i18nPlaceholder));
     }
 
+    const ariaLabels = document.querySelectorAll('[data-i18n-aria]');
+
+    for (const ariaLabel of ariaLabels) {
+        ariaLabel.setAttribute('aria-label', t(ariaLabel.dataset.i18nAria));
+    }
+
     document.documentElement.lang = idiomaAtual === 'pt' ? 'pt-BR' : 'en';
 }
 
