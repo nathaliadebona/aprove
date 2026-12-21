@@ -54,6 +54,8 @@ function traduzirPagina() {
     for (const placeholder of placeholders) {
         placeholder.setAttribute('placeholder', t(placeholder.dataset.i18nPlaceholder));
     }
+
+    document.documentElement.lang = idiomaAtual === 'pt' ? 'pt-BR' : 'en';
 }
 
 idiomaBtn.addEventListener('click', () => {
