@@ -36,12 +36,12 @@ formulario.addEventListener('submit', async (evento) => {
 verSenhaBtn.addEventListener('click', () => {
     if (campoSenha.type === 'password') {
         campoSenha.type = 'text';
-        verSenhaBtn.textContent = 'Ocultar';
-        verSenhaBtn.setAttribute('aria-label', 'Ocultar senha');
+        verSenhaBtn.textContent = t('ocultar-senha.btn');
+        verSenhaBtn.setAttribute('aria-label', t('login.ocultar-senha.aria'));
     } else {
         campoSenha.type = 'password';
-        verSenhaBtn.textContent = 'Mostrar';
-        verSenhaBtn.setAttribute('aria-label', 'Mostrar senha');
+        verSenhaBtn.textContent = t('mostrar-senha.btn');
+        verSenhaBtn.setAttribute('aria-label', t('login.ver-senha.aria'));
     }
 });
 

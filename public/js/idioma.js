@@ -14,6 +14,13 @@ const dicionario = {
         'conta-existente.btn': 'Já tenho conta',
         'mostrar-senha.btn': 'Mostrar',
         'ocultar-senha.btn': 'Ocultar',
+
+        /* ENTRADA */
+        'entrada.title': 'Aprovê',
+        'entrada.nome': 'Seu nome',
+        'entrada.nome.placeholder': 'Como você se chama?',
+        'entrada.senha': 'Senha do projeto',
+        'entrada.senha.placeholder': 'A senha que você recebeu',
     },
 
     en: {
@@ -31,6 +38,13 @@ const dicionario = {
         'conta-existente.btn': 'I already have an account',
         'mostrar-senha.btn': 'Show',
         'ocultar-senha.btn': 'Hide',
+
+        /* ENTRADA */
+        'entrada.title': 'Aprovê',
+        'entrada.nome': 'Your name',
+        'entrada.nome.placeholder': 'What is your name?',
+        'entrada.senha': 'Project password',
+        'entrada.senha.placeholder': 'The password you received',
     }
 }
 

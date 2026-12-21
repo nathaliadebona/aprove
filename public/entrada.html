@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Aprovê</title>
+    <title data-i18n="entrada.title">Aprovê</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 </head>
 <body>
     <header>
-        <h1 class="logo">Aprovê</h1>
+        <h1 class="logo" data-i18n="entrada.title">Aprovê</h1>
         <button type="button" class="idioma-btn">PT / EN</button>
     </header>
 
@@ -26,24 +26,25 @@
             </div>
 
             <div class="campo">
-                <label for="nome-cliente">Seu nome</label>
-                <input type="text" id="nome-cliente" placeholder="Como você se chama?">
+                <label for="nome-cliente" data-i18n="entrada.nome">Seu nome</label>
+                <input type="text" id="nome-cliente" placeholder="Como você se chama?" data-i18n-placeholder="entrada.nome.placeholder">
             </div>
 
             <div class="campo">
-                <label for="senha-cliente">Senha do projeto</label>
+                <label for="senha-cliente" data-i18n="entrada.senha">Senha do projeto</label>
                 <div class="senha-campo">
-                    <input type="password" id="senha-cliente" placeholder="A senha que você recebeu">
-                    <button type="button" id="ver-senha-cliente" aria-label="Mostrar senha">Mostrar</button>
+                    <input type="password" id="senha-cliente" placeholder="A senha que você recebeu" data-i18n-placeholder="entrada.senha.placeholder">
+                    <button type="button" id="ver-senha-cliente" aria-label="Mostrar senha" data-i18n-aria="login.ver-senha.aria" data-i18n="mostrar-senha.btn">Mostrar</button>
                 </div>
             </div>
 
             <p id="mensagem" class="mensagem" aria-live="polite"></p>
 
-            <button type="submit" id="cliente-entrar-btn" class="botao-principal">Entrar</button>
+            <button type="submit" id="cliente-entrar-btn" class="botao-principal" data-i18n="login.entrar">Entrar</button>
         </form>
     </main>
 
+    <script src="js/idioma.js"></script>
     <script src="js/entrada.js"></script>
 </body>
 </html>
