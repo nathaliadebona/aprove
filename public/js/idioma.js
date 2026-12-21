@@ -34,6 +34,8 @@ const dicionario = {
     }
 }
 
+const idiomaBtn = document.querySelector('.idioma-btn');
+
 let idiomaAtual = localStorage.getItem('idioma') || 'pt';
 
 function t(chave) {
@@ -53,5 +55,11 @@ function traduzirPagina() {
         placeholder.setAttribute('placeholder', t(placeholder.dataset.i18nPlaceholder));
     }
 }
+
+idiomaBtn.addEventListener('click', () => {
+    const novoIdioma = idiomaAtual === 'pt' ? 'en' : 'pt';
+    localStorage.setItem('idioma', novoIdioma);
+    window.location.reload();
+});
 
 traduzirPagina();
