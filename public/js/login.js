@@ -68,11 +68,11 @@ loginForm.addEventListener('submit', async (evento) => {
 verSenhaBtn.addEventListener('click', () => {
     if (campoSenha.type === 'password') {
         campoSenha.type = 'text';
-        verSenhaBtn.textContent = 'Ocultar';
+        verSenhaBtn.textContent = t('ocultar-senha.btn');
         verSenhaBtn.setAttribute('aria-label', 'Ocultar senha');
     } else {
         campoSenha.type = 'password';
-        verSenhaBtn.textContent = 'Mostrar';
+        verSenhaBtn.textContent = t('mostrar-senha.btn');
         verSenhaBtn.setAttribute('aria-label', 'Mostrar senha');
     }
 });
