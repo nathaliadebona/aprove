@@ -46,6 +46,12 @@ function traduzirPagina() {
     for (const elemento of elementos) {
         elemento.textContent = t(elemento.dataset.i18n);
     }
+
+    const placeholders = document.querySelectorAll('[data-i18n-placeholder]');
+
+    for (const placeholder of placeholders) {
+        placeholder.setAttribute('placeholder', t(placeholder.dataset.i18nPlaceholder));
+    }
 }
 
 traduzirPagina();
