@@ -13,13 +13,13 @@ trocarBtn.addEventListener('click', () => {
     criarNome.hidden = !criarNome.hidden;
 
     if (criarNome.hidden) {
-        formTitulo.textContent = 'Entrar';
-        trocarBtn.textContent = 'Criar conta';
-        enviarBtn.textContent = 'Entrar';
+        formTitulo.textContent = t('login.entrar');
+        trocarBtn.textContent = t('criar-conta.btn');
+        enviarBtn.textContent = t('login.entrar');
     } else {
-        formTitulo.textContent = 'Criar conta';
-        trocarBtn.textContent = 'Já tenho conta';
-        enviarBtn.textContent = 'Criar conta';
+        formTitulo.textContent = t('criar-conta.btn');
+        trocarBtn.textContent = t('conta-existente.btn');
+        enviarBtn.textContent = t('criar-conta.btn');
     }
 
     mensagem.textContent = '';
