@@ -39,3 +39,11 @@ let idiomaAtual = localStorage.getItem('idioma') || 'pt';
 function t(chave) {
     return dicionario[idiomaAtual][chave];
 }
+
+function traduzirPagina() {
+    const elementos = document.querySelectorAll('[data-i18n]');
+
+    for (const elemento of elementos) {
+        elemento.textContent = t(elemento.dataset.i18n);
+    }
+}
