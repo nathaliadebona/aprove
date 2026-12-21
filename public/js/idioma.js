@@ -47,3 +47,5 @@ function traduzirPagina() {
         elemento.textContent = t(elemento.dataset.i18n);
     }
 }
+
+traduzirPagina();
