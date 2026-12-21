@@ -34,7 +34,7 @@ const dicionario = {
     }
 }
 
-let idiomaAtual = 'pt';
+let idiomaAtual = localStorage.getItem('idioma') || 'pt';
 
 function t(chave) {
     return dicionario[idiomaAtual][chave];
