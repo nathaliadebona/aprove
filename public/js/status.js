@@ -1,18 +1,18 @@
 const nomesTipo = {
-    imagem: 'Imagem',
-    pdf: 'PDF'
+    imagem: t('status.tipo.imagem'),
+    pdf: t('status.tipo.pdf')
 };
 
 const nomesStatus = {
-    pendente: 'Pendente',
-    aprovado: 'Aprovado',
-    ajustar: 'Ajustar'
+    pendente: t('status.arquivo.pendente'),
+    aprovado: t('status.arquivo.aprovado'),
+    ajustar: t('status.arquivo.ajustar')
 };
 
 const selosStatus = {
-    ajuste: 'Precisa de ajuste',
-    aguardando: 'Aguardando cliente',
-    aprovado: 'Aprovado'
+    ajuste: t('status.projeto.ajuste'),
+    aguardando: t('status.projeto.aguardando'),
+    aprovado: t('status.projeto.aprovado')
 };
 
 const corStatus = {

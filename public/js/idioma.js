@@ -44,6 +44,15 @@ const dicionario = {
         'novo-projeto.arquivo': 'Arraste imagens ou PDFs aqui',
         'novo-projeto.arquivo.escolher': 'Ou clique para escolher',
         'novo-projeto.criar.btn': 'Criar projeto',
+        /* DASHBOARD STATUS */
+        'status.projeto.ajuste': 'Precisa de ajuste',
+        'status.projeto.aguardando': 'Aguardando cliente',
+        'status.projeto.aprovado': 'Aprovado',
+        'status.arquivo.pendente': 'Pendente',
+        'status.arquivo.aprovado': 'Aprovado',
+        'status.arquivo.ajustar': 'Ajustar',
+        'status.tipo.imagem': 'Imagem',
+        'status.tipo.pdf': 'PDF',
     },
 
     en: {
@@ -91,6 +100,15 @@ const dicionario = {
         'novo-projeto.arquivo': 'Drag images or PDFs here',
         'novo-projeto.arquivo.escolher': 'Or click to choose',
         'novo-projeto.criar.btn': 'Create project',
+        /* DASHBOARD STATUS */
+        'status.projeto.ajuste': 'Needs changes',
+        'status.projeto.aguardando': 'Waiting for client',
+        'status.projeto.aprovado': 'Approved',
+        'status.arquivo.pendente': 'Pending',
+        'status.arquivo.aprovado': 'Approved',
+        'status.arquivo.ajustar': 'Adjust',
+        'status.tipo.imagem': 'Image',
+        'status.tipo.pdf': 'PDF',
     }
 }
 
