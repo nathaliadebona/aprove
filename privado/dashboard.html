@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Aprovê | Meus projetos</title>
+    <title data-i18n="dashboard.title">Aprovê | Meus projetos</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,22 +17,23 @@
         <h1 class="logo">Aprovê</h1>
         <div class="header-acoes">
             <button type="button" class="idioma-btn">PT / EN</button>
-            <button type="button" class="sair-btn" id="sair-btn">Sair</button>
+            <button type="button" class="sair-btn" id="sair-btn" data-i18n="dashboard.sair">Sair</button>
         </div>
     </header>
 
     <main class="dashboard largura">
         <div class="dashboard-topo">
-            <h2>Meus projetos</h2>
-            <button type="button" id="novo-projeto-btn" class="botao-principal">+ Novo projeto</button>
+            <h2 data-i18n="dashboard.titulo">Meus projetos</h2>
+            <button type="button" id="novo-projeto-btn" class="botao-principal" data-i18n="dashboard.novo-projeto.btn">+ Novo projeto</button>
         </div>
 
         <div class="filtros">
-            <input type="search" id="busca" placeholder="Buscar por projeto ou cliente" aria-label="Buscar por projeto ou por cliente">
-            <select id="ordem" aria-label="Ordenar por">
-                <option value="recentes">Recentes</option>
-                <option value="antigos">Antigos</option>
-                <option value="nome">Nome</option>
+            <input type="search" id="busca" placeholder="Buscar por projeto ou cliente" aria-label="Buscar por projeto ou por cliente"
+                data-i18n-placeholder="dashboard.busca.placeholder" data-i18n-aria="dashboard.busca.aria">
+            <select id="ordem" aria-label="Ordenar por" data-i18n-aria="dashboard.ordem.aria">
+                <option value="recentes" data-i18n="dashboard.ordem.recentes">Recentes</option>
+                <option value="antigos" data-i18n="dashboard.ordem.antigos">Antigos</option>
+                <option value="nome" data-i18n="dashboard.ordem.nome">Nome</option>
             </select>
         </div>
 
@@ -62,39 +63,40 @@
 
     <dialog id="projeto-modal" class="modal">
         <div class="modal-topo">
-            <h2>Novo projeto</h2>
-            <button type="button" id="fechar-btn" aria-label="Fechar">×</button>
+            <h2 data-i18n="novo-projeto.titulo">Novo projeto</h2>
+            <button type="button" id="fechar-btn" aria-label="Fechar" data-i18n-aria="novo-projeto.fechar.aria">×</button>
         </div>
 
         <form id="projeto-form" class="modal-form">
             <div class="campo">
-                <label for="projeto">Nome do projeto</label>
-                <input type="text" id="projeto" placeholder="Campanha de Verão">
+                <label for="projeto" data-i18n="novo-projeto.nome">Nome do projeto</label>
+                <input type="text" id="projeto" placeholder="Campanha de Verão" data-i18n-placeholder="novo-projeto.nome.placeholder">
             </div>
 
             <div class="campo">
-                <label for="cliente">Cliente</label>
-                <input type="text" id="cliente" placeholder="Marina">
+                <label for="cliente" data-i18n="novo-projeto.cliente">Cliente</label>
+                <input type="text" id="cliente" placeholder="Marina" data-i18n-placeholder="novo-projeto.cliente.placeholder">
             </div>
 
             <div class="campo">
-                <label for="senha">Senha para o cliente</label>
+                <label for="senha" data-i18n="novo-projeto.senha">Senha para o cliente</label>
                 <div class="senha-campo">
-                    <input type="password" id="senha" placeholder="Crie uma senha">
-                    <button type="button" id="ver-senha-criar" aria-label="Mostrar senha">Mostrar</button>
+                    <input type="password" id="senha" placeholder="Crie uma senha" data-i18n-placeholder="novo-projeto.senha.placeholder">
+                    <button type="button" id="ver-senha-criar" aria-label="Mostrar senha" data-i18n-aria="login.ver-senha.aria" data-i18n="mostrar-senha.btn">Mostrar</button>
                 </div>
             </div>
 
             <div class="campo campo-arquivo">
-                <label for="arquivo">Arraste imagens ou PDFs aqui</label>
-                <p id="arquivos-escolhidos">Ou clique para escolher</p>
+                <label for="arquivo" data-i18n="novo-projeto.arquivo">Arraste imagens ou PDFs aqui</label>
+                <p id="arquivos-escolhidos" data-i18n="novo-projeto.arquivo.escolher">Ou clique para escolher</p>
                 <input type="file" id="arquivo" multiple accept="image/*, application/pdf">
             </div>
 
-            <button type="submit" id="criar-projeto-btn" class="botao-principal">Criar projeto</button>
+            <button type="submit" id="criar-projeto-btn" class="botao-principal" data-i18n="novo-projeto.criar.btn">Criar projeto</button>
         </form>
     </dialog>
 
+    <script src="js/idioma.js"></script>
     <script src="js/status.js"></script>
     <script src="js/dashboard.js"></script>
 </body>
