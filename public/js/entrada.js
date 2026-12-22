@@ -29,7 +29,7 @@ formulario.addEventListener('submit', async (evento) => {
     if (resposta.ok) {
         window.location.href = `/revisao.html?link=${link}`;
     } else {
-        mensagem.textContent = dados.mensagem;
+        mensagem.textContent = t(dados.mensagem);
     }
 });
 

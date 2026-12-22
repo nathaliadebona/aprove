@@ -183,7 +183,7 @@ campoNovoArquivo.addEventListener('change', async () => {
         window.location.reload();
     } else {
         const dadosErro = await resposta.json();
-        mostrarAviso(dadosErro.mensagem);
+        mostrarAviso(t(dadosErro.mensagem));
         campoNovoArquivo.value = '';
     }
 });
@@ -273,7 +273,7 @@ editarForm.addEventListener('submit', async (evento) => {
         window.location.reload();
     } else {
         const dadosErro = await resposta.json();
-        mensagemErro.textContent = dadosErro.mensagem;
+        mensagemErro.textContent = t(dadosErro.mensagem);
     }
 });
 

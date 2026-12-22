@@ -122,7 +122,7 @@ async function mudarStatus(novoStatus) {
         atualizarStatusProjeto();
     } else {
         const erro = await resposta.json();
-        mostrarAviso(erro.mensagem);
+        mostrarAviso(t(erro.mensagem));
     }
 }
 
@@ -215,7 +215,7 @@ aprovarTudoBtn.addEventListener('click', async () => {
         window.location.reload();
     } else {
         const erro = await resposta.json();
-        mostrarAviso(erro.mensagem);
+        mostrarAviso(t(erro.mensagem));
     }
 });
 
@@ -241,7 +241,7 @@ comentarioForm.addEventListener('submit', async (evento) => {
         carregarComentarios(arquivoSelecionado);
     } else {
         const erro = await resposta.json();
-        mostrarAviso(erro.mensagem);
+        mostrarAviso(t(erro.mensagem));
     }
 
 });

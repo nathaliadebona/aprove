@@ -44,7 +44,7 @@ loginForm.addEventListener('submit', async (evento) => {
         if (resposta.ok) {
             window.location.href = '/dashboard.html';
         } else {
-            mensagem.textContent = dados.mensagem;
+            mensagem.textContent = t(dados.mensagem);
         }
 
         return;
@@ -62,7 +62,7 @@ loginForm.addEventListener('submit', async (evento) => {
     });
 
     const dados = await resposta.json();
-    mensagem.textContent = dados.mensagem;
+    mensagem.textContent = t(dados.mensagem);
 });
 
 verSenhaBtn.addEventListener('click', () => {
