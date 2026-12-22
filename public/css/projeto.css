@@ -282,6 +282,18 @@
     gap: 1rem;
 }
 
+#confirmar-texto {
+    text-align: center;
+}
+
+#confirmar-modal .nota-acoes {
+    justify-content: center;
+}
+
+.nota-acoes button {
+    font-size: 1rem;
+}
+
 @media (max-width: 48rem) {
     .projeto-acoes {
         flex-wrap: wrap;
