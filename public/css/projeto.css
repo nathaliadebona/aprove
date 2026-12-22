@@ -149,6 +149,17 @@
     border: none;
 }
 
+.arquivo-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.trocar-btn {
+    font-size: 1rem;
+}
+
 .ponto-comentario {
     position: absolute;
     width: 2.75rem;
@@ -165,10 +176,6 @@
 
 .ponto-comentario:active {
     transform: translate(calc(-50% + 0.25rem), calc(-50% + 0.25rem));
-}
-
-.trocar-btn {
-    align-self: flex-start;
 }
 
 .comentarios {
