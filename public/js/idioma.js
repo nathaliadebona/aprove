@@ -193,7 +193,7 @@ const idiomaBtn = document.querySelector('.idioma-btn');
 let idiomaAtual = localStorage.getItem('idioma') || 'pt';
 
 function t(chave) {
-    return dicionario[idiomaAtual][chave];
+    return dicionario[idiomaAtual][chave] || chave;
 }
 
 function traduzirPagina() {
