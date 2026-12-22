@@ -78,6 +78,11 @@ const dicionario = {
         'nota.mudancas.placeholder': 'Aumentei o logo',
         'nota.cancelar.btn': 'Cancelar',
         'nota.escolher.btn': 'Escolher arquivo',
+        /* PROJETO MENSAGENS */
+        'projeto.link-copiado': 'Link copiado!',
+        'projeto.confirmar.arquivo': 'Remover',
+        'projeto.confirmar.projeto-aviso': 'Todos os arquivos também serão removidos.',
+        'nota.card.titulo': 'O que mudou',
     },
 
     en: {
@@ -159,6 +164,11 @@ const dicionario = {
         'nota.mudancas.placeholder': 'I made the logo bigger',
         'nota.cancelar.btn': 'Cancel',
         'nota.escolher.btn': 'Choose file',
+        /* PROJETO MENSAGENS */
+        'projeto.link-copiado': 'Link copied!',
+        'projeto.confirmar.arquivo': 'Remove',
+        'projeto.confirmar.projeto-aviso': 'All files will be removed too.',
+        'nota.card.titulo': 'What changed',
     }
 }
 

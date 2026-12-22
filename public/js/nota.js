@@ -16,7 +16,7 @@ function mostrarNota(arquivo) {
 
     const tituloNota = document.createElement('h3');
     tituloNota.className = 'titulo-nota';
-    tituloNota.textContent = 'O que mudou';
+    tituloNota.textContent = t('nota.card.titulo');
 
     const notaTexto = document.createElement('p');
     notaTexto.className = 'nota-texto';

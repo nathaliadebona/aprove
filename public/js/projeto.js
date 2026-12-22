@@ -52,7 +52,7 @@ async function carregarProjeto() {
         const enderecoCliente = `${window.location.origin}/entrada.html?link=${projeto.link}`;
         navigator.clipboard.writeText(enderecoCliente);
 
-        copiarBtn.textContent = 'Link copiado!'
+        copiarBtn.textContent = t('projeto.link-copiado');
     });
 }
 
@@ -193,7 +193,7 @@ removerBtn.addEventListener('click', async () => {
         return;
     }
 
-    const confirmou = confirm(`Remover "${arquivoSelecionado.nome}"?`);
+    const confirmou = confirm(`${t('projeto.confirmar.arquivo')} "${arquivoSelecionado.nome}"?`);
     if (!confirmou) {
         return;
     }
@@ -210,7 +210,7 @@ removerProjetoBtn.addEventListener('click', async () => {
         return;
     }
 
-    const confirmou = confirm(`Remover projeto "${projetoSelecionado.nome}"? Todos os arquivos também serão removidos.`);
+    const confirmou = confirm(`${t('projeto.remover.btn')} "${projetoSelecionado.nome}"? ${t('projeto.confirmar.projeto-aviso')}`);
     if (!confirmou) {
         return;
     }
@@ -244,8 +244,8 @@ editarModal.addEventListener('close', () => {
     editarForm.reset();
 
     campoSenha.type = 'password';
-    verSenhaBtn.textContent = 'Mostrar';
-    verSenhaBtn.setAttribute('aria-label', 'Mostrar senha');
+    verSenhaBtn.textContent = t('mostrar-senha.btn');
+    verSenhaBtn.setAttribute('aria-label', t('login.ver-senha.aria'));
     
     mensagemErro.textContent = '';
 });
@@ -321,12 +321,12 @@ campoTrocaArquivo.addEventListener('change', async () => {
 verSenhaBtn.addEventListener('click', () => {
     if (campoSenha.type === 'password') {
         campoSenha.type = 'text';
-        verSenhaBtn.textContent = 'Ocultar';
-        verSenhaBtn.setAttribute('aria-label', 'Ocultar senha');
+        verSenhaBtn.textContent = t('ocultar-senha.btn');
+        verSenhaBtn.setAttribute('aria-label', t('login.ocultar-senha.aria'));
     } else {
         campoSenha.type = 'password';
-        verSenhaBtn.textContent = 'Mostrar';
-        verSenhaBtn.setAttribute('aria-label', 'Mostrar senha');
+        verSenhaBtn.textContent = t('mostrar-senha.btn');
+        verSenhaBtn.setAttribute('aria-label', t('login.ver-senha.aria'));
     }
 });
 
