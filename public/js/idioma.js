@@ -83,6 +83,14 @@ const dicionario = {
         'projeto.confirmar.arquivo': 'Remover',
         'projeto.confirmar.projeto-aviso': 'Todos os arquivos também serão removidos.',
         'nota.card.titulo': 'O que mudou',
+
+        /* REVISÃO */
+        'revisao.title': 'Aprovê | Revisão',
+        'revisao.aprovar-tudo.btn': 'Aprovar tudo',
+        'revisao.aprovar.btn': 'Aprovar',
+        'revisao.ajuste.btn': 'Pedir ajuste',
+        'revisao.comentario': 'Seu comentário',
+        'revisao.enviar.btn': 'Enviar',
     },
 
     en: {
@@ -169,6 +177,14 @@ const dicionario = {
         'projeto.confirmar.arquivo': 'Remove',
         'projeto.confirmar.projeto-aviso': 'All files will be removed too.',
         'nota.card.titulo': 'What changed',
+
+        /* REVISÃO */
+        'revisao.title': 'Aprovê | Review',
+        'revisao.aprovar-tudo.btn': 'Approve all',
+        'revisao.aprovar.btn': 'Approve',
+        'revisao.ajuste.btn': 'Request changes',
+        'revisao.comentario': 'Your comment',
+        'revisao.enviar.btn': 'Send',
     }
 }
 

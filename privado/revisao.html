@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Aprovê | Revisão</title>
+    <title data-i18n="revisao.title">Aprovê | Revisão</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,38 +19,39 @@
             <span class="projeto-status" id="projeto-status"></span>
         </div>
 
-        <button type="button" id="aprovar-tudo-btn" class="botao-principal">Aprovar tudo</button>
+        <button type="button" id="aprovar-tudo-btn" class="botao-principal" data-i18n="revisao.aprovar-tudo.btn">Aprovar tudo</button>
     </header>
 
     <main class="projeto largura">
-        <aside class="lista-arquivos" aria-label="Arquivos"></aside>
+        <aside class="lista-arquivos" aria-label="Arquivos" data-i18n-aria="projeto.arquivos.aria"></aside>
 
         <section class="arquivo-selecionado">
             <div class="arquivo-quadro"></div>
 
             <div class="aprovacao-acoes">
-                <button type="button" id="aprovar-btn" class="botao-principal">Aprovar</button>
-                <button type="button" id="ajuste-btn" class="ajuste-btn">Pedir ajuste</button>
+                <button type="button" id="aprovar-btn" class="botao-principal" data-i18n="revisao.aprovar.btn">Aprovar</button>
+                <button type="button" id="ajuste-btn" class="ajuste-btn" data-i18n="revisao.ajuste.btn">Pedir ajuste</button>
             </div>
         </section>
 
         <aside class="comentarios" id="comentarios-lista">
-            <h2>Comentários</h2>
+            <h2 data-i18n="projeto.comentarios">Comentários</h2>
 
             <form id="comentario-form" hidden>
                 <div class="campo">
-                    <label for="comentario-texto">Seu comentário</label>
+                    <label for="comentario-texto" data-i18n="revisao.comentario">Seu comentário</label>
                     <textarea id="comentario-texto"></textarea>
                 </div>
 
                 <div class="comentario-acoes">
-                    <button type="submit" id="enviar-btn" class="botao-principal">Enviar</button>
-                    <button type="button" id="comentario-cancelar">Cancelar</button>
+                    <button type="submit" id="enviar-btn" class="botao-principal" data-i18n="revisao.enviar.btn">Enviar</button>
+                    <button type="button" id="comentario-cancelar" data-i18n="nota.cancelar.btn">Cancelar</button>
                 </div>
             </form>
         </aside>
     </main>
 
+    <script src="js/idioma.js"></script>
     <script src="js/nota.js"></script>
     <script src="js/status.js"></script>
     <script src="js/aviso.js"></script>
