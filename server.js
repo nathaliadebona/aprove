@@ -451,7 +451,34 @@ app.get('/api/revisao/arquivos/:id/comentarios', (req, res) => {
     const comentarios = db.prepare('SELECT id, autor, texto, x, y FROM comentarios WHERE arquivo_id = ? ORDER BY id')
         .all(arquivo.id);
 
-    res.json(comentarios);
+    const comentariosComDono = comentarios.map((comentario) => {
+        return { ...comentario, meu: comentario.autor === req.session.clienteNome };
+    });
+
+    res.json(comentariosComDono);
+});
+
+app.delete('/api/revisao/comentarios/:id', (req, res) => {
+    if (!req.session.projetoId) {
+        return res.status(401).json({ mensagem: 'erro.acesso-antes' });
+    }
+
+    const comentario = db.prepare(`
+        SELECT id, autor FROM comentarios
+        WHERE id = ? AND arquivo_id IN (SELECT id FROM arquivos WHERE projeto_id = ?)
+    `).get(req.params.id, req.session.projetoId);
+
+    if (!comentario) {
+        return res.status(404).json({ mensagem: 'erro.comentario-nao-encontrado' });
+    }
+
+    if (comentario.autor !== req.session.clienteNome) {
+        return res.status(403).json({ mensagem: 'erro.comentario-alheio' });
+    }
+
+    db.prepare('DELETE FROM comentarios WHERE id = ?').run(comentario.id);
+
+    res.json({ mensagem: 'Comentário removido.' });
 });
  
 

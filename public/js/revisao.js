@@ -171,6 +171,28 @@ async function carregarComentarios(arquivo) {
         texto.textContent = comentario.texto;
 
         card.append(autor, texto);
+
+        if (comentario.meu) {
+            const removerBtn = document.createElement('button');
+            removerBtn.type = 'button';
+            removerBtn.className = 'remover-comentario-btn';
+            removerBtn.textContent = t('confirmar.remover.btn');
+            card.append(removerBtn);
+
+            removerBtn.addEventListener('click', async () => {
+                const resposta = await fetch(`/api/revisao/comentarios/${comentario.id}`, {
+                    method: 'DELETE'
+                });
+
+                if (resposta.ok) {
+                    carregarComentarios(arquivoSelecionado);
+                } else {
+                    const erro = await resposta.json();
+                    mostrarAviso(t(erro.mensagem));
+                }
+            });
+        }
+
         comentariosLista.append(card);
     });
 

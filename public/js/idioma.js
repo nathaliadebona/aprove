@@ -109,6 +109,8 @@ const dicionario = {
         'erro.comentario-vazio': 'Escreva o comentário.',
         'erro.posicao-invalida': 'Posição inválida.',
         'erro.campos-novo-projeto': 'Preencha nome, cliente e senha.',
+        'erro.comentario-nao-encontrado': 'Comentário não encontrado.',
+        'erro.comentario-alheio': 'Você só pode remover seus próprios comentários.'
     },
 
     en: {
@@ -221,6 +223,8 @@ const dicionario = {
         'erro.comentario-vazio': 'Write your comment.',
         'erro.posicao-invalida': 'Invalid position.',
         'erro.campos-novo-projeto': 'Fill in the name, client, and password.',
+        'erro.comentario-nao-encontrado': 'Comment not found.',
+        'erro.comentario-alheio': 'You can only delete your own comments.',
     }
 }
 
