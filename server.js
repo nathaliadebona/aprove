@@ -63,7 +63,7 @@ app.post('/api/login', (req, res) => {
     const usuario = db.prepare('SELECT * FROM usuarios WHERE email = ?').get(email);
 
     if (!usuario || !bcrypt.compareSync(senha, usuario.senha_hash)) {
-        return res.status(401).json({ mensagem: 'E-mail ou senha incorretos.' })
+        return res.status(401).json({ mensagem: 'erro.login-invalido' })
     }
 
     req.session.usuarioId = usuario.id;
