@@ -232,7 +232,7 @@ app.get('/api/arquivos/:id/conteudo', exigirLogin, (req, res) => {
     `).get(req.params.id, req.session.usuarioId);
 
     if (!arquivo) {
-        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+        return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
     }
 
     res.type(arquivo.mimetype);
@@ -249,7 +249,7 @@ app.delete('/api/arquivos/:id', exigirLogin, (req, res) => {
     `).get(req.params.id, req.session.usuarioId);
 
     if (!arquivo) {
-        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+        return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
     }
 
     fs.rmSync(`uploads/${arquivo.arquivo}`, { force: true });
@@ -271,7 +271,7 @@ app.put('/api/arquivos/:id/conteudo', exigirLogin, upload.single('arquivo'), (re
     `).get(req.params.id, req.session.usuarioId);
 
     if (!arquivo) {
-        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+        return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
     }
 
     if (!req.file) {
@@ -302,7 +302,7 @@ app.get('/api/arquivos/:id/comentarios', exigirLogin, (req, res) => {
     `).get(req.params.id, req.session.usuarioId);
 
     if (!arquivo) {
-        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+        return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
     }
 
     const comentarios = db.prepare(`
@@ -344,7 +344,7 @@ function calcularStatusProjeto(arquivos) {
 
 app.get('/api/revisao', (req, res) => {
     if (!req.session.projetoId) {
-        return res.status(401).json({ mensagem: 'Faça o acesso antes.' })
+        return res.status(401).json({ mensagem: 'erro.acesso-antes' })
     }
 
     const projeto = db.prepare('SELECT id, nome FROM projetos WHERE id = ?')
@@ -361,14 +361,14 @@ app.get('/api/revisao', (req, res) => {
 
 app.get('/api/revisao/arquivos/:id/conteudo', exigirCliente, (req, res) => {
     if (!req.session.projetoId) {
-        return res.status(401).json({ mensagem: 'Faça o acesso antes' });
+        return res.status(401).json({ mensagem: 'erro.acesso-antes' });
     }
 
     const arquivo = db.prepare('SELECT arquivo, mimetype FROM arquivos WHERE id = ? and projeto_id = ?')
         .get(req.params.id, req.session.projetoId);
 
     if (!arquivo) {
-        return res.status(404).json({ mensagem: 'Arquivo não encontrado' });
+        return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
     } 
 
     res.type(arquivo.mimetype);
@@ -378,7 +378,7 @@ app.get('/api/revisao/arquivos/:id/conteudo', exigirCliente, (req, res) => {
 
 app.put('/api/revisao/status', (req, res) => {
     if (!req.session.projetoId) {
-        return res.status(401).json({ mensagem: 'Faça o acesso antes' });
+        return res.status(401).json({ mensagem: 'erro.acesso-antes' });
     }
 
     db.prepare("UPDATE arquivos SET status = 'aprovado' WHERE projeto_id = ?")
@@ -389,20 +389,20 @@ app.put('/api/revisao/status', (req, res) => {
 
 app.put('/api/revisao/arquivos/:id/status', (req, res) => {
     if (!req.session.projetoId) {
-        return res.status(401).json({ mensagem: 'Faça o acesso antes' });
+        return res.status(401).json({ mensagem: 'erro.acesso-antes' });
     }
 
     const { status } = req.body;
 
     if (!['aprovado', 'ajustar'].includes(status)) {
-        return res.status(400).json({ mensagem: 'Status inválido' });
+        return res.status(400).json({ mensagem: 'erro.status-invalido' });
     }
 
     const resultado = db.prepare('UPDATE arquivos SET status = ? WHERE id = ? AND projeto_id = ?')
         .run(status, req.params.id, req.session.projetoId);
 
     if (resultado.changes === 0) {
-        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+        return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
     }
 
     res.json({ mensagem: 'Status atualizado' });
@@ -410,24 +410,24 @@ app.put('/api/revisao/arquivos/:id/status', (req, res) => {
 
 app.post('/api/revisao/arquivos/:id/comentarios', (req, res) => {
     if (!req.session.projetoId) {
-        return res.status(401).json({ mensagem: 'Faça o acesso antes' });
+        return res.status(401).json({ mensagem: 'erro.acesso-antes' });
     }
 
     const { texto, x, y } = req.body;
 
     if (!texto || texto.trim() === '') {
-         return res.status(400).json({ mensagem: 'Escreva o comentário.' });
+         return res.status(400).json({ mensagem: 'erro.comentario-vazio' });
     }
 
     if (typeof x !== 'number' || x < 0 || x > 100 || typeof y !== 'number' || y < 0 || y > 100) {
-        return res.status(400).json({ mensagem: 'Posição inválida.' });
+        return res.status(400).json({ mensagem: 'erro.posicao-invalida' });
     }
 
     const arquivo = db.prepare('SELECT id FROM arquivos WHERE id = ? AND projeto_id = ?')
         .get(req.params.id, req.session.projetoId);
 
     if (!arquivo) {
-        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+        return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
     }   
     
     db.prepare('INSERT INTO comentarios (arquivo_id, autor, texto, x, y) VALUES (?, ?, ?, ?, ?)')
@@ -438,14 +438,14 @@ app.post('/api/revisao/arquivos/:id/comentarios', (req, res) => {
 
 app.get('/api/revisao/arquivos/:id/comentarios', (req, res) => {
     if (!req.session.projetoId) {
-        return res.status(401).json({ mensagem: 'Faça o acesso antes' });
+        return res.status(401).json({ mensagem: 'erro.acesso-antes' });
     }
 
     const arquivo = db.prepare('SELECT id FROM arquivos WHERE id = ? AND projeto_id = ?')
         .get(req.params.id, req.session.projetoId);
 
     if (!arquivo) {
-        return res.status(404).json({ mensagem: 'Arquivo não encontrado.' });
+        return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
     }  
 
     const comentarios = db.prepare('SELECT id, autor, texto, x, y FROM comentarios WHERE arquivo_id = ? ORDER BY id')
