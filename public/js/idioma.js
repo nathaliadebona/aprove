@@ -107,6 +107,7 @@ const dicionario = {
         'erro.status-invalido': 'Status inválido.',
         'erro.comentario-vazio': 'Escreva o comentário.',
         'erro.posicao-invalida': 'Posição inválida.',
+        'erro.campos-novo-projeto': 'Preencha nome, cliente e senha.',
     },
 
     en: {
@@ -217,6 +218,7 @@ const dicionario = {
         'erro.status-invalido': 'Invalid status.',
         'erro.comentario-vazio': 'Write your comment.',
         'erro.posicao-invalida': 'Invalid position.',
+        'erro.campos-novo-projeto': 'Fill in the name, client, and password.',
     }
 }
 

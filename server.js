@@ -81,7 +81,7 @@ app.post('/api/projetos', exigirLogin, (req, res) => {
     const { nome, cliente, senha } = req.body;
 
     if (!nome || !cliente || !senha) {
-        return res.status(400).json({ mensagem: 'erro.campos-projeto' });
+        return res.status(400).json({ mensagem: 'erro.campos-novo-projeto' });
     }
 
     const senhaHash = bcrypt.hashSync(senha, 10);
@@ -116,7 +116,7 @@ app.get('/api/projetos/:id', exigirLogin, (req, res) => {
         .get(req.params.id, req.session.usuarioId);
 
     if (!projeto) {
-        return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
+        return res.status(404).json({ mensagem: 'erro.projeto-nao-encontrado' });
     }
 
     const arquivos = db.prepare('SELECT id, nome, tipo, status FROM arquivos WHERE projeto_id = ?')
@@ -132,7 +132,7 @@ app.delete('/api/projetos/:id', exigirLogin, (req, res) => {
         .get(req.params.id, req.session.usuarioId);
 
     if (!projeto) {
-        return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
+        return res.status(404).json({ mensagem: 'erro.projeto-nao-encontrado' });
     }
 
     const arquivos = db.prepare('SELECT arquivo FROM arquivos WHERE projeto_id = ?')
@@ -159,13 +159,13 @@ app.put('/api/projetos/:id', exigirLogin, (req, res) => {
         .get(req.params.id, req.session.usuarioId);
 
     if (!projeto) {
-        return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
+        return res.status(404).json({ mensagem: 'erro.projeto-nao-encontrado' });
     }
 
     const { nome, cliente, senha } = req.body;
 
     if (!nome || !cliente) {
-        return res.status(400).json({ mensagem: 'Preencha nome e cliente.' });
+        return res.status(400).json({ mensagem: 'erro.campos-projeto' });
     }
 
     db.prepare('UPDATE projetos SET nome = ?, cliente = ? WHERE id = ?').run(nome, cliente, projeto.id);
@@ -187,7 +187,7 @@ app.post('/api/projetos/:id/arquivos', exigirLogin, upload.array('arquivos'), (r
         for (const arquivo of req.files) {
             fs.unlinkSync(arquivo.path);
         }
-        return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
+        return res.status(404).json({ mensagem: 'erro.projeto-nao-encontrado' });
     }
 
     for (const arquivo of req.files) {
@@ -199,7 +199,7 @@ app.post('/api/projetos/:id/arquivos', exigirLogin, upload.array('arquivos'), (r
             tipo = 'pdf';
         } else {
             fs.unlinkSync(arquivo.path);
-            return res.status(400).json({ mensagem: 'Só aceito imagens e PDFs.' });
+            return res.status(400).json({ mensagem: 'erro.tipo-arquivo' });
         }
 
         db.prepare('INSERT INTO arquivos (projeto_id, nome, arquivo, tipo, mimetype) VALUES (?, ?, ?, ?, ?)')
@@ -214,7 +214,7 @@ app.get('/api/projetos/:id/arquivos', exigirLogin, (req, res) => {
         .get(req.params.id, req.session.usuarioId);
 
     if (!projeto) {
-        return res.status(404).json({ mensagem: 'Projeto não encontrado.' });
+        return res.status(404).json({ mensagem: 'erro.projeto-nao-encontrado' });
     }
 
     const arquivos = db.prepare('SELECT id, nome, tipo, status, nota FROM arquivos WHERE projeto_id = ?')
