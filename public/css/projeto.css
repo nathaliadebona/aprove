@@ -200,12 +200,34 @@
 
 .comentario-autor, 
 .titulo-nota {
+    overflow-wrap: anywhere;
     font-size: 1rem;
 }
 
 .comentario-texto,
 .nota-texto {
+    overflow-wrap: anywhere;
     font-size: 0.875rem;
+}
+
+.remover-comentario-btn {
+    align-self: flex-end;
+    padding: 0.5rem;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: normal;
+    text-decoration: underline;
+    background-color: transparent;
+    box-shadow: none;
+    transition: color 0.2s;
+}
+
+.remover-comentario-btn:hover {
+    color: var(--cor-perigo);
+}
+
+.remover-comentario-btn:active {
+    transform: none;
 }
 
 .nota-card {
