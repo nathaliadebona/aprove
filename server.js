@@ -42,7 +42,7 @@ app.post('/api/usuarios', (req, res) => {
     const { nome, email, senha } = req.body;
 
     if (!nome || !email || !senha) {
-        return res.status(400).json({ mensagem: 'Preencha nome, e-mail e senha.' });
+        return res.status(400).json({ mensagem: 'erro.campos-conta' });
     }
 
     const senhaHash = bcrypt.hashSync(senha, 10);
@@ -51,9 +51,9 @@ app.post('/api/usuarios', (req, res) => {
         db.prepare('INSERT INTO usuarios (nome, email, senha_hash) VALUES (?, ?, ?)')
         .run(nome, email, senhaHash);
 
-        res.status(201).json({ mensagem: 'Conta criada!' });
+        res.status(201).json({ mensagem: 'erro.conta-criada' });
     } catch (erro) {
-        res.status(409).json({ mensagem: 'Este e-mail já existe' });
+        res.status(409).json({ mensagem: 'erro.email-existe' });
     }
 });
 

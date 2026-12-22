@@ -94,6 +94,19 @@ const dicionario = {
 
         /* MENSAGENS SERVIDOR */
         'erro.login-invalido': 'E-mail ou senha incorretos.',
+        'erro.campos-conta': 'Preencha nome, e-mail e senha.',
+        'erro.conta-criada': 'Conta criada!',
+        'erro.email-existe': 'Este e-mail já existe.',
+        'erro.campos-entrada': 'Preencha nome e senha.',
+        'erro.senha-incorreta': 'Senha incorreta.',
+        'erro.campos-projeto': 'Preencha nome e cliente.',
+        'erro.projeto-nao-encontrado': 'Projeto não encontrado.',
+        'erro.tipo-arquivo': 'Só aceito imagens e PDFs.',
+        'erro.arquivo-nao-encontrado': 'Arquivo não encontrado.',
+        'erro.acesso-antes': 'Faça o acesso antes.',
+        'erro.status-invalido': 'Status inválido.',
+        'erro.comentario-vazio': 'Escreva o comentário.',
+        'erro.posicao-invalida': 'Posição inválida.',
     },
 
     en: {
@@ -191,6 +204,19 @@ const dicionario = {
 
         /* MENSAGENS SERVIDOR */
         'erro.login-invalido': 'Incorrect email or password.',
+        'erro.campos-conta': 'Fill in your name, email and password.',
+        'erro.conta-criada': 'Account created!',
+        'erro.email-existe': 'This email is already registered.',
+        'erro.campos-entrada': 'Fill in your name and password.',
+        'erro.senha-incorreta': 'Incorrect password.',
+        'erro.campos-projeto': 'Fill in the name and client.',
+        'erro.projeto-nao-encontrado': 'Project not found.',
+        'erro.tipo-arquivo': 'Only images and PDFs are accepted.',
+        'erro.arquivo-nao-encontrado': 'File not found.',
+        'erro.acesso-antes': 'Please sign in first.',
+        'erro.status-invalido': 'Invalid status.',
+        'erro.comentario-vazio': 'Write your comment.',
+        'erro.posicao-invalida': 'Invalid position.',
     }
 }
 
