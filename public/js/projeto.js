@@ -193,7 +193,7 @@ removerBtn.addEventListener('click', async () => {
         return;
     }
 
-    const confirmou = confirm(`${t('projeto.confirmar.arquivo')} "${arquivoSelecionado.nome}"?`);
+    const confirmou = await confirmar(`${t('projeto.confirmar.arquivo')} "${arquivoSelecionado.nome}"?`);
     if (!confirmou) {
         return;
     }
@@ -210,7 +210,7 @@ removerProjetoBtn.addEventListener('click', async () => {
         return;
     }
 
-    const confirmou = confirm(`${t('projeto.remover.btn')} "${projetoSelecionado.nome}"? ${t('projeto.confirmar.projeto-aviso')}`);
+    const confirmou = await confirmar(`${t('projeto.remover.btn')} "${projetoSelecionado.nome}"? ${t('projeto.confirmar.projeto-aviso')}`);
     if (!confirmou) {
         return;
     }
