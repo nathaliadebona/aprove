@@ -53,6 +53,31 @@ const dicionario = {
         'status.arquivo.ajustar': 'Ajustar',
         'status.tipo.imagem': 'Imagem',
         'status.tipo.pdf': 'PDF',
+        /* DASHBOARD MENSAGENS */
+        'dashboard.cliente': 'Cliente',
+        'dashboard.vazio.sem-projetos': 'Você ainda não tem projetos. Clique em "+ Novo projeto" pra criar o primeiro!',
+        'dashboard.vazio.sem-resultado': 'Nenhum projeto encontrado.',
+    
+        /* PROJETO */
+        'projeto.title': 'Aprovê | Projeto',
+        'projeto.voltar': '← Voltar',
+        'projeto.copiar-link.btn': 'Copiar link',
+        'projeto.menu.aria': 'Mais ações',
+        'projeto.editar.btn': 'Editar projeto',
+        'projeto.remover.btn': 'Remover projeto',
+        'projeto.arquivos.aria': 'Arquivos',
+        'projeto.adicionar.btn': '+ Adicionar',
+        'projeto.trocar-arquivo.btn': 'Trocar arquivo',
+        'projeto.remover-arquivo.btn': 'Remover arquivo',
+        'projeto.comentarios': 'Comentários',
+        'editar.senha.placeholder': 'Deixe em branco para manter a atual',
+        'editar.salvar.btn': 'Salvar alterações',
+        'nota.titulo': 'Trocar arquivo?',
+        'nota.alerta': 'Isso apaga os comentários deste arquivo.',
+        'nota.mudancas': 'O que mudou?',
+        'nota.mudancas.placeholder': 'Aumentei o logo',
+        'nota.cancelar.btn': 'Cancelar',
+        'nota.escolher.btn': 'Escolher arquivo',
     },
 
     en: {
@@ -109,6 +134,31 @@ const dicionario = {
         'status.arquivo.ajustar': 'Adjust',
         'status.tipo.imagem': 'Image',
         'status.tipo.pdf': 'PDF',
+        /* DASHBOARD MENSAGENS */
+        'dashboard.cliente': 'Client',
+        'dashboard.vazio.sem-projetos': 'You don’t have any projects yet. Click “+ New project” to create your first one!',
+        'dashboard.vazio.sem-resultado': 'No projects found.',
+    
+        /* PROJETO */
+        'projeto.title': 'Aprovê | Project',
+        'projeto.voltar': '← Back',
+        'projeto.copiar-link.btn': 'Copy link',
+        'projeto.menu.aria': 'More actions',
+        'projeto.editar.btn': 'Edit project',
+        'projeto.remover.btn': 'Remove project',
+        'projeto.arquivos.aria': 'Files',
+        'projeto.adicionar.btn': '+ Add',
+        'projeto.trocar-arquivo.btn': 'Replace file',
+        'projeto.remover-arquivo.btn': 'Remove file',
+        'projeto.comentarios': 'Comments',
+        'editar.senha.placeholder': 'Leave blank to keep the current one',
+        'editar.salvar.btn': 'Save changes',
+        'nota.titulo': 'Replace file?',
+        'nota.alerta': 'This will delete the comments on this file.',
+        'nota.mudancas': 'What changed?',
+        'nota.mudancas.placeholder': 'I made the logo bigger',
+        'nota.cancelar.btn': 'Cancel',
+        'nota.escolher.btn': 'Choose file',
     }
 }
 
@@ -142,10 +192,12 @@ function traduzirPagina() {
     document.documentElement.lang = idiomaAtual === 'pt' ? 'pt-BR' : 'en';
 }
 
-idiomaBtn.addEventListener('click', () => {
-    const novoIdioma = idiomaAtual === 'pt' ? 'en' : 'pt';
-    localStorage.setItem('idioma', novoIdioma);
-    window.location.reload();
-});
+if (idiomaBtn) {
+    idiomaBtn.addEventListener('click', () => {
+        const novoIdioma = idiomaAtual === 'pt' ? 'en' : 'pt';
+        localStorage.setItem('idioma', novoIdioma);
+        window.location.reload();
+    });
+}
 
 traduzirPagina();
