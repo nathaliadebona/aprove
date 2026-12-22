@@ -81,7 +81,7 @@ app.post('/api/projetos', exigirLogin, (req, res) => {
     const { nome, cliente, senha } = req.body;
 
     if (!nome || !cliente || !senha) {
-        return res.status(400).json({ mensagem: 'Preencha nome, cliente e senha.' });
+        return res.status(400).json({ mensagem: 'erro.campos-projeto' });
     }
 
     const senhaHash = bcrypt.hashSync(senha, 10);
@@ -470,14 +470,14 @@ app.post('/api/entrada/:link', (req, res) => {
     const { nome, senha } = req.body;
 
     if (!nome || !senha) {
-        return res.status(400).json({ mensagem: 'Preencha nome e senha.' });
+        return res.status(400).json({ mensagem: 'erro.campos-entrada' });
     }
 
     const projeto = db.prepare('SELECT * FROM projetos WHERE link = ?')
         .get(req.params.link);
 
     if (!projeto || !bcrypt.compareSync(senha, projeto.senha_hash)) {
-        return res.status(401).json({ mensagem: 'Senha incorreta.' });
+        return res.status(401).json({ mensagem: 'erro.senha-incorreta' });
     }
 
     req.session.projetoId = projeto.id;
