@@ -51,4 +51,14 @@ db.exec(`
     )
 `);
 
+db.exec(`
+    CREATE TABLE IF NOT EXISTS paginas (
+        id INTEGER PRIMARY KEY,
+        arquivo_id INTEGER NOT NULL REFERENCES arquivos(id),
+        pagina INTEGER NOT NULL,
+        status TEXT NOT NULL DEFAULT 'pendente',
+        UNIQUE (arquivo_id, pagina)
+    )
+`)
+
 module.exports = db;
