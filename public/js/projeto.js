@@ -72,9 +72,7 @@ function mostrarArquivo(arquivo, card) {
         quadro.append(imagemArea);
         imagemArea.append(imagem);
     } else {
-        const pdf = document.createElement('iframe');
-        pdf.src = `/api/arquivos/${arquivo.id}/conteudo`;
-        quadro.append(pdf);
+        mostrarPDF(arquivo);
     }
 
     carregarComentarios(arquivo.id);
@@ -162,6 +160,25 @@ async function carregarComentarios(arquivoId) {
             imagemArea.append(ponto);
         }
     }
+}
+
+async function mostrarPDF(arquivo) {
+    const base = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build';
+    const pdfjsLib = await import(`${base}/pdf.min.mjs`);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = `${base}/pdf.worker.min.mjs`;
+
+    const documento = await pdfjsLib.getDocument({ url: `/api/arquivos/${arquivo.id}/conteudo` }).promise;
+
+    const pagina = await documento.getPage(1);
+    const viewport = pagina.getViewport({ scale: 1.5 });
+
+    const canvas = document.createElement('canvas');
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+
+    quadro.append(canvas);
+
+    await pagina.render({ canvas: canvas, viewport: viewport }).promise;
 }
 
 adicionarBtn.addEventListener('click', () => {
