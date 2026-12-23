@@ -137,10 +137,16 @@ projetoForm.addEventListener('submit', async (evento) => {
             dados.append('arquivos', arquivo);
         }
 
-        await fetch(`/api/projetos/${projetoCriado.id}/arquivos`, {
+        const resp = await fetch(`/api/projetos/${projetoCriado.id}/arquivos`, {
             method: 'POST',
             body: dados
         });
+
+        if (!resp.ok) {
+            const erroArquivo = await resp.json();
+
+            mostrarAviso(t(erroArquivo.mensagem));
+        }
 
         projetoModal.close();
         carregarProjetos();
