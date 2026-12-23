@@ -56,7 +56,7 @@ async function carregarProjeto() {
     });
 }
 
-function mostrarArquivo(arquivo, card) {
+function mostrarArquivo(arquivo, card, paginaNumero) {
     arquivoSelecionado = arquivo;
 
     quadro.textContent = '';
@@ -72,7 +72,7 @@ function mostrarArquivo(arquivo, card) {
         quadro.append(imagemArea);
         imagemArea.append(imagem);
     } else {
-        mostrarPDF(arquivo);
+        mostrarPDF(arquivo, paginaNumero);
     }
 
     carregarComentarios(arquivo.id);
@@ -92,32 +92,45 @@ async function carregarArquivos() {
     let primeiroCard = null;
 
     for (const arquivo of arquivos) {
-        const card = document.createElement('button');
-        card.className = 'arquivo-card';
+        let totalPaginas = 1;
 
-        const nome = document.createElement('strong');
-        nome.className = 'arquivo-nome';
-        nome.textContent = arquivo.nome;
-
-        const tipo = document.createElement('span');
-        tipo.className = 'arquivo-tipo';
-        tipo.textContent = nomesTipo[arquivo.tipo];
-
-        const status = document.createElement('span');
-        status.className = 'projeto-status';
-        status.textContent = nomesStatus[arquivo.status];
-
-        card.append(nome, tipo, status);
-
-        card.addEventListener('click', () => {
-            mostrarArquivo(arquivo, card);
-        });
-
-        if (!primeiroCard) {
-            primeiroCard = card;
+        if (arquivo.tipo === 'pdf') {
+            const documento = await abrirPDF(arquivo);
+            totalPaginas = documento.numPages;
         }
 
-        adicionarBtn.before(card);
+        for (let paginaNumero = 1; paginaNumero <= totalPaginas; paginaNumero++) {
+            const card = document.createElement('button');
+            card.className = 'arquivo-card';
+
+            const nome = document.createElement('strong');
+            nome.className = 'arquivo-nome';
+            nome.textContent = arquivo.nome;
+
+            if (arquivo.tipo === 'pdf') {
+                nome.textContent = `${arquivo.nome} · ${t('projeto.arquivo-pagina')} ${paginaNumero}`
+            }
+
+            const tipo = document.createElement('span');
+            tipo.className = 'arquivo-tipo';
+            tipo.textContent = nomesTipo[arquivo.tipo];
+
+            const status = document.createElement('span');
+            status.className = 'projeto-status';
+            status.textContent = nomesStatus[arquivo.status];
+
+            card.append(nome, tipo, status);
+
+            card.addEventListener('click', () => {
+                mostrarArquivo(arquivo, card, paginaNumero);
+            });
+
+            if (!primeiroCard) {
+                primeiroCard = card;
+            }
+
+            adicionarBtn.before(card);
+        }
     }
 
     if (primeiroCard) {
@@ -162,14 +175,10 @@ async function carregarComentarios(arquivoId) {
     }
 }
 
-async function mostrarPDF(arquivo) {
-    const base = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build';
-    const pdfjsLib = await import(`${base}/pdf.min.mjs`);
-    pdfjsLib.GlobalWorkerOptions.workerSrc = `${base}/pdf.worker.min.mjs`;
+async function mostrarPDF(arquivo, numeroPagina) {
+    const documento = await abrirPDF(arquivo);
 
-    const documento = await pdfjsLib.getDocument({ url: `/api/arquivos/${arquivo.id}/conteudo` }).promise;
-
-    const pagina = await documento.getPage(1);
+    const pagina = await documento.getPage(numeroPagina);
     const viewport = pagina.getViewport({ scale: 1.5 });
 
     const canvas = document.createElement('canvas');
@@ -179,6 +188,15 @@ async function mostrarPDF(arquivo) {
     quadro.append(canvas);
 
     await pagina.render({ canvas: canvas, viewport: viewport }).promise;
+}
+
+async function abrirPDF(arquivo) {
+    const base = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build';
+    const pdfjsLib = await import(`${base}/pdf.min.mjs`);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = `${base}/pdf.worker.min.mjs`;
+
+    const documento = await pdfjsLib.getDocument({ url: `/api/arquivos/${arquivo.id}/conteudo` }).promise;
+        return documento;
 }
 
 adicionarBtn.addEventListener('click', () => {

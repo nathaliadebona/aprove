@@ -87,6 +87,7 @@ const dicionario = {
         'projeto.confirmar.projeto-aviso': 'Todos os arquivos também serão removidos.',
         'nota.card.titulo': 'O que mudou',
         'confirmar.remover.btn': 'Remover',
+        'projeto.arquivo-pagina': 'pág.',
 
         /* REVISÃO */
         'revisao.title': 'Aprovê | Revisão',
@@ -204,6 +205,7 @@ const dicionario = {
         'projeto.confirmar.projeto-aviso': 'All files will be removed too.',
         'nota.card.titulo': 'What changed',
         'confirmar.remover.btn': 'Remove',
+        'projeto.arquivo-pagina': 'p.',
 
         /* REVISÃO */
         'revisao.title': 'Aprovê | Review',
