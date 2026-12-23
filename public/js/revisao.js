@@ -25,30 +25,43 @@ async function carregarRevisao() {
     let primeiroCard = null;
 
     for (const arquivo of dados.arquivos) {
-        const card = document.createElement('button');
-        card.className = 'arquivo-card';
+        let totalPaginas = 1;
 
-        const nome = document.createElement('strong');
-        nome.className = 'arquivo-nome';
-        nome.textContent = arquivo.nome;
+        if (arquivo.tipo === 'pdf') {
+            const documento = await abrirPDF(`/api/revisao/arquivos/${arquivo.id}/conteudo`);
+            totalPaginas = documento.numPages;
+        }
 
-        const tipo = document.createElement('span');
-        tipo.className = 'arquivo-tipo';
-        tipo.textContent = nomesTipo[arquivo.tipo];
+        for (let paginaNumero = 1; paginaNumero <= totalPaginas; paginaNumero++) {
+            const card = document.createElement('button');
+            card.className = 'arquivo-card';
 
-        const status = document.createElement('span');
-        status.className = 'projeto-status';
-        status.textContent = nomesStatus[arquivo.status];
+            const nome = document.createElement('strong');
+            nome.className = 'arquivo-nome';
+            nome.textContent = arquivo.nome;
 
-        card.append(nome, tipo, status);
-        listaArquivos.append(card);
+            if (arquivo.tipo === 'pdf') {
+                nome.textContent = `${arquivo.nome} · ${t('projeto.arquivo-pagina')} ${paginaNumero}`
+            }
 
-        card.addEventListener('click', () => {
-            mostrarArquivo(arquivo, card);
-        });
+            const tipo = document.createElement('span');
+            tipo.className = 'arquivo-tipo';
+            tipo.textContent = nomesTipo[arquivo.tipo];
 
-        if (!primeiroCard) {
-            primeiroCard = card;
+            const status = document.createElement('span');
+            status.className = 'projeto-status';
+            status.textContent = nomesStatus[arquivo.status];
+
+            card.append(nome, tipo, status);
+            listaArquivos.append(card);
+
+            card.addEventListener('click', () => {
+                mostrarArquivo(arquivo, card, paginaNumero);
+            });
+
+            if (!primeiroCard) {
+                primeiroCard = card;
+            }
         }
     }
 
@@ -59,7 +72,7 @@ async function carregarRevisao() {
     mostrarStatusProjeto(dados.status);
 }
 
-function mostrarArquivo(arquivo, card) {
+function mostrarArquivo(arquivo, card, paginaNumero) {
     arquivoSelecionado = arquivo;
     quadro.textContent = '';
     fecharFormulario();
@@ -89,9 +102,7 @@ function mostrarArquivo(arquivo, card) {
             comentarioTexto.focus();
         });
     } else {
-        const pdf = document.createElement('iframe');
-        pdf.src = `/api/revisao/arquivos/${arquivo.id}/conteudo`;
-        quadro.append(pdf);
+        mostrarPDF(`/api/revisao/arquivos/${arquivo.id}/conteudo`, paginaNumero)
     }
 
     if (cardSelecionado) {
