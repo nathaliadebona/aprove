@@ -1,4 +1,5 @@
 const titulo = document.querySelector('.nome-projeto');
+const projetoInfo = document.querySelector('.projeto-info')
 const formulario = document.getElementById('entrada-cliente');
 const campoNome = document.getElementById('nome-cliente');
 const campoSenha = document.getElementById('senha-cliente');
@@ -13,6 +14,10 @@ async function carregarEntrada() {
     const projeto = await resposta.json();
 
     titulo.textContent = projeto.nome;
+
+    const palavraArquivos = projeto.total_arquivos === 1 ? t('entrada.arquivo.singular') : t('entrada.arquivo.plural');
+
+    projetoInfo.textContent = `${t('entrada.enviado-por')} ${projeto.enviado_por} · ${projeto.total_arquivos} ${palavraArquivos}`;
 }
 
 formulario.addEventListener('submit', async (evento) => {

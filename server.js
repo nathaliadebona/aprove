@@ -480,11 +480,15 @@ app.delete('/api/revisao/comentarios/:id', (req, res) => {
 
     res.json({ mensagem: 'Comentário removido.' });
 });
- 
 
 app.get('/api/entrada/:link', (req, res) => {
-    const projeto = db.prepare('SELECT nome FROM projetos WHERE link = ?')
-        .get(req.params.link);
+    const projeto = db.prepare(`
+        SELECT nome,
+            (SELECT nome FROM usuarios WHERE id = projetos.usuario_id) AS enviado_por,
+            (SELECT COUNT(*) FROM arquivos WHERE projeto_id = projetos.id) AS total_arquivos
+        FROM projetos
+        WHERE link = ?
+    `).get(req.params.link);
 
     if (!projeto) {
         return res.status(404).json({ mensagem: 'Link inválido.' });

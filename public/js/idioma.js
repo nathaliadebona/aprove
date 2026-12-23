@@ -21,7 +21,10 @@ const dicionario = {
         'entrada.nome.placeholder': 'Como você se chama?',
         'entrada.senha': 'Senha do projeto',
         'entrada.senha.placeholder': 'A senha que você recebeu',
-    
+        'entrada.enviado-por': 'Enviado por',
+        'entrada.arquivo.singular': 'arquivo',
+        'entrada.arquivo.plural': 'arquivos',
+
         /* DASHBOARD */
         'dashboard.title': 'Aprovê | Meus projetos',
         'dashboard.sair': 'Sair',
@@ -135,7 +138,10 @@ const dicionario = {
         'entrada.nome.placeholder': 'What is your name?',
         'entrada.senha': 'Project password',
         'entrada.senha.placeholder': 'The password you received',
-    
+        'entrada.enviado-por': 'Sent by',
+        'entrada.arquivo.singular': 'file',
+        'entrada.arquivo.plural': 'files',
+
         /* DASHBOARD */
         'dashboard.title': 'Aprovê | My projects',
         'dashboard.sair': 'Log out',
