@@ -92,33 +92,33 @@ function mostrarArquivo(arquivo, card, paginaNumero, totalPaginas) {
     quadro.textContent = '';
     fecharFormulario();
 
-    if (arquivo.tipo === 'imagem') {
-        const imagemArea = document.createElement('div');
-        imagemArea.className = 'imagem-area';
+    const imagemArea = document.createElement('div');
+    imagemArea.className = 'imagem-area';
+    quadro.append(imagemArea);
 
+    if (arquivo.tipo === 'imagem') {
         const imagem = document.createElement('img');
         imagem.src = `/api/revisao/arquivos/${arquivo.id}/conteudo`;
         imagem.alt = arquivo.nome;
 
-        quadro.append(imagemArea);
         imagemArea.append(imagem);
-
-        imagemArea.addEventListener('click', (evento) => {
-            if (evento.target.closest('.ponto-comentario')) {
-                return;
-            }
-
-            const retangulo = imagemArea.getBoundingClientRect();
-            const x = (evento.clientX - retangulo.left) / retangulo.width * 100;
-            const y = (evento.clientY - retangulo.top) / retangulo.height * 100;
-        
-            posicaoNova = { x: x, y: y };
-            comentarioForm.hidden = false;
-            comentarioTexto.focus();
-        });
     } else {
-        mostrarPDF(`/api/revisao/arquivos/${arquivo.id}/conteudo`, paginaNumero)
+        mostrarPDF(`/api/revisao/arquivos/${arquivo.id}/conteudo`, paginaNumero, imagemArea);
     }
+
+    imagemArea.addEventListener('click', (evento) => {
+        if (evento.target.closest('.ponto-comentario')) {
+            return;
+        }
+
+        const retangulo = imagemArea.getBoundingClientRect();
+        const x = (evento.clientX - retangulo.left) / retangulo.width * 100;
+        const y = (evento.clientY - retangulo.top) / retangulo.height * 100;
+
+        posicaoNova = { x: x, y: y };
+        comentarioForm.hidden = false;
+        comentarioTexto.focus();
+    });
 
     if (cardSelecionado) {
         cardSelecionado.classList.remove('selecionado');
@@ -172,6 +172,8 @@ async function carregarComentarios(arquivo) {
     const resposta = await fetch(`/api/revisao/arquivos/${arquivo.id}/comentarios`);
     const comentarios = await resposta.json();
 
+    const daPagina = comentarios.filter((comentario) => (comentario.pagina || 1) === paginaAberta);
+
     const antigos = comentariosLista.querySelectorAll('.comentario-card');
 
     for (const antigo of antigos) {
@@ -184,7 +186,7 @@ async function carregarComentarios(arquivo) {
         pontoAntigo.remove();
     }
 
-    comentarios.forEach((comentario, indice) => {
+    daPagina.forEach((comentario, indice) => {
         const card = document.createElement('article');
         card.className = 'comentario-card';
 
@@ -228,7 +230,7 @@ async function carregarComentarios(arquivo) {
         return;
     }
 
-    comentarios.forEach((comentario, indice) => {
+    daPagina.forEach((comentario, indice) => {
         const ponto = document.createElement('button');
         ponto.className = 'ponto-comentario';
         ponto.type = 'button';
@@ -281,7 +283,7 @@ comentarioForm.addEventListener('submit', async (evento) => {
     const resposta = await fetch(`/api/revisao/arquivos/${arquivoSelecionado.id}/comentarios`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ texto: comentarioTexto.value, x: posicaoNova.x, y: posicaoNova.y })
+        body: JSON.stringify({ texto: comentarioTexto.value, x: posicaoNova.x, y: posicaoNova.y, pagina: paginaAberta })
     });
         
     if (resposta.ok) {

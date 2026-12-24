@@ -54,9 +54,16 @@ db.exec(`
         autor TEXT NOT NULL,
         texto TEXT NOT NULL,
         x REAL NOT NULL,
-        y REAL NOT NULL
+        y REAL NOT NULL,
+        pagina INTEGER
     )
 `);
+
+try {
+    db.exec('ALTER TABLE comentarios ADD COLUMN pagina INTEGER');
+} catch (erro) {
+
+}
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS paginas (

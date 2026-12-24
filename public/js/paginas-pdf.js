@@ -1,4 +1,4 @@
-async function mostrarPDF(endereco, numeroPagina) {
+async function mostrarPDF(endereco, numeroPagina, destino = quadro) {
     const documento = await abrirPDF(endereco);
 
     const pagina = await documento.getPage(numeroPagina);
@@ -8,7 +8,7 @@ async function mostrarPDF(endereco, numeroPagina) {
     canvas.width = viewport.width;
     canvas.height = viewport.height;
 
-    quadro.append(canvas);
+    destino.append(canvas);
 
     await pagina.render({ canvas: canvas, viewport: viewport }).promise;
 }
