@@ -125,8 +125,6 @@ async function carregarArquivos() {
 
                 if (paginaSalva) {
                     statusDoCard = paginaSalva.status;
-                } else {
-                    statusDoCard = 'pendente';
                 }
             }
 

@@ -435,6 +435,9 @@ app.put('/api/revisao/status', (req, res) => {
 
     db.prepare("UPDATE arquivos SET status = 'aprovado' WHERE projeto_id = ?")
         .run(req.session.projetoId);
+
+    db.prepare('DELETE FROM paginas WHERE arquivo_id IN (SELECT id FROM arquivos WHERE projeto_id = ?)')
+        .run(req.session.projetoId);
         
     res.json({ mensagem: 'Tudo aprovado.' });
 });

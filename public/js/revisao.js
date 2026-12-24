@@ -60,8 +60,6 @@ async function carregarRevisao() {
 
                 if (paginaSalva) {
                     statusDoCard = paginaSalva.status;
-                } else {
-                    statusDoCard = 'pendente';
                 }
             }
 
