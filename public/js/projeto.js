@@ -117,7 +117,20 @@ async function carregarArquivos() {
 
             const status = document.createElement('span');
             status.className = 'projeto-status';
-            status.textContent = nomesStatus[arquivo.status];
+
+            let statusDoCard = arquivo.status;
+
+            if (arquivo.tipo === 'pdf') {
+                const paginaSalva = arquivo.paginas.find((item) => item.pagina === paginaNumero);
+
+                if (paginaSalva) {
+                    statusDoCard = paginaSalva.status;
+                } else {
+                    statusDoCard = 'pendente';
+                }
+            }
+
+            status.textContent = nomesStatus[statusDoCard];
 
             card.append(nome, tipo, status);
 

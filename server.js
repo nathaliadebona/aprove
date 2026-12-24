@@ -223,6 +223,15 @@ app.get('/api/projetos/:id/arquivos', exigirLogin, (req, res) => {
     const arquivos = db.prepare('SELECT id, nome, tipo, status, nota FROM arquivos WHERE projeto_id = ?')
         .all(projeto.id);
 
+    for (const arquivo of arquivos) {
+        if (arquivo.tipo === 'pdf') {
+            const paginas = db.prepare('SELECT pagina, status FROM paginas WHERE arquivo_id = ?')
+                .all(arquivo.id);
+
+            arquivo.paginas = paginas;
+        }
+    }
+
     res.json(arquivos);
 });
 
@@ -362,6 +371,14 @@ app.get('/api/revisao', (req, res) => {
     const arquivos = db.prepare('SELECT id, nome, tipo, status, nota FROM arquivos WHERE projeto_id = ?')
         .all(req.session.projetoId);
 
+    for (const arquivo of arquivos) {
+        if (arquivo.tipo === 'pdf') {
+            const paginas = db.prepare('SELECT pagina, status FROM paginas WHERE arquivo_id = ?')
+                .all(arquivo.id);
+
+            arquivo.paginas = paginas;
+        }
+    }
 
     const statusProjeto = calcularStatusProjeto(arquivos);
 
