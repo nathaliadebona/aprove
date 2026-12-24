@@ -145,6 +145,9 @@ app.delete('/api/projetos/:id', exigirLogin, (req, res) => {
     db.prepare('DELETE FROM comentarios WHERE arquivo_id IN (SELECT id FROM arquivos WHERE projeto_id = ?)')
         .run(projeto.id);
 
+    db.prepare('DELETE FROM paginas WHERE arquivo_id IN (SELECT id FROM arquivos WHERE projeto_id = ?)')
+        .run(projeto.id);
+
     db.prepare('DELETE FROM arquivos WHERE projeto_id = ?')
         .run(projeto.id);
 
@@ -257,6 +260,9 @@ app.delete('/api/arquivos/:id', exigirLogin, (req, res) => {
     db.prepare('DELETE FROM comentarios WHERE arquivo_id = ?')
         .run(arquivo.id);
 
+    db.prepare('DELETE FROM paginas WHERE arquivo_id = ?')
+        .run(arquivo.id);
+
     db.prepare('DELETE FROM arquivos WHERE id = ?').run(arquivo.id);
 
     res.json({ mensagem: 'Arquivo removido.' });
@@ -288,6 +294,9 @@ app.put('/api/arquivos/:id/conteudo', exigirLogin, upload.single('arquivo'), (re
         .run(req.file.originalname, req.file.filename, tipo, req.file.mimetype, nota, arquivo.id);
 
     db.prepare('DELETE FROM comentarios WHERE arquivo_id = ?')
+        .run(arquivo.id);
+
+    db.prepare('DELETE FROM paginas WHERE arquivo_id = ?')
         .run(arquivo.id);
 
     res.json({ mensagem: 'ok' });
@@ -392,10 +401,27 @@ app.put('/api/revisao/arquivos/:id/status', (req, res) => {
         return res.status(401).json({ mensagem: 'erro.acesso-antes' });
     }
 
-    const { status } = req.body;
+    const { status, pagina } = req.body;
 
     if (!['aprovado', 'ajustar'].includes(status)) {
         return res.status(400).json({ mensagem: 'erro.status-invalido' });
+    }
+
+    const arquivo = db.prepare('SELECT tipo FROM arquivos WHERE id = ? AND projeto_id = ?')
+        .get(req.params.id, req.session.projetoId);
+
+    if (!arquivo) {
+        return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
+    }
+
+    if (arquivo.tipo === 'pdf') {
+        db.prepare(`
+            INSERT INTO paginas (arquivo_id, pagina, status) VALUES (?, ?, ?)
+            ON CONFLICT (arquivo_id, pagina) DO UPDATE SET status = excluded.status
+        `)
+            .run(req.params.id, pagina, status);
+
+        return res.json({ mensagem: 'Status atualizado' });
     }
 
     const resultado = db.prepare('UPDATE arquivos SET status = ? WHERE id = ? AND projeto_id = ?')

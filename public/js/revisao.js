@@ -14,6 +14,7 @@ const quadro = document.querySelector('.arquivo-quadro');
 let cardSelecionado = null;
 let arquivoSelecionado = null;
 let posicaoNova = null;
+let paginaAberta = null;
 
 async function carregarRevisao() {
     const resposta = await fetch(`/api/revisao`);
@@ -74,6 +75,7 @@ async function carregarRevisao() {
 
 function mostrarArquivo(arquivo, card, paginaNumero) {
     arquivoSelecionado = arquivo;
+    paginaAberta = paginaNumero;
     quadro.textContent = '';
     fecharFormulario();
 
@@ -124,7 +126,7 @@ async function mudarStatus(novoStatus) {
     const resposta = await fetch(`/api/revisao/arquivos/${arquivoSelecionado.id}/status`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: novoStatus })
+        body: JSON.stringify({ status: novoStatus, pagina: paginaAberta })
     });
 
     if (resposta.ok) {
