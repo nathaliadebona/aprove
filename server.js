@@ -102,7 +102,7 @@ app.get('/api/projetos', exigirLogin, (req, res) => {
     `).all(req.session.usuarioId);
 
     for (const projeto of projetos) {
-        const arquivos = db.prepare('SELECT status FROM arquivos WHERE projeto_id = ?')
+        const arquivos = db.prepare('SELECT id, tipo, status, total_paginas FROM arquivos WHERE projeto_id = ?')
             .all(projeto.id);
 
         projeto.status = calcularStatusProjeto(arquivos);
@@ -119,7 +119,7 @@ app.get('/api/projetos/:id', exigirLogin, (req, res) => {
         return res.status(404).json({ mensagem: 'erro.projeto-nao-encontrado' });
     }
 
-    const arquivos = db.prepare('SELECT id, nome, tipo, status FROM arquivos WHERE projeto_id = ?')
+    const arquivos = db.prepare('SELECT id, nome, tipo, status, total_paginas FROM arquivos WHERE projeto_id = ?')
         .all(projeto.id);
 
     projeto.status = calcularStatusProjeto(arquivos);
@@ -344,14 +344,40 @@ app.get('/revisao.html', exigirCliente, (req, res) => {
     res.sendFile('privado/revisao.html', { root: __dirname });
 });
 
+function calcularStatusPDF(arquivo) {
+    const paginas = db.prepare('SELECT status FROM paginas WHERE arquivo_id = ?')
+        .all(arquivo.id);
+
+    if (paginas.some((item) => item.status === 'ajustar')) {
+        return 'ajustar';
+    }
+
+    const aprovadas = paginas.filter((item) => item.status === 'aprovado'); 
+
+    if (aprovadas.length === arquivo.total_paginas) {
+        return 'aprovado';
+    }
+
+    return arquivo.status;
+}
+
 function calcularStatusProjeto(arquivos) {
+    const listaStatus = arquivos.map((arquivo) => {
+        if (arquivo.tipo === 'pdf') {
+            return calcularStatusPDF(arquivo);
+        }
+
+        return arquivo.status;
+    });
+
+
     let statusProjeto;
 
     if (arquivos.length === 0) {
         statusProjeto = 'aguardando';
-    } else if (arquivos.some((arquivo) => arquivo.status === 'ajustar')) {
+    } else if (listaStatus.includes('ajustar')) {
         statusProjeto = 'ajuste';
-    } else if (arquivos.some((arquivo) => arquivo.status === 'pendente')) {
+    } else if (listaStatus.includes('pendente')) {
         statusProjeto = 'aguardando';
     } else {
         statusProjeto = 'aprovado';
@@ -368,7 +394,7 @@ app.get('/api/revisao', (req, res) => {
     const projeto = db.prepare('SELECT id, nome FROM projetos WHERE id = ?')
         .get(req.session.projetoId);
 
-    const arquivos = db.prepare('SELECT id, nome, tipo, status, nota FROM arquivos WHERE projeto_id = ?')
+    const arquivos = db.prepare('SELECT id, nome, tipo, status, nota, total_paginas FROM arquivos WHERE projeto_id = ?')
         .all(req.session.projetoId);
 
     for (const arquivo of arquivos) {
@@ -418,7 +444,7 @@ app.put('/api/revisao/arquivos/:id/status', (req, res) => {
         return res.status(401).json({ mensagem: 'erro.acesso-antes' });
     }
 
-    const { status, pagina } = req.body;
+    const { status, pagina, totalPaginas } = req.body;
 
     if (!['aprovado', 'ajustar'].includes(status)) {
         return res.status(400).json({ mensagem: 'erro.status-invalido' });
@@ -437,6 +463,9 @@ app.put('/api/revisao/arquivos/:id/status', (req, res) => {
             ON CONFLICT (arquivo_id, pagina) DO UPDATE SET status = excluded.status
         `)
             .run(req.params.id, pagina, status);
+
+        db.prepare('UPDATE arquivos SET total_paginas = ? WHERE id = ?')
+            .run(totalPaginas, req.params.id);
 
         return res.json({ mensagem: 'Status atualizado' });
     }

@@ -30,7 +30,8 @@ db.exec(`
         tipo TEXT NOT NULL,
         mimetype TEXT NOT NULL,
         status TEXT NOT NULL DEFAULT 'pendente',
-        nota TEXT
+        nota TEXT,
+        total_paginas INTEGER
     )
 `);
 
@@ -38,6 +39,12 @@ try {
     db.exec('ALTER TABLE arquivos ADD COLUMN nota TEXT');
 } catch (erro) {
     
+}
+
+try {
+    db.exec('ALTER TABLE arquivos ADD COLUMN total_paginas INTEGER');
+} catch (erro) {
+
 }
 
 db.exec(`

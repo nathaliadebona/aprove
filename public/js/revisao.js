@@ -15,6 +15,7 @@ let cardSelecionado = null;
 let arquivoSelecionado = null;
 let posicaoNova = null;
 let paginaAberta = null;
+let totalArquivoAberto = null;
 
 async function carregarRevisao() {
     const resposta = await fetch(`/api/revisao`);
@@ -70,7 +71,7 @@ async function carregarRevisao() {
             listaArquivos.append(card);
 
             card.addEventListener('click', () => {
-                mostrarArquivo(arquivo, card, paginaNumero);
+                mostrarArquivo(arquivo, card, paginaNumero, totalPaginas);
             });
 
             if (!primeiroCard) {
@@ -86,9 +87,10 @@ async function carregarRevisao() {
     mostrarStatusProjeto(dados.status);
 }
 
-function mostrarArquivo(arquivo, card, paginaNumero) {
+function mostrarArquivo(arquivo, card, paginaNumero, totalPaginas) {
     arquivoSelecionado = arquivo;
     paginaAberta = paginaNumero;
+    totalArquivoAberto = totalPaginas;
     quadro.textContent = '';
     fecharFormulario();
 
@@ -139,7 +141,7 @@ async function mudarStatus(novoStatus) {
     const resposta = await fetch(`/api/revisao/arquivos/${arquivoSelecionado.id}/status`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: novoStatus, pagina: paginaAberta })
+        body: JSON.stringify({ status: novoStatus, pagina: paginaAberta, totalPaginas: totalArquivoAberto })
     });
 
     if (resposta.ok) {
