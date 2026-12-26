@@ -172,6 +172,47 @@ async function carregarComentarios(arquivoId) {
         comentarioTexto.className = 'comentario-texto';
         comentarioTexto.textContent = comentario.texto;
 
+        const responderBtn = document.createElement('button');
+        responderBtn.className = 'responder-btn';
+        responderBtn.textContent = 'Responder';
+
+        responderBtn.addEventListener('click', () => {
+            const respostaCampo = document.createElement('textarea');
+            respostaCampo.className = 'resposta-campo';
+            comentarioCard.appendChild(respostaCampo);
+
+            responderBtn.hidden = true;
+
+            const enviarRespostaBtn = document.createElement('button');
+            enviarRespostaBtn.className = 'enviar-resposta-btn';
+            enviarRespostaBtn.textContent = 'Enviar';
+            comentarioCard.appendChild(enviarRespostaBtn);
+
+            const cancelarRespostaBtn = document.createElement('button');
+            cancelarRespostaBtn.className = 'cancelar-resposta-btn';
+            cancelarRespostaBtn.textContent = 'Cancelar';
+            comentarioCard.appendChild(cancelarRespostaBtn);
+
+            enviarRespostaBtn.addEventListener('click', async () => {
+                await fetch(`/api/comentarios/${comentario.id}/resposta`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ texto: respostaCampo.value })
+                });
+
+                document.querySelectorAll('.ponto-comentario').forEach((ponto) => ponto.remove());
+
+                carregarComentarios(arquivoId);
+            });
+
+            cancelarRespostaBtn.addEventListener('click', () => {
+                respostaCampo.remove();
+                cancelarRespostaBtn.remove();
+                enviarRespostaBtn.remove();
+                responderBtn.hidden = false;
+            });
+        });
+
         const ponto = document.createElement('button');
         ponto.className = 'ponto-comentario';
         ponto.style.left = `${comentario.x}%`;
@@ -183,6 +224,15 @@ async function carregarComentarios(arquivoId) {
         comentariosLista.appendChild(comentarioCard);
         comentarioCard.appendChild(comentarioAutor);
         comentarioCard.appendChild(comentarioTexto);
+
+        if (comentario.resposta) {
+            const respostaCard = document.createElement('p');
+            respostaCard.className = 'resposta-card';
+            respostaCard.textContent = comentario.resposta;
+            comentarioCard.appendChild(respostaCard);
+        }
+
+        comentarioCard.appendChild(responderBtn);
         
         if (imagemArea) {
             imagemArea.append(ponto);
