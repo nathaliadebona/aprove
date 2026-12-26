@@ -470,6 +470,10 @@ app.put('/api/revisao/arquivos/:id/status', (req, res) => {
     }
 
     if (arquivo.tipo === 'pdf') {
+        if (!Number.isInteger(pagina) || !Number.isInteger(totalPaginas) || pagina < 1 || pagina > totalPaginas) {
+            return res.status(400).json({ mensagem: 'erro.pagina-invalida' });
+        }
+
         db.prepare(`
             INSERT INTO paginas (arquivo_id, pagina, status) VALUES (?, ?, ?)
             ON CONFLICT (arquivo_id, pagina) DO UPDATE SET status = excluded.status
