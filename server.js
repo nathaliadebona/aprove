@@ -511,6 +511,10 @@ app.post('/api/revisao/arquivos/:id/comentarios', (req, res) => {
         return res.status(400).json({ mensagem: 'erro.posicao-invalida' });
     }
 
+    if (!Number.isInteger(pagina) || pagina < 1) {
+        return res.status(400).json({ mensagem: 'erro.pagina-invalida' });
+    }
+
     const arquivo = db.prepare('SELECT id FROM arquivos WHERE id = ? AND projeto_id = ?')
         .get(req.params.id, req.session.projetoId);
 
