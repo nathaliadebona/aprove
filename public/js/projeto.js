@@ -183,15 +183,19 @@ async function carregarComentarios(arquivoId) {
 
             responderBtn.hidden = true;
 
-            const enviarRespostaBtn = document.createElement('button');
-            enviarRespostaBtn.className = 'enviar-resposta-btn';
-            enviarRespostaBtn.textContent = 'Enviar';
-            comentarioCard.appendChild(enviarRespostaBtn);
+            const respostaAcoes = document.createElement('div');
+            respostaAcoes.className = 'resposta-acoes';
+            comentarioCard.appendChild(respostaAcoes);
 
             const cancelarRespostaBtn = document.createElement('button');
             cancelarRespostaBtn.className = 'cancelar-resposta-btn';
             cancelarRespostaBtn.textContent = 'Cancelar';
-            comentarioCard.appendChild(cancelarRespostaBtn);
+            respostaAcoes.appendChild(cancelarRespostaBtn);
+
+            const enviarRespostaBtn = document.createElement('button');
+            enviarRespostaBtn.className = 'enviar-resposta-btn';
+            enviarRespostaBtn.textContent = 'Enviar';
+            respostaAcoes.appendChild(enviarRespostaBtn);
 
             enviarRespostaBtn.addEventListener('click', async () => {
                 await fetch(`/api/comentarios/${comentario.id}/resposta`, {
@@ -207,8 +211,7 @@ async function carregarComentarios(arquivoId) {
 
             cancelarRespostaBtn.addEventListener('click', () => {
                 respostaCampo.remove();
-                cancelarRespostaBtn.remove();
-                enviarRespostaBtn.remove();
+                respostaAcoes.remove();
                 responderBtn.hidden = false;
             });
         });
