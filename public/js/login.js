@@ -76,3 +76,14 @@ verSenhaBtn.addEventListener('click', () => {
         verSenhaBtn.setAttribute('aria-label', t('login.ver-senha.aria'));
     }
 });
+
+idiomaBtn.addEventListener('click', () => {
+    if (!criarNome.hidden) {
+        sessionStorage.setItem('modo-login', 'criar');
+    }
+});
+
+if (sessionStorage.getItem('modo-login') === 'criar') {
+    trocarBtn.click();
+    sessionStorage.removeItem('modo-login');
+}
