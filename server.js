@@ -333,13 +333,38 @@ app.get('/api/arquivos/:id/comentarios', exigirLogin, (req, res) => {
     }
 
     const comentarios = db.prepare(`
-        SELECT id, autor, texto, x, y, pagina
+        SELECT id, autor, texto, x, y, pagina, resposta
         FROM comentarios
         WHERE arquivo_id = ?
         ORDER BY id
     `).all(arquivo.id);
 
     res.json(comentarios);
+});
+
+app.put('/api/comentarios/:id/resposta', exigirLogin, (req, res) => {
+    const { texto } = req.body;
+
+    if (!texto || texto.trim() === '') {
+        return res.status(400).json({ mensagem: 'erro.comentario-vazio' });
+    }
+
+    const comentario = db.prepare(`
+        SELECT comentarios.id
+        FROM comentarios
+        JOIN arquivos ON arquivos.id = comentarios.arquivo_id
+        JOIN projetos ON projetos.id = arquivos.projeto_id
+        WHERE comentarios.id = ? AND projetos.usuario_id = ?
+    `).get(req.params.id, req.session.usuarioId);
+
+    if (!comentario) {
+        return res.status(404).json({ mensagem: 'erro.comentario-nao-encontrado' });
+    }
+
+    db.prepare('UPDATE comentarios SET resposta = ? WHERE id = ?')
+        .run(texto.trim(), comentario.id);
+
+    res.json({ mensagem: 'Resposta salva.' });
 });
 
 function exigirCliente(req, res, next) {
@@ -540,7 +565,7 @@ app.get('/api/revisao/arquivos/:id/comentarios', (req, res) => {
         return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
     }  
 
-    const comentarios = db.prepare('SELECT id, autor, texto, x, y, pagina FROM comentarios WHERE arquivo_id = ? ORDER BY id')
+    const comentarios = db.prepare('SELECT id, autor, texto, x, y, pagina, resposta FROM comentarios WHERE arquivo_id = ? ORDER BY id')
         .all(arquivo.id);
 
     const comentariosComDono = comentarios.map((comentario) => {

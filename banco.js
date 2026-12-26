@@ -55,7 +55,8 @@ db.exec(`
         texto TEXT NOT NULL,
         x REAL NOT NULL,
         y REAL NOT NULL,
-        pagina INTEGER
+        pagina INTEGER,
+        resposta TEXT
     )
 `);
 
@@ -63,6 +64,12 @@ try {
     db.exec('ALTER TABLE comentarios ADD COLUMN pagina INTEGER');
 } catch (erro) {
 
+}
+
+try {
+    db.exec('ALTER TABLE comentarios ADD COLUMN resposta TEXT');
+} catch (erro) {
+    
 }
 
 db.exec(`
