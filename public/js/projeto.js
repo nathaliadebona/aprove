@@ -53,7 +53,7 @@ async function carregarProjeto() {
         const enderecoCliente = `${window.location.origin}/entrada.html?link=${projeto.link}`;
         navigator.clipboard.writeText(enderecoCliente);
 
-        copiarBtn.textContent = t('projeto.link-copiado');
+        mostrarAviso(t('projeto.link-copiado'));
     });
 }
 
