@@ -12,6 +12,7 @@ const listaProjetos = document.querySelector('.projetos-cards');
 const campoBusca = document.getElementById('busca');
 const campoOrdem = document.getElementById('ordem');
 const verSenhaBtn = document.getElementById('ver-senha-criar');
+const mensagemErro = document.getElementById('criar-erro');
 
 let todosProjetos = [];
 
@@ -103,6 +104,7 @@ novoProjetoBtn.addEventListener('click', () => {
 
 fecharModalBtn.addEventListener('click', () => {
     projetoModal.close();
+    mensagemErro.textContent = '';
 });
 
 campoArquivo.addEventListener('change', () => {
@@ -118,6 +120,7 @@ sairBtn.addEventListener('click', async () => {
 
 projetoForm.addEventListener('submit', async (evento) => {
     evento.preventDefault();
+    mensagemErro.textContent = '';
 
     const resposta = await fetch('/api/projetos', {
         method: 'POST',
@@ -150,7 +153,10 @@ projetoForm.addEventListener('submit', async (evento) => {
 
         projetoModal.close();
         carregarProjetos();
-    }   
+    } else {
+        const dadosErro = await resposta.json();
+        mensagemErro.textContent = t(dadosErro.mensagem);
+    }
 });
 
 projetoModal.addEventListener('close', () => {
