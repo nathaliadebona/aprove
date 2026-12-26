@@ -200,6 +200,13 @@ async function carregarComentarios(arquivo) {
 
         card.append(autor, texto);
 
+        if (comentario.resposta) {
+            const respostaCard = document.createElement('p');
+            respostaCard.className = 'resposta-card';
+            respostaCard.textContent = comentario.resposta;
+            card.append(respostaCard);
+        }
+
         if (comentario.meu) {
             const removerBtn = document.createElement('button');
             removerBtn.type = 'button';
