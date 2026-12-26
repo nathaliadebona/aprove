@@ -201,10 +201,19 @@ async function carregarComentarios(arquivo) {
         card.append(autor, texto);
 
         if (comentario.resposta) {
-            const respostaCard = document.createElement('p');
+            const respostaCard = document.createElement('div');
             respostaCard.className = 'resposta-card';
-            respostaCard.textContent = comentario.resposta;
-            card.append(respostaCard);
+            card.appendChild(respostaCard);
+
+            const respostaTitulo = document.createElement('p');
+            respostaTitulo.className = 'resposta-titulo';
+            respostaTitulo.textContent = '↳ Resposta';
+
+            const respostaTexto = document.createElement('p');
+            respostaTexto.className = 'resposta-texto';
+            respostaTexto.textContent = comentario.resposta;
+
+            respostaCard.append(respostaTitulo, respostaTexto);
         }
 
         if (comentario.meu) {

@@ -205,6 +205,18 @@
     box-shadow: 0.25rem 0.25rem 0rem var(--cor-texto);
 }
 
+.resposta-card {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border: 0.125rem solid var(--cor-texto);
+    background-color: var(--cor-nota);
+}
+
+.resposta-titulo {
+    margin-bottom: 0.25rem;
+    font-weight: bold;
+}
+
 .comentario-autor, 
 .titulo-nota {
     overflow-wrap: anywhere;
@@ -212,12 +224,14 @@
 }
 
 .comentario-texto,
-.nota-texto {
+.nota-texto,
+.resposta-card {
     overflow-wrap: anywhere;
     font-size: 0.875rem;
 }
 
-.remover-comentario-btn {
+.remover-comentario-btn,
+.responder-btn {
     align-self: flex-end;
     padding: 0.5rem;
     border: none;
