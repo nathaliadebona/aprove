@@ -31,6 +31,7 @@ const id = parametros.get('id');
 let cardSelecionado = null;
 let arquivoSelecionado = null;
 let projetoSelecionado = null;
+let paginaAberta = null;
 
 async function carregarProjeto() {
     const resposta = await fetch(`/api/projetos/${id}`);
@@ -58,21 +59,22 @@ async function carregarProjeto() {
 
 function mostrarArquivo(arquivo, card, paginaNumero) {
     arquivoSelecionado = arquivo;
+    paginaAberta = paginaNumero;
 
     quadro.textContent = '';
 
-    if (arquivo.tipo === 'imagem') {
-        const imagemArea = document.createElement('div');
-        imagemArea.className = 'imagem-area';
+    const imagemArea = document.createElement('div');
+    imagemArea.className = 'imagem-area';
+    quadro.append(imagemArea);
 
+    if (arquivo.tipo === 'imagem') {
         const imagem = document.createElement('img');
         imagem.src = `/api/arquivos/${arquivo.id}/conteudo`;
         imagem.alt = arquivo.nome;
 
-        quadro.append(imagemArea);
         imagemArea.append(imagem);
     } else {
-        mostrarPDF(`/api/arquivos/${arquivo.id}/conteudo`, paginaNumero);
+        mostrarPDF(`/api/arquivos/${arquivo.id}/conteudo`, paginaNumero, imagemArea);
     }
 
     carregarComentarios(arquivo.id);
@@ -153,10 +155,12 @@ async function carregarComentarios(arquivoId) {
     const resposta = await fetch(`/api/arquivos/${arquivoId}/comentarios`);
     const comentarios = await resposta.json();
 
+    const daPagina = comentarios.filter((comentario) => (comentario.pagina || 1) === paginaAberta);
+
     const comentariosLista = document.getElementById('lista-comentarios');
     comentariosLista.innerHTML = '';
 
-    for (const [indice, comentario] of comentarios.entries()) {
+    for (const [indice, comentario] of daPagina.entries()) {
         const comentarioCard = document.createElement('article');
         comentarioCard.className = 'comentario-card';
 
