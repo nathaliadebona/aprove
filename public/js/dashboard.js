@@ -48,7 +48,12 @@ function mostrarProjetos(lista) {
         const miniatura = document.createElement('div');
         miniatura.className = 'miniatura';
 
-        if (projeto.capa_id) {
+        if (projeto.capa) {
+            const capaImg = document.createElement('img');
+            capaImg.src = `/api/projetos/${projeto.id}/capa`;
+            capaImg.alt = projeto.nome;
+            miniatura.append(capaImg);
+        } else if (projeto.capa_id) {
             const capaImg = document.createElement('img');
             capaImg.src = `/api/arquivos/${projeto.capa_id}/conteudo`;
             capaImg.alt = projeto.nome;

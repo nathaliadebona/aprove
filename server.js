@@ -95,7 +95,7 @@ app.post('/api/projetos', exigirLogin, (req, res) => {
 
 app.get('/api/projetos', exigirLogin, (req, res) => {
     const projetos = db.prepare(`
-        SELECT id, nome, cliente, link,
+        SELECT id, nome, cliente, link, capa,
             (SELECT id FROM arquivos WHERE projeto_id = projetos.id AND tipo = 'imagem' ORDER BY id LIMIT 1) AS capa_id
         FROM projetos
         WHERE usuario_id = ?
