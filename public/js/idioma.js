@@ -82,6 +82,8 @@ const dicionario = {
         'nota.cancelar.btn': 'Cancelar',
         'nota.escolher.btn': 'Escolher arquivo',
         'editar.capa': 'Capa (opcional)',
+        'zoom.menos.aria': 'Diminuir zoom',
+        'zoom.mais.aria': 'Aumentar zoom',
         /* PROJETO MENSAGENS */
         'projeto.link-copiado': 'Link copiado!',
         'projeto.confirmar.arquivo': 'Remover',
@@ -207,6 +209,8 @@ const dicionario = {
         'nota.cancelar.btn': 'Cancel',
         'nota.escolher.btn': 'Choose file',
         'editar.capa': 'Cover (optional)',
+        'zoom.menos.aria': 'Zoom out',
+        'zoom.mais.aria': 'Zoom in',
         /* PROJETO MENSAGENS */
         'projeto.link-copiado': 'Link copied!',
         'projeto.confirmar.arquivo': 'Remove',
