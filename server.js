@@ -77,6 +77,32 @@ app.post('/api/logout', (req, res) => {
     });
 });
 
+app.put('/api/usuarios/senha', exigirLogin, (req, res) => {
+    const { senhaAtual, novaSenha, confirmarSenha } = req.body;
+    
+    if (!senhaAtual || !novaSenha || !confirmarSenha) {
+        return res.status(400).json({ mensagem: 'erro.campos-senha' });
+    }
+
+    const usuario = db.prepare('SELECT * FROM usuarios WHERE id = ?').get(req.session.usuarioId);
+
+    if (!bcrypt.compareSync(senhaAtual, usuario.senha_hash)) {
+        return res.status(401).json({ mensagem: 'erro.senha-atual' })
+    }
+
+    if (novaSenha !== confirmarSenha) {
+        return res.status(400).json({ mensagem: 'erro.senhas-diferentes' });
+    }
+
+    const senhaHash = bcrypt.hashSync(novaSenha, 10);
+
+    db.prepare('UPDATE usuarios SET senha_hash = ? WHERE id = ?')
+        .run(senhaHash, usuario.id)
+        
+
+    res.json({ mensagem: 'Senha alterada' });
+});
+
 app.post('/api/projetos', exigirLogin, (req, res) => {
     const { nome, cliente, senha } = req.body;
 
