@@ -88,6 +88,9 @@ const dicionario = {
         'nota.card.titulo': 'O que mudou',
         'confirmar.remover.btn': 'Remover',
         'projeto.arquivo-pagina': 'pág.',
+        /* PROJETO RESPOSTAS */
+        'resposta.responder': 'Responder',
+        'resposta.titulo': '↳ Resposta',
 
         /* REVISÃO */
         'revisao.title': 'Aprovê | Revisão',
@@ -207,6 +210,9 @@ const dicionario = {
         'nota.card.titulo': 'What changed',
         'confirmar.remover.btn': 'Remove',
         'projeto.arquivo-pagina': 'p.',
+        /* PROJETO RESPOSTAS */
+        'resposta.responder': 'Reply',
+        'resposta.titulo': '↳ Reply',
 
         /* REVISÃO */
         'revisao.title': 'Aprovê | Review',

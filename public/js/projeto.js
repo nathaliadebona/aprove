@@ -174,7 +174,7 @@ async function carregarComentarios(arquivoId) {
 
         const responderBtn = document.createElement('button');
         responderBtn.className = 'responder-btn';
-        responderBtn.textContent = 'Responder';
+        responderBtn.textContent = t('resposta.responder');
 
         responderBtn.addEventListener('click', () => {
             const respostaCampo = document.createElement('textarea');
@@ -189,12 +189,12 @@ async function carregarComentarios(arquivoId) {
 
             const cancelarRespostaBtn = document.createElement('button');
             cancelarRespostaBtn.className = 'cancelar-resposta-btn';
-            cancelarRespostaBtn.textContent = 'Cancelar';
+            cancelarRespostaBtn.textContent = t('nota.cancelar.btn');
             respostaAcoes.appendChild(cancelarRespostaBtn);
 
             const enviarRespostaBtn = document.createElement('button');
             enviarRespostaBtn.className = 'enviar-resposta-btn';
-            enviarRespostaBtn.textContent = 'Enviar';
+            enviarRespostaBtn.textContent = t('revisao.enviar.btn');
             respostaAcoes.appendChild(enviarRespostaBtn);
 
             enviarRespostaBtn.addEventListener('click', async () => {
@@ -235,7 +235,7 @@ async function carregarComentarios(arquivoId) {
 
             const respostaTitulo = document.createElement('p');
             respostaTitulo.className = 'resposta-titulo';
-            respostaTitulo.textContent = '↳ Resposta';
+            respostaTitulo.textContent = t('resposta.titulo');
 
             const respostaTexto = document.createElement('p');
             respostaTexto.className = 'resposta-texto';

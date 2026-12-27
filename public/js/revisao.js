@@ -207,7 +207,7 @@ async function carregarComentarios(arquivo) {
 
             const respostaTitulo = document.createElement('p');
             respostaTitulo.className = 'resposta-titulo';
-            respostaTitulo.textContent = '↳ Resposta';
+            respostaTitulo.textContent = t('resposta.titulo');
 
             const respostaTexto = document.createElement('p');
             respostaTexto.className = 'resposta-texto';
