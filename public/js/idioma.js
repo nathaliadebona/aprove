@@ -47,7 +47,12 @@ const dicionario = {
         'novo-projeto.arquivo': 'Arraste imagens ou PDFs aqui',
         'novo-projeto.arquivo.escolher': 'Ou clique para escolher',
         'novo-projeto.criar.btn': 'Criar projeto',
+        /* TROCAR SENHA */
         'trocar.senha.btn': 'Trocar senha',
+        'trocar.senha-atual': 'Senha atual',
+        'trocar.nova-senha': 'Nova senha',
+        'trocar.confirmar-senha': 'Confirme a nova senha',
+        'trocar.salvar.btn': 'Salvar senha',
         /* DASHBOARD STATUS */
         'status.projeto.ajuste': 'Precisa de ajuste',
         'status.projeto.aguardando': 'Aguardando cliente',
@@ -175,7 +180,12 @@ const dicionario = {
         'novo-projeto.arquivo': 'Drag images or PDFs here',
         'novo-projeto.arquivo.escolher': 'Or click to choose',
         'novo-projeto.criar.btn': 'Create project',
+        /* TROCAR SENHA */
         'trocar.senha.btn': 'Change password',
+        'trocar.senha-atual': 'Current password',
+        'trocar.nova-senha': 'New password',
+        'trocar.confirmar-senha': 'Confirm the new password',
+        'trocar.salvar.btn': 'Save password',
         /* DASHBOARD STATUS */
         'status.projeto.ajuste': 'Needs changes',
         'status.projeto.aguardando': 'Waiting for client',

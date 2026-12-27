@@ -13,8 +13,33 @@ const campoBusca = document.getElementById('busca');
 const campoOrdem = document.getElementById('ordem');
 const verSenhaBtn = document.getElementById('ver-senha-criar');
 const mensagemErro = document.getElementById('criar-erro');
+const trocarSenhaBtn = document.getElementById('trocar-senha-btn');
+const trocarSenhaModal = document.getElementById('trocar-senha-modal');
+const fecharSenhaBtn = document.getElementById('fechar-senha-btn');
+const campoSenhaAtual = document.getElementById('senha-atual');
+const verSenhaAtualBtn = document.getElementById('ver-senha-atual');
+const campoNovaSenha = document.getElementById('nova-senha');
+const verNovaSenhaBtn = document.getElementById('ver-nova-senha');
+const campoConfirmarSenha = document.getElementById('confirmar-nova-senha');
+const verConfirmarSenhaBtn = document.getElementById('ver-confirmar-senha');
+const senhaForm = document.getElementById('senha-form');
+const mensagemErroSenha = document.getElementById('mensagem-erro-senha');
+
+const menu = document.querySelector('.menu');
 
 let todosProjetos = [];
+
+function alternarSenha(campo, botao) {
+    if (campo.type === 'password') {
+        campo.type = 'text';
+        botao.textContent = t('ocultar-senha.btn');
+        botao.setAttribute('aria-label', t('login.ocultar-senha.aria'));
+    } else {
+        campo.type = 'password';
+        botao.textContent = t('mostrar-senha.btn');
+        botao.setAttribute('aria-label', t('login.ver-senha.aria'));
+    }
+}
 
 async function carregarProjetos() {
     const resposta = await fetch('/api/projetos');
@@ -192,6 +217,51 @@ verSenhaBtn.addEventListener('click', () => {
         verSenhaBtn.textContent = t('mostrar-senha.btn');
         verSenhaBtn.setAttribute('aria-label', t('login.ver-senha.aria'));
     }
+});
+
+trocarSenhaBtn.addEventListener('click', () => {
+    trocarSenhaModal.showModal();
+
+    menu.open = false;
+});
+
+fecharSenhaBtn.addEventListener('click', () => {
+    trocarSenhaModal.close();
+});
+
+document.addEventListener('click', (evento) => {
+    if (!menu.contains(evento.target)) {
+        menu.open = false;
+    }
+});
+
+trocarSenhaModal.addEventListener('close', () => {
+    senhaForm.reset();
+    mensagemErroSenha.textContent = '';
+
+    if (campoSenhaAtual.type === 'text') {
+        alternarSenha(campoSenhaAtual, verSenhaAtualBtn);
+    }
+
+    if (campoNovaSenha.type === 'text') {
+        alternarSenha(campoNovaSenha, verNovaSenhaBtn);
+    }
+
+    if (campoConfirmarSenha.type === 'text') {
+        alternarSenha(campoConfirmarSenha, verConfirmarSenhaBtn);
+    }
+});
+
+verSenhaAtualBtn.addEventListener('click', () => {
+    alternarSenha(campoSenhaAtual, verSenhaAtualBtn);
+});
+
+verNovaSenhaBtn.addEventListener('click', () => {
+    alternarSenha(campoNovaSenha, verNovaSenhaBtn);
+});
+
+verConfirmarSenhaBtn.addEventListener('click', () => {
+    alternarSenha(campoConfirmarSenha, verConfirmarSenhaBtn);
 });
 
 carregarProjetos();

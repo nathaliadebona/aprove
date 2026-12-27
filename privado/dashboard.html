@@ -83,6 +83,43 @@
         </form>
     </dialog>
 
+    <dialog id="trocar-senha-modal" class="modal">
+        <div class="modal-topo">
+            <h2 data-i18n="trocar.senha.btn">Trocar senha</h2>
+            <button type="button" id="fechar-senha-btn" aria-label="Fechar" data-i18n-aria="novo-projeto.fechar.aria">×</button>
+        </div>
+
+        <form id="senha-form" class="modal-form">
+            <div class="campo">
+                <label for="senha-atual" data-i18n="trocar.senha-atual">Senha atual</label>
+                <div class="senha-campo">
+                    <input type="password" id="senha-atual">
+                    <button type="button" id="ver-senha-atual" aria-label="Mostrar senha" data-i18n="mostrar-senha.btn" data-i18n-aria="login.ver-senha.aria">Mostrar</button>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="nova-senha" data-i18n="trocar.nova-senha">Nova senha</label>
+                <div class="senha-campo">
+                    <input type="password" id="nova-senha">
+                    <button type="button" id="ver-nova-senha" aria-label="Mostrar senha" data-i18n="mostrar-senha.btn" data-i18n-aria="login.ver-senha.aria">Mostrar</button>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="confirmar-nova-senha" data-i18n="trocar.confirmar-senha">Confirme a nova senha</label>
+                <div class="senha-campo">
+                    <input type="password" id="confirmar-nova-senha">
+                    <button type="button" id="ver-confirmar-senha" aria-label="Mostrar senha" data-i18n="mostrar-senha.btn" data-i18n-aria="login.ver-senha.aria">Mostrar</button>
+                </div>
+            </div>
+
+            <p id="mensagem-erro-senha" class="mensagem-erro" aria-live="polite"></p>
+
+            <button type="submit" id="salvar-senha-btn" class="botao-principal" data-i18n="trocar.salvar.btn">Salvar senha</button>
+        </form>
+    </dialog>
+
     <script src="js/idioma.js"></script>
     <script src="js/status.js"></script>
     <script src="js/aviso.js"></script>
