@@ -182,6 +182,50 @@ app.put('/api/projetos/:id', exigirLogin, (req, res) => {
     res.json({ mensagem: 'Projeto atualizado.' });
 });
 
+app.put('/api/projetos/:id/capa', exigirLogin, upload.single('capa'), (req, res) => {
+    if (!req.file) {
+        return res.status(400).json({ mensagem: 'erro.capa-vazia' });
+    }
+
+    if (!req.file.mimetype.startsWith('image/')) {
+        fs.unlinkSync(req.file.path);
+        return res.status(400).json({ mensagem: 'erro.capa-invalida' });
+    }
+
+    const projeto = db.prepare('SELECT id, capa FROM projetos WHERE id = ? AND usuario_id = ?')
+        .get(req.params.id, req.session.usuarioId);
+
+    if (!projeto) {
+        fs.unlinkSync(req.file.path);
+        return res.status(404).json({ mensagem: 'erro.projeto-nao-encontrado' });
+    }
+
+    if (projeto.capa) {
+        fs.rmSync(`uploads/${projeto.capa}`, { force: true });
+    }
+
+    db.prepare('UPDATE projetos SET capa = ?, capa_mimetype = ? WHERE id = ?')
+        .run(req.file.filename, req.file.mimetype, projeto.id);
+
+    res.json({ mensagem: 'Capa salva' });
+});
+
+app.get('/api/projetos/:id/capa', exigirLogin, (req, res) => {
+    const arquivo = db.prepare(`
+        SELECT capa, capa_mimetype
+        FROM projetos
+        WHERE id = ? AND usuario_id = ?
+    `).get(req.params.id, req.session.usuarioId);
+
+    if (!arquivo || !arquivo.capa) {
+        return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
+    }
+
+    res.type(arquivo.capa_mimetype);
+
+    res.sendFile(`uploads/${arquivo.capa}`, { root: __dirname });
+});
+
 app.post('/api/projetos/:id/arquivos', exigirLogin, upload.array('arquivos'), (req, res) => {
     const projeto = db.prepare('SELECT id FROM projetos WHERE id = ? AND usuario_id = ?')
         .get(req.params.id, req.session.usuarioId);

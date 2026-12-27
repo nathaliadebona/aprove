@@ -17,9 +17,23 @@ db.exec(`
         nome TEXT NOT NULL,
         cliente TEXT NOT NULL,
         senha_hash TEXT NOT NULL,
-        link TEXT NOT NULL UNIQUE
+        link TEXT NOT NULL UNIQUE,
+        capa TEXT,
+        capa_mimetype TEXT
     )
 `);
+
+try {
+    db.exec('ALTER TABLE projetos ADD COLUMN capa TEXT');
+} catch (erro) {
+
+}
+
+try {
+    db.exec('ALTER TABLE projetos ADD COLUMN capa_mimetype TEXT');
+} catch (erro) {
+    
+}
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS arquivos (
