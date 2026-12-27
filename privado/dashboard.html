@@ -15,10 +15,16 @@
 <body>
     <header class="largura">
         <h1 class="logo">Aprovê</h1>
-        <div class="header-acoes">
-            <button type="button" class="idioma-btn">PT / EN</button>
-            <button type="button" class="sair-btn" id="sair-btn" data-i18n="dashboard.sair">Sair</button>
-        </div>
+
+        <details class="menu">
+            <summary class="menu-botao" aria-label="Mais ações" data-i18n-aria="projeto.menu.aria">⋮</summary>
+        
+            <div class="menu-lista">
+                <button type="button" class="idioma-btn">PT / EN</button>
+                <button type="button" id="trocar-senha-btn" data-i18n="trocar.senha.btn">Trocar senha</button>
+                <button type="button" class="sair-btn" id="sair-btn" data-i18n="dashboard.sair">Sair</button>
+            </div>
+        </details>
     </header>
 
     <main class="dashboard largura">

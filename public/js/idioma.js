@@ -47,6 +47,7 @@ const dicionario = {
         'novo-projeto.arquivo': 'Arraste imagens ou PDFs aqui',
         'novo-projeto.arquivo.escolher': 'Ou clique para escolher',
         'novo-projeto.criar.btn': 'Criar projeto',
+        'trocar.senha.btn': 'Trocar senha',
         /* DASHBOARD STATUS */
         'status.projeto.ajuste': 'Precisa de ajuste',
         'status.projeto.aguardando': 'Aguardando cliente',
@@ -174,6 +175,7 @@ const dicionario = {
         'novo-projeto.arquivo': 'Drag images or PDFs here',
         'novo-projeto.arquivo.escolher': 'Or click to choose',
         'novo-projeto.criar.btn': 'Create project',
+        'trocar.senha.btn': 'Change password',
         /* DASHBOARD STATUS */
         'status.projeto.ajuste': 'Needs changes',
         'status.projeto.aguardando': 'Waiting for client',
