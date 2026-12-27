@@ -198,15 +198,20 @@ async function carregarComentarios(arquivoId) {
             respostaAcoes.appendChild(enviarRespostaBtn);
 
             enviarRespostaBtn.addEventListener('click', async () => {
-                await fetch(`/api/comentarios/${comentario.id}/resposta`, {
+                const resposta = await fetch(`/api/comentarios/${comentario.id}/resposta`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ texto: respostaCampo.value })
                 });
 
-                document.querySelectorAll('.ponto-comentario').forEach((ponto) => ponto.remove());
+                if (resposta.ok) {
+                    document.querySelectorAll('.ponto-comentario').forEach((ponto) => ponto.remove());
 
-                carregarComentarios(arquivoId);
+                    carregarComentarios(arquivoId);
+                } else {
+                    const dadosErro = await resposta.json();
+                    mostrarAviso(t(dadosErro.mensagem));
+                }  
             });
 
             cancelarRespostaBtn.addEventListener('click', () => {
