@@ -43,6 +43,12 @@
         </aside>
 
         <section class="arquivo-selecionado">
+            <div class="zoom-controles">
+                <button type="button" id="zoom-menos" aria-label="Diminuir zoom">−</button>
+                <span id="zoom-valor">100%</span>
+                <button type="button" id="zoom-mais" aria-label="Aumentar zoom">+</button>
+            </div>
+
             <div class="arquivo-quadro" id="quadro"></div>
 
             <input type="file" id="arquivo-troca" accept="image/*,application/pdf" hidden>
@@ -127,6 +133,7 @@
     <script src="js/aviso.js"></script>
     <script src="js/paginas-pdf.js"></script>
     <script src="js/confirmar.js"></script>
+    <script src="js/zoom.js"></script>
     <script src="js/projeto.js"></script>
 </body>
 </html>

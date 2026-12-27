@@ -59,6 +59,7 @@ async function carregarProjeto() {
 }
 
 function mostrarArquivo(arquivo, card, paginaNumero) {
+    resetarZoom();
     arquivoSelecionado = arquivo;
     paginaAberta = paginaNumero;
 

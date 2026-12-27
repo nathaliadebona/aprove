@@ -26,6 +26,12 @@
         <aside class="lista-arquivos" aria-label="Arquivos" data-i18n-aria="projeto.arquivos.aria"></aside>
 
         <section class="arquivo-selecionado">
+            <div class="zoom-controles">
+                <button type="button" id="zoom-menos" aria-label="Diminuir zoom">−</button>
+                <span id="zoom-valor">100%</span>
+                <button type="button" id="zoom-mais" aria-label="Aumentar zoom">+</button>
+            </div>
+
             <div class="arquivo-quadro"></div>
 
             <div class="aprovacao-acoes">
@@ -56,6 +62,7 @@
     <script src="js/status.js"></script>
     <script src="js/aviso.js"></script>
     <script src="js/paginas-pdf.js"></script>
+    <script src="js/zoom.js"></script>
     <script src="js/revisao.js"></script>
 </body>
 </html>

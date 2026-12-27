@@ -86,6 +86,7 @@ async function carregarRevisao() {
 }
 
 function mostrarArquivo(arquivo, card, paginaNumero, totalPaginas) {
+    resetarZoom();
     arquivoSelecionado = arquivo;
     paginaAberta = paginaNumero;
     totalArquivoAberto = totalPaginas;
