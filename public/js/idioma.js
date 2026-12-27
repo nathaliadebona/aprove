@@ -81,6 +81,7 @@ const dicionario = {
         'nota.mudancas.placeholder': 'Aumentei o logo',
         'nota.cancelar.btn': 'Cancelar',
         'nota.escolher.btn': 'Escolher arquivo',
+        'editar.capa': 'Capa (opcional)',
         /* PROJETO MENSAGENS */
         'projeto.link-copiado': 'Link copiado!',
         'projeto.confirmar.arquivo': 'Remover',
@@ -119,6 +120,8 @@ const dicionario = {
         'erro.comentario-nao-encontrado': 'Comentário não encontrado.',
         'erro.comentario-alheio': 'Você só pode remover seus próprios comentários.',
         'erro.pagina-invalida': 'Página inválida.',
+        'erro.capa-vazia': 'Nenhuma capa selecionada',
+        'erro.capa-invalida': 'Capa inválida',
     },
 
     en: {
@@ -203,6 +206,7 @@ const dicionario = {
         'nota.mudancas.placeholder': 'I made the logo bigger',
         'nota.cancelar.btn': 'Cancel',
         'nota.escolher.btn': 'Choose file',
+        'editar.capa': 'Cover (optional)',
         /* PROJETO MENSAGENS */
         'projeto.link-copiado': 'Link copied!',
         'projeto.confirmar.arquivo': 'Remove',
@@ -241,6 +245,8 @@ const dicionario = {
         'erro.comentario-nao-encontrado': 'Comment not found.',
         'erro.comentario-alheio': 'You can only delete your own comments.',
         'erro.pagina-invalida': 'Invalid page.',
+        'erro.capa-vazia': 'No cover selected',
+        'erro.capa-invalida': 'Invalid cover',
     }
 }
 

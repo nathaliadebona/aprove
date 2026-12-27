@@ -368,10 +368,16 @@ editarForm.addEventListener('submit', async (evento) => {
             const pacote = new FormData();
             pacote.append('capa', campoCapa.files[0]);
 
-            await fetch(`/api/projetos/${id}/capa`, {
+            const respostaCapa = await fetch(`/api/projetos/${id}/capa`, {
                 method: 'PUT',
                 body: pacote
             });
+
+            if (!respostaCapa.ok) {
+                const dadosErro = await respostaCapa.json();
+                mensagemErro.textContent = t(dadosErro.mensagem);
+                return;
+            }
         }
 
         window.location.reload();
