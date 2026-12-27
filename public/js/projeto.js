@@ -13,6 +13,7 @@ const editarModal = document.getElementById('editar-modal');
 const campoNome = document.getElementById('editar-nome');
 const campoCliente = document.getElementById('editar-cliente');
 const campoSenha = document.getElementById('editar-senha');
+const campoCapa = document.getElementById('editar-capa');
 const editarForm = document.getElementById('editar-form');
 const mensagemErro = document.getElementById('editar-erro');
 const notaModal = document.getElementById('nota-modal');
@@ -363,6 +364,16 @@ editarForm.addEventListener('submit', async (evento) => {
     });
 
     if (resposta.ok) {
+        if (campoCapa.files[0]) {
+            const pacote = new FormData();
+            pacote.append('capa', campoCapa.files[0]);
+
+            await fetch(`/api/projetos/${id}/capa`, {
+                method: 'PUT',
+                body: pacote
+            });
+        }
+
         window.location.reload();
     } else {
         const dadosErro = await resposta.json();
