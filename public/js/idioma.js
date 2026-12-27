@@ -53,6 +53,7 @@ const dicionario = {
         'trocar.nova-senha': 'Nova senha',
         'trocar.confirmar-senha': 'Confirme a nova senha',
         'trocar.salvar.btn': 'Salvar senha',
+        'trocar.sucesso': 'Senha alterada!',
         /* DASHBOARD STATUS */
         'status.projeto.ajuste': 'Precisa de ajuste',
         'status.projeto.aguardando': 'Aguardando cliente',
@@ -130,6 +131,9 @@ const dicionario = {
         'erro.pagina-invalida': 'Página inválida.',
         'erro.capa-vazia': 'Nenhuma capa selecionada',
         'erro.capa-invalida': 'Capa inválida',
+        'erro.campos-senha': 'Preencha os três campos.',
+        'erro.senha-atual': 'A senha atual está incorreta.',
+        'erro.senhas-diferentes': 'A nova senha e a confirmação não são iguais.',
     },
 
     en: {
@@ -186,6 +190,7 @@ const dicionario = {
         'trocar.nova-senha': 'New password',
         'trocar.confirmar-senha': 'Confirm the new password',
         'trocar.salvar.btn': 'Save password',
+        'trocar.sucesso': 'Password changed!',
         /* DASHBOARD STATUS */
         'status.projeto.ajuste': 'Needs changes',
         'status.projeto.aguardando': 'Waiting for client',
@@ -263,6 +268,9 @@ const dicionario = {
         'erro.pagina-invalida': 'Invalid page.',
         'erro.capa-vazia': 'No cover selected',
         'erro.capa-invalida': 'Invalid cover',
+        'erro.campos-senha': 'Fill in all three fields.',
+        'erro.senha-atual': 'The current password is incorrect.',
+        'erro.senhas-diferentes': 'The new password and the confirmation don’t match.',
     }
 }
 

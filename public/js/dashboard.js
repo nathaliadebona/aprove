@@ -264,4 +264,27 @@ verConfirmarSenhaBtn.addEventListener('click', () => {
     alternarSenha(campoConfirmarSenha, verConfirmarSenhaBtn);
 });
 
+senhaForm.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+    mensagemErroSenha.textContent = '';
+
+    const resposta = await fetch('/api/usuarios/senha', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            senhaAtual: campoSenhaAtual.value,
+            novaSenha: campoNovaSenha.value,
+            confirmarSenha: campoConfirmarSenha.value
+        })
+    });
+
+    if (resposta.ok) {
+        trocarSenhaModal.close();
+        mostrarAviso(t('trocar.sucesso'));
+    } else {
+        const dadosErro = await resposta.json();
+        mensagemErroSenha.textContent = t(dadosErro.mensagem);
+    }
+});
+
 carregarProjetos();
