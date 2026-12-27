@@ -128,7 +128,7 @@ app.get('/api/projetos/:id', exigirLogin, (req, res) => {
 });
 
 app.delete('/api/projetos/:id', exigirLogin, (req, res) => {
-    const projeto = db.prepare('SELECT id, nome, cliente, link FROM projetos WHERE id = ? AND usuario_id = ?')
+    const projeto = db.prepare('SELECT id, nome, cliente, link, capa FROM projetos WHERE id = ? AND usuario_id = ?')
         .get(req.params.id, req.session.usuarioId);
 
     if (!projeto) {
@@ -140,6 +140,10 @@ app.delete('/api/projetos/:id', exigirLogin, (req, res) => {
 
     for (const arquivo of arquivos) {
         fs.rmSync(`uploads/${arquivo.arquivo}`, { force: true });
+    }
+
+    if (projeto.capa) {
+        fs.rmSync(`uploads/${projeto.capa}`, { force: true });
     }
 
     db.prepare('DELETE FROM comentarios WHERE arquivo_id IN (SELECT id FROM arquivos WHERE projeto_id = ?)')
