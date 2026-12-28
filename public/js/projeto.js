@@ -176,11 +176,21 @@ async function carregarComentarios(arquivoId) {
 
         const responderBtn = document.createElement('button');
         responderBtn.className = 'responder-btn';
-        responderBtn.textContent = t('resposta.responder');
+
+        if (comentario.resposta) {
+            responderBtn.textContent = t('resposta.editar');
+        } else {
+            responderBtn.textContent = t('resposta.responder');
+        }
 
         responderBtn.addEventListener('click', () => {
             const respostaCampo = document.createElement('textarea');
             respostaCampo.className = 'resposta-campo';
+
+            if (comentario.resposta) {
+                respostaCampo.value = comentario.resposta;
+            }
+
             comentarioCard.appendChild(respostaCampo);
 
             responderBtn.hidden = true;

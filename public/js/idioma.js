@@ -101,6 +101,7 @@ const dicionario = {
         /* PROJETO RESPOSTAS */
         'resposta.responder': 'Responder',
         'resposta.titulo': '↳ Resposta',
+        'resposta.editar': 'Editar resposta',
 
         /* REVISÃO */
         'revisao.title': 'Aprovê | Revisão',
@@ -238,6 +239,7 @@ const dicionario = {
         /* PROJETO RESPOSTAS */
         'resposta.responder': 'Reply',
         'resposta.titulo': '↳ Reply',
+        'resposta.editar': 'Edit reply',
 
         /* REVISÃO */
         'revisao.title': 'Aprovê | Review',
