@@ -23,8 +23,6 @@
     gap: 1rem;
 }
 
-
-
 .projeto-info {
     display: flex;
     flex-direction: column;
@@ -216,7 +214,8 @@
 
 .remover-comentario-btn,
 .responder-btn,
-.cancelar-resposta-btn {
+.cancelar-resposta-btn,
+.editar-comentario-btn {
     align-self: flex-end;
     padding: 0.5rem;
     border: none;
@@ -232,7 +231,8 @@
     color: var(--cor-perigo);
 }
 
-.remover-comentario-btn:active {
+.remover-comentario-btn:active,
+.editar-comentario-btn:active {
     transform: none;
 }
 
@@ -305,7 +305,8 @@
 
 .comentario-acoes {
     display: flex;
-    gap: 1rem;
+    justify-content: flex-end;
+    gap: 0.5rem;
 }
 
 #lista-comentarios {

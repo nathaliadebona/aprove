@@ -218,21 +218,26 @@ async function carregarComentarios(arquivo) {
         }
 
         if (comentario.meu) {
+            const comentarioAcoes = document.createElement('div');
+            comentarioAcoes.className = 'comentario-acoes';
+            card.append(comentarioAcoes);
+
             const editarBtn = document.createElement('button');
             editarBtn.type = 'button';
             editarBtn.className = 'editar-comentario-btn';
             editarBtn.textContent = t('revisao.editar-comentario');
-            card.append(editarBtn);
+            comentarioAcoes.append(editarBtn);
 
             editarBtn.addEventListener('click', () => {
                 const respostaCampo = document.createElement('textarea');
                 respostaCampo.className = 'resposta-campo';
                 respostaCampo.value = comentario.texto;
-                card.append(respostaCampo);
+                texto.after(respostaCampo);
+                texto.hidden = true;
 
                 const respostaAcoes = document.createElement('div');
                 respostaAcoes.className = 'resposta-acoes';
-                card.append(respostaAcoes);
+                respostaCampo.after(respostaAcoes);
 
                 const cancelarRespostaBtn = document.createElement('button');
                 cancelarRespostaBtn.type = 'button';
@@ -249,6 +254,7 @@ async function carregarComentarios(arquivo) {
                 cancelarRespostaBtn.addEventListener('click', () => {
                     respostaCampo.remove();
                     respostaAcoes.remove();
+                    texto.hidden = false;
                     editarBtn.hidden = false;
                 });
 
@@ -274,7 +280,7 @@ async function carregarComentarios(arquivo) {
             removerBtn.type = 'button';
             removerBtn.className = 'remover-comentario-btn';
             removerBtn.textContent = t('confirmar.remover.btn');
-            card.append(removerBtn);
+            comentarioAcoes.append(removerBtn);
 
             removerBtn.addEventListener('click', async () => {
                 const resposta = await fetch(`/api/revisao/comentarios/${comentario.id}`, {
