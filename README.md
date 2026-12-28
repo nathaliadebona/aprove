@@ -14,19 +14,22 @@ Designed and built as a learning project, with plain HTML, CSS and JavaScript (n
 - Edit and delete projects; add, replace and remove files, with a confirmation before removing
 - Button to copy the client link
 - When replacing a file, a "What changed?" note is shown to the client
-- Client comments visible on each image or page
+- Client comments visible on each image or page, with one reply per comment that can be edited
+- Custom project cover (without one, the card shows the first image)
+- Change the account password from the dashboard menu
 
 ### For the client
 
 - Access with a name and the project password, no account needed
 - Comments pinned with a click on the image or PDF page, with numbered markers
-- Delete their own comments
+- Edit and delete their own comments, and read the replies
 - **Approve** or **Request changes** on each image or page, or **Approve all** at once
 
 ### General
 
 - Site available in Portuguese and English
 - PDFs shown page by page, each with its own status and comments
+- Zoom from 100% to 300%, with comments still working while zoomed in
 - Responsive layout (mobile and desktop)
 
 ## How to use
@@ -51,9 +54,8 @@ Designed and built as a learning project, with plain HTML, CSS and JavaScript (n
 ## Limitations
 
 - The project is not published yet: it runs locally
-- The client is identified by the name they type, so two people with the same name on the same project can delete each other's comments
+- The client is identified by the name they type, so two people with the same name on the same project can edit or delete each other's comments
 - Replacing a file deletes its comments, and there is no version history
-- There is no option to change the account password
 - Sessions are kept in the server memory: after a restart, you need to sign in again
 - PDF.js is loaded from a CDN, so PDFs need an internet connection
 
@@ -107,11 +109,9 @@ The database is created automatically on the first run.
 
 Planned features, not implemented yet:
 
-- Reply to client comments
+- Publishing the site online
 - Version history and comparison
-- Change password
-- Custom project cover
-- Zoom and drawing on the file
+- Drawing on the file
 - Support for video, audio and text documents
 
 ## License
