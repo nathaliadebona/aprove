@@ -218,6 +218,58 @@ async function carregarComentarios(arquivo) {
         }
 
         if (comentario.meu) {
+            const editarBtn = document.createElement('button');
+            editarBtn.type = 'button';
+            editarBtn.className = 'editar-comentario-btn';
+            editarBtn.textContent = t('revisao.editar-comentario');
+            card.append(editarBtn);
+
+            editarBtn.addEventListener('click', () => {
+                const respostaCampo = document.createElement('textarea');
+                respostaCampo.className = 'resposta-campo';
+                respostaCampo.value = comentario.texto;
+                card.append(respostaCampo);
+
+                const respostaAcoes = document.createElement('div');
+                respostaAcoes.className = 'resposta-acoes';
+                card.append(respostaAcoes);
+
+                const cancelarRespostaBtn = document.createElement('button');
+                cancelarRespostaBtn.type = 'button';
+                cancelarRespostaBtn.className = 'cancelar-resposta-btn';
+                cancelarRespostaBtn.textContent = t('nota.cancelar.btn');
+                respostaAcoes.appendChild(cancelarRespostaBtn);
+
+                const enviarRespostaBtn = document.createElement('button');
+                enviarRespostaBtn.type = 'button';
+                enviarRespostaBtn.className = 'enviar-resposta-btn';
+                enviarRespostaBtn.textContent = t('revisao.enviar.btn');
+                respostaAcoes.appendChild(enviarRespostaBtn);
+
+                cancelarRespostaBtn.addEventListener('click', () => {
+                    respostaCampo.remove();
+                    respostaAcoes.remove();
+                    editarBtn.hidden = false;
+                });
+
+                enviarRespostaBtn.addEventListener('click', async () => {
+                    const resposta = await fetch(`/api/revisao/comentarios/${comentario.id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ texto: respostaCampo.value })
+                    });
+
+                    if (resposta.ok) {
+                        carregarComentarios(arquivoSelecionado);
+                    } else {
+                        const dadosErro = await resposta.json();
+                        mostrarAviso(t(dadosErro.mensagem));
+                    }  
+                });
+
+                editarBtn.hidden = true;
+            });
+            
             const removerBtn = document.createElement('button');
             removerBtn.type = 'button';
             removerBtn.className = 'remover-comentario-btn';

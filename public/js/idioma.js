@@ -110,6 +110,7 @@ const dicionario = {
         'revisao.ajuste.btn': 'Pedir ajuste',
         'revisao.comentario': 'Seu comentário',
         'revisao.enviar.btn': 'Enviar',
+        'revisao.editar-comentario': 'Editar',
 
         /* MENSAGENS SERVIDOR */
         'erro.login-invalido': 'E-mail ou senha incorretos.',
@@ -248,6 +249,7 @@ const dicionario = {
         'revisao.ajuste.btn': 'Request changes',
         'revisao.comentario': 'Your comment',
         'revisao.enviar.btn': 'Send',
+        'revisao.editar-comentario': 'Edit',
 
         /* MENSAGENS SERVIDOR */
         'erro.login-invalido': 'Incorrect email or password.',
