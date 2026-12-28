@@ -649,6 +649,32 @@ app.get('/api/revisao/arquivos/:id/comentarios', (req, res) => {
     res.json(comentariosComDono);
 });
 
+app.put('/api/revisao/comentarios/:id', exigirCliente, (req, res) => {
+    const { texto } = req.body;
+
+    if (!texto || texto.trim() === '') {
+        return res.status(400).json({ mensagem: 'erro.comentario-vazio' });
+    }
+
+    const comentario = db.prepare(`
+        SELECT id, autor FROM comentarios
+        WHERE id = ? AND arquivo_id IN (SELECT id FROM arquivos WHERE projeto_id = ?)
+    `).get(req.params.id, req.session.projetoId);
+
+    if (!comentario) {
+        return res.status(404).json({ mensagem: 'erro.comentario-nao-encontrado' });
+    }
+
+    if (comentario.autor !== req.session.clienteNome) {
+        return res.status(403).json({ mensagem: 'erro.comentario-alheio' });
+    }
+
+    db.prepare('UPDATE comentarios SET texto = ? WHERE id = ?')
+        .run(texto.trim(), comentario.id);
+
+    res.json({ mensagem: 'Comentário atualizado.' });
+});
+
 app.delete('/api/revisao/comentarios/:id', (req, res) => {
     if (!req.session.projetoId) {
         return res.status(401).json({ mensagem: 'erro.acesso-antes' });
