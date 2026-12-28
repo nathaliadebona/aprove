@@ -4,6 +4,31 @@ A material approval portal: the creator uploads artwork or PDFs and sends the cl
 
 Designed and built as a learning project, with plain HTML, CSS and JavaScript (no frameworks) on the front end and Node, Express and SQLite on the back end. The look uses thick outlines, hard shadows and big buttons, in lilac, lime green and pink.
 
+## Screenshots
+
+### Dashboard
+
+![Dashboard with the project cover and status](screenshots/dashboard.png)
+
+### New project
+
+![New project modal](screenshots/novo-projeto-modal.png)
+
+### Project page (sender)
+
+![Project page with a pinned comment and its reply](screenshots/pagina-projeto.png)
+
+### Review page (client)
+
+![Review page with page statuses, comments and approval buttons](screenshots/pagina-revisao.png)
+
+### On mobile
+
+<p>
+  <img src="screenshots/pagina-projeto-mobile.png" alt="Project page on mobile" width="280">
+  <img src="screenshots/pagina-revisao-mobile.png" alt="Review page on mobile" width="280">
+</p>
+
 ## Features
 
 ### For whoever sends the material
