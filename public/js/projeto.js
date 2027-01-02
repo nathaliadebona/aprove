@@ -217,7 +217,7 @@ async function carregarComentarios(arquivoId) {
                 });
 
                 if (resposta.ok) {
-                    document.querySelectorAll('.ponto-comentario').forEach((ponto) => ponto.remove());
+                    document.querySelectorAll('.ponto-comentario, .area-comentario').forEach((ponto) => ponto.remove());
 
                     carregarComentarios(arquivoId);
                 } else {
@@ -264,6 +264,16 @@ async function carregarComentarios(arquivoId) {
         comentarioCard.appendChild(responderBtn);
         
         if (imagemArea) {
+            if (comentario.largura) {
+                const marcacao = document.createElement('div');
+                marcacao.className = 'area-comentario';
+                marcacao.style.left = `${comentario.x}%`;
+                marcacao.style.top = `${comentario.y}%`;
+                marcacao.style.width = `${comentario.largura}%`;
+                marcacao.style.height = `${comentario.altura}%`;
+                imagemArea.append(marcacao);
+            }
+
             imagemArea.append(ponto);
         }
     }
