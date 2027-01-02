@@ -16,6 +16,7 @@ let arquivoSelecionado = null;
 let posicaoNova = null;
 let paginaAberta = null;
 let totalArquivoAberto = null;
+let inicio = null;
 
 async function carregarRevisao() {
     const resposta = await fetch(`/api/revisao`);
@@ -107,16 +108,66 @@ function mostrarArquivo(arquivo, card, paginaNumero, totalPaginas) {
         mostrarPDF(`/api/revisao/arquivos/${arquivo.id}/conteudo`, paginaNumero, imagemArea);
     }
 
-    imagemArea.addEventListener('click', (evento) => {
+    let previa = null;
+
+    function calcularArea(evento) {
+        const retangulo = imagemArea.getBoundingClientRect();
+        const emPorcentagem = (valor, tamanho) => Math.min(Math.max(valor / tamanho * 100, 0), 100);
+
+        const x1 = emPorcentagem(inicio.x - retangulo.left, retangulo.width);
+        const y1 = emPorcentagem(inicio.y - retangulo.top, retangulo.height);
+        const x2 = emPorcentagem(evento.clientX - retangulo.left, retangulo.width);
+        const y2 = emPorcentagem(evento.clientY - retangulo.top, retangulo.height);
+
+        const largura = Math.abs(x2 - x1);
+        const altura = Math.abs(y2 - y1);
+
+        if (largura < 1 || altura < 1) {
+            return { x: x2, y: y2 };
+        }
+
+        return { x: Math.min(x1, x2), y: Math.min(y1, y2), largura: largura, altura: altura };
+    }
+
+    imagemArea.addEventListener('pointerdown', (evento) => {
         if (evento.target.closest('.ponto-comentario')) {
             return;
         }
 
-        const retangulo = imagemArea.getBoundingClientRect();
-        const x = (evento.clientX - retangulo.left) / retangulo.width * 100;
-        const y = (evento.clientY - retangulo.top) / retangulo.height * 100;
+        evento.preventDefault();
+        imagemArea.setPointerCapture(evento.pointerId);
+        inicio = { x: evento.clientX, y: evento.clientY };
 
-        posicaoNova = { x: x, y: y };
+        imagemArea.querySelector('.previa')?.remove();
+        previa = document.createElement('div');
+        previa.className = 'area-comentario previa';
+        imagemArea.append(previa);
+    });
+
+    imagemArea.addEventListener('pointermove', (evento) => {
+        if (!inicio) {
+            return;
+        }
+
+        const area = calcularArea(evento);
+        previa.style.left = `${area.x}%`;
+        previa.style.top = `${area.y}%`;
+        previa.style.width = `${area.largura || 0}%`;
+        previa.style.height = `${area.altura || 0}%`;
+    });
+
+    imagemArea.addEventListener('pointerup', (evento) => {
+        if (!inicio) {
+            return;
+        }
+
+        posicaoNova = calcularArea(evento);
+        inicio = null;
+
+        if (!posicaoNova.largura) {
+            previa.remove();
+        }
+
         comentarioForm.hidden = false;
         comentarioTexto.focus();
     });
@@ -181,7 +232,7 @@ async function carregarComentarios(arquivo) {
         antigo.remove();
     }
 
-    const pontosAntigos = quadro.querySelectorAll('.ponto-comentario');
+    const pontosAntigos = quadro.querySelectorAll('.ponto-comentario, .area-comentario');
 
     for (const pontoAntigo of pontosAntigos) {
         pontoAntigo.remove();
@@ -313,12 +364,23 @@ async function carregarComentarios(arquivo) {
         ponto.style.left = `${comentario.x}%`;
         ponto.style.top = `${comentario.y}%`;
 
+        if (comentario.largura) {
+            const marcacao = document.createElement('div');
+            marcacao.className = 'area-comentario';
+            marcacao.style.left = `${comentario.x}%`;
+            marcacao.style.top = `${comentario.y}%`;
+            marcacao.style.width = `${comentario.largura}%`;
+            marcacao.style.height = `${comentario.altura}%`;
+            area.append(marcacao);
+        }
+
         area.append(ponto);
     });
 }
 
 function fecharFormulario() {
     posicaoNova = null;
+    quadro.querySelector('.previa')?.remove();
     comentarioTexto.value = '';
     comentarioForm.hidden = true;
 }
@@ -358,7 +420,7 @@ comentarioForm.addEventListener('submit', async (evento) => {
     const resposta = await fetch(`/api/revisao/arquivos/${arquivoSelecionado.id}/comentarios`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ texto: comentarioTexto.value, x: posicaoNova.x, y: posicaoNova.y, pagina: paginaAberta })
+        body: JSON.stringify({ texto: comentarioTexto.value, x: posicaoNova.x, y: posicaoNova.y, pagina: paginaAberta, largura: posicaoNova.largura, altura: posicaoNova.altura })
     });
         
     if (resposta.ok) {
