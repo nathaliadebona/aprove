@@ -10,6 +10,7 @@ const cancelarBtn = document.getElementById('comentario-cancelar');
 
 const listaArquivos = document.querySelector('.lista-arquivos');
 const quadro = document.querySelector('.arquivo-quadro');
+const marcarBtn = document.querySelector('#marcar-btn');
 
 let cardSelecionado = null;
 let arquivoSelecionado = null;
@@ -170,6 +171,11 @@ function mostrarArquivo(arquivo, card, paginaNumero, totalPaginas) {
 
         comentarioForm.hidden = false;
         comentarioTexto.focus();
+    });
+
+    imagemArea.addEventListener('pointercancel', () => {
+        inicio = null;
+        previa?.remove();
     });
 
     if (cardSelecionado) {
@@ -431,6 +437,13 @@ comentarioForm.addEventListener('submit', async (evento) => {
         mostrarAviso(t(erro.mensagem));
     }
 
+});
+
+marcarBtn.addEventListener('click', () => {
+    const ligado = marcarBtn.getAttribute('aria-pressed') === 'true';
+
+    marcarBtn.setAttribute('aria-pressed', !ligado);
+    quadro.classList.toggle('marcando', !ligado);
 });
 
 carregarRevisao();

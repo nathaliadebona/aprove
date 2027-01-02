@@ -338,6 +338,22 @@
     font-size: 1rem;
 }
 
+#marcar-btn {
+    display: none;
+    margin-left: 0.5rem;
+    width: auto;
+    padding: 0.25rem 0.75rem;
+    white-space: nowrap;
+}
+
+#marcar-btn[aria-pressed="true"] {
+    background-color: var(--cor-botoes);
+}
+
+.arquivo-quadro.marcando .imagem-area {
+    touch-action: none;
+}
+
 @media (max-width: 48rem) {
     .projeto-acoes {
         flex-wrap: wrap;
@@ -372,5 +388,11 @@
 
     .arquivo-card {
         width: 10rem;
+    }
+}
+
+@media (pointer: coarse) {
+    #marcar-btn {
+        display: block;
     }
 }

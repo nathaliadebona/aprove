@@ -250,6 +250,8 @@ const dicionario = {
         'revisao.comentario': 'Your comment',
         'revisao.enviar.btn': 'Send',
         'revisao.editar-comentario': 'Edit',
+        'revisao.marcar.btn': 'Marcar área',   // em pt
+        'revisao.marcar.btn': 'Mark area',     // em en
 
         /* MENSAGENS SERVIDOR */
         'erro.login-invalido': 'Incorrect email or password.',
