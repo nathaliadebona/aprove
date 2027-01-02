@@ -47,6 +47,7 @@ Designed and built as a learning project, with plain HTML, CSS and JavaScript (n
 
 - Access with a name and the project password, no account needed
 - Comments pinned with a click on the image or PDF page, with numbered markers
+- Drag to mark an area with a rectangle, shown to both sides (on touch screens, with the **Mark area** button)
 - Edit and delete their own comments, and read the replies
 - **Approve** or **Request changes** on each image or page, or **Approve all** at once
 
@@ -55,6 +56,7 @@ Designed and built as a learning project, with plain HTML, CSS and JavaScript (n
 - Site available in Portuguese and English
 - PDFs shown page by page, each with its own status and comments
 - Zoom from 100% to 300%, with comments still working while zoomed in
+- Comment column with its own scroll on larger screens
 - Responsive layout (mobile and desktop)
 
 ## How to use
@@ -72,7 +74,7 @@ Designed and built as a learning project, with plain HTML, CSS and JavaScript (n
 - Files are received with `multer` and kept outside the public folder: they are only delivered after the server checks who is asking
 - If an upload includes any file that is not an image or a PDF, the whole upload is rejected
 - PDFs are drawn on a `canvas` with PDF.js, one card per page
-- Each comment position is stored as a percentage, so the marker stays in the same spot on any screen size
+- Each comment position and marked area is stored as percentages, so they stay in the same spot on any screen size
 - The project status is calculated on the server: if anything needs changes, **Needs changes**; if anything is still pending, **Waiting for client**; otherwise, **Approved**
 - A PDF only counts as approved when every page is approved
 
@@ -136,7 +138,7 @@ Planned features, not implemented yet:
 
 - Publishing the site online
 - Version history and comparison
-- Drawing on the file
+- Freehand drawing on the file
 - Support for video, audio and text documents
 
 ## License
