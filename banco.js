@@ -70,7 +70,9 @@ db.exec(`
         x REAL NOT NULL,
         y REAL NOT NULL,
         pagina INTEGER,
-        resposta TEXT
+        resposta TEXT,
+        largura REAL,
+        altura REAL
     )
 `);
 
@@ -84,6 +86,18 @@ try {
     db.exec('ALTER TABLE comentarios ADD COLUMN resposta TEXT');
 } catch (erro) {
     
+}
+
+try {
+    db.exec('ALTER TABLE comentarios ADD COLUMN largura REAL');
+} catch (erro) {
+
+}
+
+try {
+    db.exec('ALTER TABLE comentarios ADD COLUMN altura REAL');
+} catch (erro) {
+
 }
 
 db.exec(`

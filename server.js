@@ -407,7 +407,7 @@ app.get('/api/arquivos/:id/comentarios', exigirLogin, (req, res) => {
     }
 
     const comentarios = db.prepare(`
-        SELECT id, autor, texto, x, y, pagina, resposta
+        SELECT id, autor, texto, x, y, pagina, resposta, largura, altura
         FROM comentarios
         WHERE arquivo_id = ?
         ORDER BY id
@@ -600,7 +600,7 @@ app.post('/api/revisao/arquivos/:id/comentarios', (req, res) => {
         return res.status(401).json({ mensagem: 'erro.acesso-antes' });
     }
 
-    const { texto, x, y, pagina } = req.body;
+    const { texto, x, y, pagina, largura, altura } = req.body;
 
     if (!texto || texto.trim() === '') {
          return res.status(400).json({ mensagem: 'erro.comentario-vazio' });
@@ -608,6 +608,12 @@ app.post('/api/revisao/arquivos/:id/comentarios', (req, res) => {
 
     if (typeof x !== 'number' || x < 0 || x > 100 || typeof y !== 'number' || y < 0 || y > 100) {
         return res.status(400).json({ mensagem: 'erro.posicao-invalida' });
+    }
+
+    if (largura !== undefined || altura !== undefined) {
+        if (typeof largura !== 'number' || largura <= 0 || largura > 100 || typeof altura !== 'number' || altura <= 0 || altura > 100) {
+            return res.status(400).json({ mensagem: 'erro.posicao-invalida' });
+        }
     }
 
     if (!Number.isInteger(pagina) || pagina < 1) {
@@ -621,8 +627,8 @@ app.post('/api/revisao/arquivos/:id/comentarios', (req, res) => {
         return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
     }   
     
-    db.prepare('INSERT INTO comentarios (arquivo_id, autor, texto, x, y, pagina) VALUES (?, ?, ?, ?, ?, ?)')
-        .run(arquivo.id, req.session.clienteNome, texto.trim(), x, y, pagina);
+    db.prepare('INSERT INTO comentarios (arquivo_id, autor, texto, x, y, pagina, largura, altura) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+        .run(arquivo.id, req.session.clienteNome, texto.trim(), x, y, pagina, largura ?? null, altura ?? null);
 
     res.status(201).json({ mensagem: 'Comentário salvo.' });
 });
@@ -639,7 +645,7 @@ app.get('/api/revisao/arquivos/:id/comentarios', (req, res) => {
         return res.status(404).json({ mensagem: 'erro.arquivo-nao-encontrado' });
     }  
 
-    const comentarios = db.prepare('SELECT id, autor, texto, x, y, pagina, resposta FROM comentarios WHERE arquivo_id = ? ORDER BY id')
+    const comentarios = db.prepare('SELECT id, autor, texto, x, y, pagina, resposta, largura, altura FROM comentarios WHERE arquivo_id = ? ORDER BY id')
         .all(arquivo.id);
 
     const comentariosComDono = comentarios.map((comentario) => {
